@@ -1,13 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero-panel settings-hero"><div><p class="eyebrow">CONTROL MO9</p><h2>Business rules belong in Settings.</h2><p>Change the policies that control sales, credit, payments, expenses, receipts, people, communications and appearance without editing source code.</p></div><span class="pill">Owner settings</span></section>
-<nav class="atelier-settings-index" aria-label="Jump to settings sections">
-<a href="#atelier-settings-business"><span>01</span> Business &amp; payments</a>
-<a href="#atelier-settings-people"><span>02</span> People &amp; access</a>
-<a href="#atelier-settings-messages"><span>03</span> Communication</a>
-<a href="#atelier-settings-tools"><span>04</span> Workspace &amp; tools</a>
-<a href="#atelier-settings-appearance"><span>05</span> Appearance</a>
-</nav>
+
+
 <div class="settings-grid">
 <div class="atelier-settings-group" id="atelier-settings-business"><span>01 / BUSINESS OPERATIONS</span><h2>Business &amp; payment rules</h2><p>Set up the policies that govern your trading day.</p></div>
 {% if company.online_payments_enabled %}<a class="settings-card" href="/settings/online-payments/"><span class="settings-icon">{% include "icon.html" with name="wallet" %}</span><div><h3>Online payments & transactions</h3><p>Choose Hubtel or Paystack, check availability and review online payments.</p><strong>Manage online payments →</strong></div></a>{% endif %}
@@ -25,9 +19,9 @@
 <div class="atelier-settings-group" id="atelier-settings-messages"><span>03 / CUSTOMER CONNECTIONS</span><h2>Communications &amp; care</h2><p>Manage the channels your team uses to assist customers.</p></div>
 <a class="settings-card" href="/settings/customer-care/"><span class="settings-icon">{% include "icon.html" with name="phone" %}</span><div><h3>Customer-care numbers</h3><p>Publish call and WhatsApp contacts on the homepage and customer sign-in pages.</p></div></a>
 <a class="settings-card" href="/settings/communications/"><span class="settings-icon">{% include "icon.html" with name="mail" %}</span><div><h3>SMS & WhatsApp settings</h3><p>Choose which events create or queue messages, manage management/boss numbers and edit closing/stock notification templates.</p><strong>Configure automation →</strong></div></a>
-<a class="settings-card" href="/communications/"><span class="settings-icon">{% include "icon.html" with name="mail" %}</span><div><h3>Communications workspace</h3><p>Manual message composer, automatic-message status, outbox and delivery evidence in one clearer workspace.</p><strong>Open communications →</strong></div></a>
+
 <div class="atelier-settings-group" id="atelier-settings-tools"><span>04 / WORKSPACE TOOLS</span><h2>Data &amp; workspace</h2><p>Find export, backup and personal account tools.</p></div>
-<a class="settings-card" href="/settings/connections/"><span class="settings-icon">{% include "icon.html" with name="settings" %}</span><div><h3>Connections &amp; integration health</h3><p>Inspect Google, Drive backups, Gmail, Brevo, Arkesel SMS, WhatsApp, Cloudflare, Railway, payment services and the reasons behind warnings.</p><strong>Open connections dashboard →</strong></div></a>
+
 <a class="settings-card" href="/exports/"><span class="settings-icon">{% include "icon.html" with name="arrow" %}</span><div><h3>Downloads & exports</h3><p>Excel, PDF, Word and CSV exports for the business areas you are allowed to access.</p><strong>Export data →</strong></div></a>
 {% if request.user.is_superuser %}<a class="settings-card" href="/settings/backup/"><span class="settings-icon">{% include "icon.html" with name="shield" %}</span><div><h3>Backup, restore & reset</h3><p>Download signed full-system backups, validate or restore them, and reset business data without losing administrator access.</p><strong>Open recovery center →</strong></div></a>{% endif %}
 <a class="settings-card" href="/account/"><span class="settings-icon">{% include "icon.html" with name="shield" %}</span><div><h3>My account & security</h3><p>Change your password and maintain the phone used for account recovery.</p><strong>Open my account →</strong></div></a>

@@ -6,17 +6,12 @@
 <section class="executive-hero">
   <div class="executive-hero-copy">
     <div class="mo9-dashboard-mode">{% if company.online_payments_enabled %}ONLINE COMMERCE{% else %}MANUAL BUSINESS MODE{% endif %}</div>
-    <p class="eyebrow">YOUR BUSINESS / TODAY</p>
+    <p class="eyebrow">TODAY</p>
     <h2>Good day, {{ request.user.first_name|default:request.user.username }}.</h2>
-    <p>{{ today|date:"l, j F Y" }} · {{ current_branch.name }} · live operational and accounting-backed records</p>
-    <div class="executive-hero-trust"><span>Sales & returns</span><span>Receivables & payables</span><span>Inventory & controls</span></div>
+    <p>{{ today|date:"l, j F Y" }} · {{ current_branch.name }}</p>
+    
   </div>
-  <div class="control-pulse">
-    <small>Operational control pulse</small>
-    <strong>{{ control_score }}<span>/100</span></strong>
-    <b>{{ control_label }}</b>
-    <p>Stock, overdue accounts and pending approvals.</p>
-  </div>
+  
 </section>
 
 {% if perms.core.operate_sales or perms.core.manage_company %}<div class="mo9-dashboard-actions">{% if perms.core.operate_sales %}<a href="/sales/new/"><span>01 / SALES</span><strong>New sale</strong><small>Open counter →</small></a>{% endif %}<a href="/online-orders/"><span>02 / ORDERS</span><strong>Order desk <b>{{ online_order_attention }}</b></strong><small>Review orders →</small></a>{% if perms.core.operate_inventory %}<a href="/inventory/"><span>03 / STOCK</span><strong>Inventory</strong><small>Check stock →</small></a>{% endif %}</div>{% endif %}
@@ -30,11 +25,7 @@
 </div>
 
 <section class="panel"><div class="section-heading"><div><p class="eyebrow">TRADING DIRECTION</p><h2>Seven days in context</h2><p class="muted">Net sales after returns, compared with the preceding seven days.</p></div></div><div class="metric-grid"><article class="metric-card"><small>Last seven days</small><strong>{{ company.currency }} {{ week_total|floatformat:2 }}</strong></article><article class="metric-card"><small>Previous seven days</small><strong>{{ company.currency }} {{ previous_week_total|floatformat:2 }}</strong></article><article class="metric-card"><small>Change</small><strong>{{ company.currency }} {{ week_change|floatformat:2 }}</strong><small>{% if week_change_percent != None %}{{ week_change_percent|floatformat:1 }}%{% else %}No prior sales baseline{% endif %}</small></article></div></section>
-<nav class="experience-decision-bar" aria-label="Jump to key business decisions">
-{% if perms.core.view_reports %}<a href="/reports/"><span class="icon" aria-hidden="true">↗</span><span><strong>Explore performance</strong><small>Compare margins, cash and risk</small></span></a>{% endif %}
-{% if perms.core.operate_finance %}<a href="/debts/"><span class="icon" aria-hidden="true">◎</span><span><strong>Collect what's owed</strong><small>Customer receivables and due dates</small></span></a>{% endif %}
-{% if perms.core.operate_inventory %}<a href="/inventory/?status=low"><span class="icon" aria-hidden="true">▥</span><span><strong>Protect availability</strong><small>{{ low_count }} product{{ low_count|pluralize }} at reorder level</small></span></a>{% endif %}
-</nav>
+
 <div class="executive-quick-actions">
   {% if perms.core.operate_sales %}<a href="/sales/new/"><span>＋</span><div><strong>New sale</strong><small>Sell & issue receipt</small></div></a>{% endif %}
   {% if perms.core.operate_inventory %}<a href="/purchasing/"><span>↙</span><div><strong>Purchase stock</strong><small>Existing or new product</small></div></a><a href="/stock-counts/"><span>✓</span><div><strong>Blind count</strong><small>Verify physical stock</small></div></a>{% endif %}

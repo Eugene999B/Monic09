@@ -1,12 +1,12 @@
 {% extends "marketplace/base.html" %}{% load static %}
 {% block after_styles %}<link rel="stylesheet" href="{% static 'experience-upgrade.css' %}"><link rel="stylesheet" href="{% static 'marketplace/customer-auth-premium.css' %}">{% endblock %}
 {% block content %}
-<section class="monic09-entry simple-customer-access premium-market-access" aria-labelledby="market-login-title"><div class="monic09-entry-shell"><aside class="grove-customer-art" aria-label="Customer account"><span>THE MONIC 09 COLLECTION</span><div aria-hidden="true">✳</div><h2>Good things<br>are in store.</h2><p>Your orders, favourites and customer care in one place.</p></aside>
+<section class="monic09-entry simple-customer-access premium-market-access" aria-labelledby="market-login-title"><div class="monic09-entry-shell">
 
 <div class="monic09-entry-form simple-access-card premium-access-card">
 <div class="monic09-auth-brand premium-access-logo"><img src="{% static 'brand/monic09-official-logo.svg' %}" alt="MONIC 09 Enterprise" width="184" height="110"></div>
-<span class="monic09-access-label"><span aria-hidden="true">●</span> YOUR CUSTOMER ACCOUNT</span>
-<h1 id="market-login-title">Welcome back.</h1>
+<span class="monic09-access-label"><span aria-hidden="true">●</span> </span>
+<h1 id="market-login-title">Customer sign in</h1>
 <p class="monic09-auth-description">Sign in to view your orders, manage your account and contact support.</p>
 {% include "marketplace/_auth_messages.html" %}
 <form method="post" class="premium-auth-form monic09-access-form">{% csrf_token %}{{ form.non_field_errors }}
@@ -18,7 +18,7 @@
 {% endif %}
 <label for="{{ form.password.id_for_label }}">Password</label>{{ form.password }}{{ form.password.errors }}
 <a class="monic09-forgot" href="/market/account/password-reset/">Forgot your password?</a>
-<button class="market-button primary wide" type="submit">Sign in securely <span aria-hidden="true">→</span></button>
+<button class="market-button primary wide" type="submit">Sign in <span aria-hidden="true">→</span></button>
 </form>
 {% if google_ready %}
 <div class="monic09-oauth-separator"><span>or continue with Google</span></div>

@@ -99,6 +99,8 @@ def app_metadata(kind):
 
 @require_GET
 def customer_downloads(request):
+    from django.shortcuts import redirect
+    return redirect('/market/')
     from marketplace.views import _market_context
     app = app_metadata("customer")
     return render(request, "native_apps/customer.html", _market_context(
@@ -109,6 +111,8 @@ def customer_downloads(request):
 @require_GET
 @login_required
 def staff_downloads(request):
+    from django.shortcuts import redirect
+    return redirect('/workspace/')
     # Keeping the page private also keeps staff distribution separate from customer SEO.
     if not request.user.is_active:
         from django.core.exceptions import PermissionDenied

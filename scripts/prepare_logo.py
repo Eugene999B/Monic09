@@ -1,4 +1,4 @@
-"""Generate the MO9 Grove mark, wordmark and icon for all delivery channels."""
+"""Generate the MONIC 09 Simple mark, wordmark and icon for all delivery channels."""
 from pathlib import Path
 from io import BytesIO
 import base64
@@ -8,19 +8,16 @@ ROOT = Path(__file__).resolve().parents[1]
 BRAND = ROOT / "static" / "brand"
 DISPLAY = BRAND / "monic09-logo-transparent.png"
 OFFICIAL = BRAND / "monic09-official-logo.svg"
-INK = "#07594f"
-SUN = "#ffcf54"
+INK = "#3456c9"
+SUN = "#ffffff"
 
 def mark():
     im = Image.new("RGBA", (352, 352))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((16,16,336,336),radius=76,fill=INK)
-    d.line([(70,224),(70,100),(138,172),(204,100),(204,224)],fill="#fffef5",width=24,joint="curve")
-    for x,y in [(70,224),(70,100),(138,172),(204,100),(204,224)]:
-        d.ellipse((x-12,y-12,x+12,y+12),fill="#fffef5")
-    d.ellipse((196,112,292,208),outline=SUN,width=24)
-    d.arc((132,110,292,264),start=0,end=88,fill=SUN,width=24)
-    d.ellipse((200,252,224,276),fill=SUN)
+    d.rounded_rectangle((16,16,336,336),radius=56,fill=INK)
+    f=font(164,True)
+    box=d.textbbox((0,0),"09",font=f)
+    d.text(((352-(box[2]-box[0]))/2-box[0],(352-(box[3]-box[1]))/2-box[1]),"09",font=f,fill=SUN)
     return im
 
 def font(size,bold=False):
@@ -36,11 +33,11 @@ def prepare_logo():
     artwork=Image.new("RGBA",(1240,352))
     artwork.alpha_composite(icon,(0,0))
     d=ImageDraw.Draw(artwork)
-    d.text((386,56),"MONIC 09",font=font(108,True),fill=INK)
+    d.text((386,56),"MONIC 09",font=font(108,True),fill="#18233a")
     x=392
     f=font(43,True)
     for letter in "ENTERPRISE":
-        d.text((x,200),letter,font=f,fill="#47645e")
+        d.text((x,200),letter,font=f,fill="#586478")
         x+=int(d.textlength(letter,font=f))+12
     artwork.save(DISPLAY,"PNG",optimize=True)
     with BytesIO() as buffer:

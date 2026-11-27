@@ -1,23 +1,11 @@
 {% extends "marketplace/base.html" %}{% load static %}{% block after_styles %}<link rel="stylesheet" href="{% static 'marketplace/market-discover.css' %}">{% endblock %}{% block content %}
 <section class="shop-catalog">
-<div class="mo9-shop-mode-banner"><span>{% if online_payments_enabled %}Online shopping{% else %}Order directly with our team{% endif %}</span><p>{% if online_payments_enabled %}Choose products and available checkout options.{% else %}Select what you love. Send your request. Our team will be in touch — no online payment required.{% endif %}</p><a href="/market/cart/">Your cart →</a></div>
+<div class="mo9-shop-mode-banner"><span>{% if online_payments_enabled %}Online shopping{% else %}Order directly with our team{% endif %}</span><p>{% if online_payments_enabled %}Choose products and available checkout options.{% else %}Send your order request. We will contact you to confirm it.{% endif %}</p><a href="/market/cart/">Your cart →</a></div>
 {% if categories %}<nav class="shop-category-strip" aria-label="Product categories"><a href="/market/{% if q %}?q={{ q|urlencode }}{% endif %}" class="{% if not selected_category %}active{% endif %}">All</a>{% for category in categories %}<a href="{% if q %}/market/?category={{ category|urlencode }}&amp;q={{ q|urlencode }}{% else %}/market/categories/{{ category|slugify }}/{% endif %}" class="{% if selected_category == category %}active{% endif %}">{{ category }}</a>{% endfor %}</nav>{% endif %}
-{% if not q and not selected_category %}
-<section class="market-shop-lead" aria-labelledby="market-shop-title">
-  <div class="market-shop-lead-copy">
-    <span class="market-shop-lead-kicker">THE COLLECTION / 09</span>
-    <h2 id="market-shop-title">Find your everyday favourites.</h2>
-    <p>Browse everyday essentials, compare published prices in Ghana cedis, and shop available units or packs.</p>
-  </div>
-  <div class="market-shop-lead-actions">
-    <a href="#market-products" class="market-shop-lead-primary">Explore products <span aria-hidden="true">↗</span></a>
-    <a href="/wholesale/" class="market-shop-lead-secondary">Buying in bulk? <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-{% endif %}
+
 
 <header class="shop-catalog-head">
-<div><p>MO9 MARKET</p><h1>{% if selected_category %}{{ selected_category }}{% elif q %}Search results{% else %}All products{% endif %}</h1><span>{{ listings|length }} item{{ listings|length|pluralize }}{% if q %} for “{{ q }}”{% endif %}</span></div>
+<div><p>SHOP</p><h1>{% if selected_category %}{{ selected_category }}{% elif q %}Search results{% else %}All products{% endif %}</h1><span>{{ listings|length }} item{{ listings|length|pluralize }}{% if q %} for “{{ q }}”{% endif %}</span></div>
 <form method="get" class="shop-catalog-filters">{% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}{% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
 <label class="shop-sort"><span>Sort products</span><select name="sort" onchange="this.form.submit()"><option value="featured" {% if selected_sort == 'featured' %}selected{% endif %}>Recommended</option><option value="price_low" {% if selected_sort == 'price_low' %}selected{% endif %}>Price: low to high</option><option value="price_high" {% if selected_sort == 'price_high' %}selected{% endif %}>Price: high to low</option><option value="name" {% if selected_sort == 'name' %}selected{% endif %}>Product name</option></select></label>
 </form>
@@ -35,8 +23,5 @@
 </nav>
 {% endif %}
 {% else %}<div class="market-empty commerce-empty shop-empty"><b>⌕</b><h2>No products found</h2><p>Try another search or category.</p><a class="market-button ghost" href="/market/">View all products</a></div>{% endif %}
-<aside class="atelier-market-help" aria-label="Need help shopping">
-<div><span class="atelier-kicker">PERSONAL SERVICE</span><h2>Shopping for more than one?</h2><p>For large quantities, repeat purchases, or a product you cannot find, our team can discuss availability and a quotation before you order.</p></div>
-<a href="/wholesale/">Ask about wholesale supply <span aria-hidden="true">↗</span></a>
-</aside>
+
 </section>{% endblock %}
