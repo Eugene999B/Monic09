@@ -55,3 +55,13 @@ jobs:
       - run: node --test native/mobile/tests/profiles.test.mjs native/desktop/tests/security.test.cjs
       - name: Test isolated brand, routing and transaction controls
         run: python manage.py test core.test_branding core.test_grove_surfaces core.test_staff_login_routes core.test_sms_center_mo9 core.test_domain_routing core.test_financial_integrity core.test_security_hardening core.test_manual_momo marketplace.test_manual_order_mode core.test_pos_payment_flow marketplace.test_checkout_controls --noinput
+
+      - name: Install browser for theme verification
+        run: python -m playwright install --with-deps chromium
+      - name: Verify theme in real browser
+        env:
+          DEMO_PASSWORD: ci-theme-only-password-3482
+        run: |
+          python manage.py bootstrap --demo
+          python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/mo9-theme-server.log 2>&1 &
+          python tests/theme_smoke.py

@@ -7,8 +7,8 @@
   const valid = value => ["light","dark","system"].includes(value) ? value : null;
   function read() {
     try {
-      return valid(window.Monic09Privacy?.getPreference(key, null))
-        || valid(sessionStorage.getItem(key)) || "light";
+      return valid(sessionStorage.getItem(key))
+        || valid(window.Monic09Privacy?.getPreference(key, null)) || "light";
     } catch (_) { return "light"; }
   }
   function render(preference) {

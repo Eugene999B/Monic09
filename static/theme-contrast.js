@@ -43,10 +43,10 @@
       else {const under=background(el.parentElement);result=under?(own?blend(own,under):under):null}
       backgrounds.set(el,result);return result;
     }
-    for(const el of document.body?.querySelectorAll("body *")||[]){
+    for(const el of document.body?.querySelectorAll("*")||[]){
       if(el.closest("svg,canvas,video,picture,[data-no-contrast-repair],.leaflet-container,.gm-style"))continue;
       const direct=[...el.childNodes].some(node=>node.nodeType===3&&node.textContent.trim());
-      if(!direct&&!el.matches("input:not([type=hidden]),select,textarea,button"))continue;
+      if(!direct&&!el.matches("input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea,button"))continue;
       if(!el.getClientRects().length)continue;
       const style=css(el);
       if(style.visibility!=="visible"||Number(style.opacity)<.9||el.matches(":disabled"))continue;
