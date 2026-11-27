@@ -9,10 +9,8 @@ from core.models import Message
 class SmsCenterTests(Fixtures,TestCase):
     def setUp(self):
         self.setup_data()
-        self.authenticate_client()
-        session = self.client.session
-        session['staff_session_expires_at'] = timezone.now().timestamp() + 3600
-        session.save()
+        response = self.client.post("/login/", {"username":self.user.username,"password":"test-password-long-enough"})
+        self.assertEqual(response.status_code,302)
 
     def test_staff_and_history_surfaces(self):
         self.user.access.branches.add(self.branch)

@@ -46,7 +46,7 @@
 {% block after_styles %}{% endblock %}
 <link rel="stylesheet" href="{% static 'monic09-atelier.css' %}">
 <link rel="stylesheet" href="{% static 'monic09-atelier-commerce.css' %}">
-<link rel="stylesheet" href="{% static 'password-visibility.css' %}"><script defer src="{% static 'password-visibility.js' %}"></script><link rel="stylesheet" href="{% static 'mo9-identity.css' %}"><link rel="stylesheet" href="{% static 'mo9-grove.css' %}"><link rel="stylesheet" href="{% static 'mo9-simple.css' %}">{% include "brand_favicon.html" %}</head>
+<link rel="stylesheet" href="{% static 'password-visibility.css' %}"><script defer src="{% static 'password-visibility.js' %}"></script><link rel="stylesheet" href="{% static 'mo9-identity.css' %}"><link rel="stylesheet" href="{% static 'mo9-grove.css' %}"><link rel="stylesheet" href="{% static 'mo9-simple.css' %}">{% include "brand_favicon.html" %}{% include "theme_assets.html" %}</head>
 <body class="market-body market-v2{% if request.path == '/' %} is-monic09-home{% endif %}{% if market_customer and '/market/' in request.path %} customer-session{% endif %}{% if market_auth_page %} market-access-page{% endif %}"{% if market_customer and '/market/' in request.path %} data-session-zone="market" data-session-active="true" data-session-logout-url="/market/account/logout/" data-session-status-url="/market/session/state/" data-session-login-url="/market/access/"{% endif %}>
 <a class="market-skip" href="#main">Skip to content</a>
 {% if '/market/' in request.path %}
@@ -55,7 +55,7 @@
 <a class="market-auth-brand" href="/market/" aria-label="MO9 Market home">
 <span class="market-auth-brand-mark official-logo"><img src="{% static 'brand/monic09-official-logo.svg' %}" alt="MONIC 09 Enterprise"></span>
 </a>
-<button type="button" class="market-auth-theme" data-theme-toggle aria-label="Switch theme"><span data-theme-icon>☾</span></button>
+{% include "theme_control.html" %}
 </header>
 {% else %}
 <header class="shop-shell-header">
@@ -89,7 +89,7 @@
 <a href="/market/access/" class="shop-shell-account shop-shell-signin"><span><small>Hello, sign in</small><strong>Account</strong></span></a>
 {% endif %}
 <a href="/market/cart/" class="shop-shell-cart" aria-label="Cart with {{ market_cart_count }} items"><span aria-hidden="true">⌑</span><strong>Cart</strong>{% if market_cart_count %}<b class="shop-cart-count">{{ market_cart_count }}</b>{% endif %}</a>
-<button type="button" class="shop-shell-theme" data-theme-toggle aria-label="Switch theme"><span data-theme-icon>☾</span></button>
+{% include "theme_control.html" %}
 </nav>
 </div>
 <div class="shop-shell-subnav">
@@ -107,12 +107,12 @@
 <a href="/wholesale/">Wholesale</a><a href="/about/"{% if market_customer %} target="_blank" rel="noopener"{% endif %}>About</a><a href="/faq/"{% if market_customer %} target="_blank" rel="noopener"{% endif %}>Help</a><a href="/contact/"{% if market_customer %} target="_blank" rel="noopener"{% endif %} class="market-contact-link">Contact</a>
 <a href="/market/messages/" class="market-message-link">Message</a>
 {% if market_customer %}<a href="/market/account/" class="public-account-link"><span class="market-nav-avatar">{{ market_customer.full_name|first|upper }}</span><b>Account</b></a>{% else %}<a href="/market/access/" class="public-account-link"><b>Sign in</b></a>{% endif %}
-<a class="public-staff-login" href="{% url 'login' %}">Staff login</a><button type="button" class="public-theme-toggle" data-theme-toggle aria-label="Switch theme"><span data-theme-icon>☾</span><span data-theme-label>Dark</span></button>
+<a class="public-staff-login" href="{% url 'login' %}">Staff login</a>{% include "theme_control.html" %}
 </nav>
-<div class="public-mobile-actions">
+<div class="public-mobile-actions">{% include "theme_control.html" %}
 <a href="/market/" class="public-mobile-market">Market <span>→</span></a>
 {% if market_customer %}<a href="/market/account/" class="public-mobile-account">{{ market_customer.full_name|first|upper }}</a>{% else %}<a href="/market/access/" class="public-mobile-account">Sign in</a>{% endif %}
-<a class="public-staff-mobile" href="{% url 'login' %}">Staff login</a><details class="public-mobile-menu"><summary aria-label="Open menu">Menu</summary><div><a href="/wholesale/">Wholesale &amp; bulk orders</a><a href="/about/"{% if market_customer %} target="_blank" rel="noopener"{% endif %}>About MO9</a><a href="/faq/"{% if market_customer %} target="_blank" rel="noopener"{% endif %}>FAQs</a><a href="/contact/"{% if market_customer %} target="_blank" rel="noopener"{% endif %}>Contact &amp; feedback</a><a href="/market/messages/">Message</a><button type="button" data-theme-toggle><span data-theme-icon>☾</span><span data-theme-label>Dark mode</span></button></div></details>
+<a class="public-staff-mobile" href="{% url 'login' %}">Staff login</a><details class="public-mobile-menu"><summary aria-label="Open menu">Menu</summary><div><a href="/wholesale/">Wholesale &amp; bulk orders</a><a href="/about/"{% if market_customer %} target="_blank" rel="noopener"{% endif %}>About MO9</a><a href="/faq/"{% if market_customer %} target="_blank" rel="noopener"{% endif %}>FAQs</a><a href="/contact/"{% if market_customer %} target="_blank" rel="noopener"{% endif %}>Contact &amp; feedback</a><a href="/market/messages/">Message</a></div></details>
 </div>
 </div>
 </header>
