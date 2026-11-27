@@ -102,8 +102,8 @@ class Company(models.Model):
         validators=[MinValueValidator(0)])
 
     # Receipt/reference presentation. The transaction UUID suffix remains the uniqueness boundary.
-    reference_prefix = models.CharField(max_length=8, blank=True)
-    receipt_footer = models.CharField(max_length=240, default="Thank you for trading with MO9.")
+    reference_prefix = models.CharField(max_length=8, blank=True, default="MO9")
+    receipt_footer = models.CharField(max_length=240, default="Thank you for trading with MONIC 09 Enterprise.")
     receipt_show_staff = models.BooleanField(default=True)
     receipt_show_contact_phone = models.BooleanField(default=True)
     receipt_show_payment_reference = models.BooleanField(default=True)

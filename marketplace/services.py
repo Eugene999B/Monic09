@@ -151,7 +151,7 @@ def _google_route(origin_lat, origin_lng, destination_lat, destination_lng):
 def delivery_quote(latitude=None, longitude=None):
     company = _delivery_company()
     mode = company.delivery_pricing_mode
-    if not company.delivery_enabled:
+    if not company.online_payments_enabled or not company.delivery_enabled:
         raise ValidationError("Delivery is not available right now.")
 
     destination = None

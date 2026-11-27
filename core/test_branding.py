@@ -6,7 +6,7 @@ from django.test import SimpleTestCase
 
 class BrandingConsistencyTests(SimpleTestCase):
     def test_legacy_brand_names_are_absent_from_source(self):
-        forbidden = (("KO" + "PEX").casefold(), ("KO" + "FEX").casefold())
+        forbidden = (("KO" + "PEX").casefold(), ("KO" + "FEX").casefold(), ("KO" + "FAD").casefold())
         allowed_suffixes = {".py", ".html", ".js", ".css", ".md", ".txt", ".yml", ".yaml", ".json", ".svg"}
         skip_parts = {".git", "staticfiles", "node_modules", "__pycache__", ".venv", "browser-artifacts"}
         offenders = []

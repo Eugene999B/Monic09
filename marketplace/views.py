@@ -562,7 +562,7 @@ def customer_account(request, customer):
         "paid_orders": paid_orders.count(),
         "spend": paid_orders.aggregate(total=Sum("total"))["total"] or 0,
         "active_orders": customer.orders.exclude(
-            status__in=["delivered", "picked_up", "cancelled", "refunded"]
+            status__in=["delivered", "picked_up", "cancelled", "refunded", "request_closed"]
         ).count(),
         "support_threads": customer.conversations.count(),
         "wishlist": customer.wishlist_items.count(),
@@ -1411,7 +1411,7 @@ def customer_orders(request, customer):
         "active": customer.orders.exclude(
             status__in=["delivered", "picked_up", "cancelled", "refunded"]
         ).count(),
-        "complete": customer.orders.filter(status__in=["delivered", "picked_up"]).count(),
+        "complete": customer.orders.filter(status__in=["delivered", "picked_up", "request_closed"]).count(),
     }
     return render(request, "marketplace/orders.html", _market_context(
         request, title="My orders", orders=rows, selected_status=status,
@@ -2226,6 +2226,9 @@ def market_catalog_admin(request, branch):
 @protected("manage_company")
 def market_settings(request, branch):
     company = Company.objects.first() or Company.objects.create()
+    if not company.online_payments_enabled:
+        messages.info(request, "Online delivery settings are disabled in manual order mode.")
+        return redirect("payment_policy_settings")
     selected = None
     zone_id = request.GET.get("zone", "")
     if zone_id.isdigit():
@@ -2652,6 +2655,10 @@ def online_payments(request, branch):
     from .models import PaymentConfiguration
     from core import services as core_services
     from .forms import ReceivingAccountForm
+    if not core_services.company_policy().online_payments_enabled:
+        if request.method == "POST" or not MarketPaymentAttempt.objects.filter(order__branch=branch).exists():
+            messages.info(request, "Online payments are switched off. Manage manual mode in Payment settings.")
+            return redirect("payment_policy_settings")
     configuration = PaymentConfiguration.objects.filter(pk=1).first() or PaymentConfiguration(provider=hubtel.selected_provider())
     account_form = ReceivingAccountForm(
         request.POST if request.method == "POST" and request.POST.get("action") == "receiving_accounts" else None,

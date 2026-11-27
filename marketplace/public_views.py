@@ -44,6 +44,10 @@ class FeedbackForm(forms.Form):
 def public_page(request, slug):
     if slug not in PAGES:
         raise Http404
+    if slug == "delivery":
+        from core.services import company_policy
+        if not company_policy().online_payments_enabled:
+            raise Http404("Online delivery is disabled.")
     page = PAGES[slug]
     topics = {"wholesale": "Wholesale enquiry", "product": "Product enquiry", "order": "Order support"}
     form = FeedbackForm(

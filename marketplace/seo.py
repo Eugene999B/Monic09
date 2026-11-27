@@ -59,6 +59,9 @@ def sitemap(request):
         [f"https://{COMPANY_HOST}{path}" for path in COMPANY_PAGES]
         if host == COMPANY_HOST else [f"https://{MARKET_HOST}/market/"]
     )
+    from core.services import company_policy
+    if host == COMPANY_HOST and not company_policy().online_payments_enabled:
+        urls = [url for url in urls if not url.endswith("/delivery/")]
     if host == MARKET_HOST:
         categories = Product.objects.filter(
             market_listing__enabled=True, active=True

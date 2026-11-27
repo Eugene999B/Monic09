@@ -21,8 +21,10 @@ def shell(request):
         market_unread = ConversationMessage.objects.filter(
             read_by_staff=False
         ).exclude(sender_type="staff").count()
+    company = Company.objects.first() or Company()
     return {
-        "company": Company.objects.first() or Company(),
+        "company": company,
+        "online_payments_enabled": company.online_payments_enabled,
         "branches": branches,
         "current_branch": current,
         "online_order_attention": online_order_attention,
