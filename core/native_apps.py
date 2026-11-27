@@ -100,30 +100,14 @@ def app_metadata(kind):
 @require_GET
 def customer_downloads(request):
     from django.shortcuts import redirect
-    return redirect('/market/')
-    from marketplace.views import _market_context
-    app = app_metadata("customer")
-    return render(request, "native_apps/customer.html", _market_context(
-        request, title="Get the MO9 Market app", app=app,
-    ))
+    return redirect("/market/")
 
 
 @require_GET
 @login_required
 def staff_downloads(request):
     from django.shortcuts import redirect
-    return redirect('/workspace/')
-    # Keeping the page private also keeps staff distribution separate from customer SEO.
-    if not request.user.is_active:
-        from django.core.exceptions import PermissionDenied
-        raise PermissionDenied
-    app = app_metadata("staff")
-    response = render(request, "native_apps/staff.html", {
-        "title": "Get the MO9 Staff app", "app": app,
-    })
-    response["Cache-Control"] = "private, no-store"
-    response["X-Robots-Tag"] = "noindex, nofollow, noarchive"
-    return response
+    return redirect("/workspace/")
 
 
 @require_GET
