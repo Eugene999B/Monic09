@@ -1,0 +1,56 @@
+name: Verify independent MO9 foundation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mo9-ci
+  cancel-in-progress: true
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: monic09
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: monic09
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U monic09"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://monic09:ci-only-password@localhost:5432/monic09
+      DJANGO_SECRET_KEY: ci-only-nonproduction-key-at-least-32-characters
+      DJANGO_DEBUG: "1"
+      SECURE_SSL_REDIRECT: "0"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,testserver,monic09.invalid,market.monic09.invalid,staff.monic09.invalid"
+      SMS_ENABLED: "0"
+      SMS_SANDBOX: "1"
+      EMAIL_DELIVERY_ENABLED: "0"
+      EMAIL_AUTOMATIONS_ENABLED: "0"
+      MONIC09_EMAIL_ENABLED: "0"
+      MONIC09_EMAIL_CENTER_ENABLED: "0"
+      HUBTEL_CHECKOUT_ENABLED: "0"
+      PAYSTACK_CUSTOMER_MOMO_ENABLED: "0"
+      PAYSTACK_POS_MOMO_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt -c requirements.lock
+      - run: python -m compileall -q config core marketplace scripts native/scripts
+      - run: python manage.py check
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py migrate --noinput
+      - run: python scripts/prepare_logo.py
+      - run: python native/scripts/branding.py --channel customer
+      - run: python native/scripts/branding.py --channel staff
+      - run: python manage.py collectstatic --noinput
+      - run: node --test native/mobile/tests/profiles.test.mjs native/desktop/tests/security.test.cjs
+      - name: Test isolated brand, routing and transaction controls
+        run: python manage.py test core.test_branding core.test_domain_routing core.test_financial_integrity core.test_security_hardening --noinput
