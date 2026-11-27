@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/import-foundation.yml'
+      - 'migration/import_foundation.py'
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,6 +18,7 @@ jobs:
       - name: Import pinned source and transform
         run: |
           test "$GITHUB_REPOSITORY" = "Eugene999B/Monic09"
+          test ! -f manage.py
           git clone --no-tags https://github.com/Eugene999B/KOFAD.git "$RUNNER_TEMP/source-app"
           git -C "$RUNNER_TEMP/source-app" checkout --detach f3bb7d597bf59461a6eb68e4cc99c979d648ceed
           python -m pip install Pillow cairosvg
