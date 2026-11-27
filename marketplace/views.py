@@ -1283,6 +1283,8 @@ def payment_launch(request, customer, pk):
     handoff reliable while retaining a visible fallback link.
     """
     order = get_object_or_404(OnlineOrder, pk=pk, customer=customer)
+    if order.is_order_request or not (Company.objects.first() or Company()).online_payments_enabled:
+        return redirect("market_order", pk=order.pk)
     if order.payment_status == "paid":
         return redirect("market_order", pk=order.pk)
 
@@ -1424,6 +1426,8 @@ def customer_orders(request, customer):
 def customer_momo_phone_verify(request, customer, pk):
     """A verified first-time SMS must precede any Paystack direct MoMo charge."""
     order = get_object_or_404(OnlineOrder, pk=pk, customer=customer)
+    if order.is_order_request or not (Company.objects.first() or Company()).online_payments_enabled:
+        return redirect("market_order", pk=order.pk)
     try:
         action = request.POST.get("action", "verify")
         if action not in {"verify", "resend"}:

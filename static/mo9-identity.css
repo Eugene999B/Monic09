@@ -67,3 +67,41 @@ html[data-theme="dark"] .login-page .premium-login-card input{background:#413249
 html[data-theme="dark"] body[data-session-zone="staff"] .page-heading{background:linear-gradient(110deg,#382a46,#482e40);border-color:#5f4a64}
 html[data-theme="dark"] .market-body .public-site-header,html[data-theme="dark"] .market-body .shop-shell-header,html[data-theme="dark"] .market-body .market-auth-header{background:#30233b!important;border-color:#55445c!important}
 @media(max-width:760px){.login-page .premium-login-layout{margin:12px!important;border-radius:22px!important;display:flex!important;flex-direction:column!important}.login-page .premium-login-story{min-height:0!important;padding:25px!important}.login-page .login-command-map{display:none!important}.login-page .login-story-bottom{display:none!important}.login-page .premium-login-card{padding:24px!important}.mo9-request-layout{grid-template-columns:minmax(0,1fr);margin:16px auto 30px}.mo9-request-intro{grid-column:auto}.mo9-request-line{flex-wrap:wrap}.market-body .mo9-hero{border-radius:0 0 24px 24px}body[data-session-zone="staff"] .page-heading{padding:14px!important}}
+
+/* Final MO9 signature surfaces: distinct visual hierarchies for each workspace. */
+.staff-dashboard-refined .executive-hero{background:linear-gradient(115deg,#352344,#74466d 62%,#925775)!important;border-radius:28px!important;color:#fff!important;padding:clamp(22px,4vw,45px)!important;position:relative;overflow:hidden;isolation:isolate}
+.staff-dashboard-refined .executive-hero:after{content:"";position:absolute;inset:0;background:url("marketplace/mo9-hero-form.svg") right center/cover;opacity:.18;z-index:-1;pointer-events:none}
+.staff-dashboard-refined .executive-hero h2{font-family:Georgia,serif;font-weight:500!important;font-size:clamp(29px,3.4vw,50px)!important;color:white!important}
+.staff-dashboard-refined .executive-hero-copy>p{color:#f3dbe8!important}
+.mo9-dashboard-mode{display:inline-flex;border:1px solid #ffffff50;border-radius:30px;padding:7px 12px;font-size:10px;letter-spacing:.1em;color:#ffe3d7;background:#ffffff15;margin-bottom:14px}
+.mo9-dashboard-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.mo9-dashboard-actions a{display:grid;gap:8px;border-radius:20px;padding:22px;color:#392541!important;background:#eee4fa;border:1px solid #ded1ed;text-decoration:none}
+.mo9-dashboard-actions a:nth-child(2){background:#fbe3dc;border-color:#ecd1cb}
+.mo9-dashboard-actions a:nth-child(3){background:#dff2eb;border-color:#cbe4da}
+.mo9-dashboard-actions a>span{font-size:10px;font-weight:800;letter-spacing:.1em}
+.mo9-dashboard-actions a>strong{font-size:20px;font-weight:700}
+.mo9-dashboard-actions a>small{font-size:12px}
+.staff-dashboard-refined .executive-kpis article{border-radius:20px!important;border-top:4px solid #a772a4!important}
+.staff-dashboard-refined .executive-kpis article.success{border-top-color:#228b78!important}
+.staff-dashboard-refined .executive-kpis article.danger{border-top-color:#b63d4d!important}
+.staff-dashboard-refined .executive-kpis article.warning{border-top-color:#ac722f!important}
+.mo9-shop-mode-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f4e8f5;border:1px solid #e8d8e8;border-radius:18px;margin:12px 0;padding:13px 18px;color:#472c4c}
+.mo9-shop-mode-banner>span{font-weight:800;background:#fff5f6;padding:8px 11px;border-radius:12px}
+.mo9-shop-mode-banner p{flex:1;min-width:180px;margin:0}
+.mo9-shop-mode-banner a{font-weight:750;color:#663c68}
+.market-body .market-shop-lead{position:relative;overflow:hidden;isolation:isolate}
+.market-body .market-shop-lead:after{content:"";position:absolute;inset:0;background:url("marketplace/mo9-hero-flow.svg") right center/cover;opacity:.22;z-index:-1;pointer-events:none}
+.market-body .market-shop-lead h2{font-family:Georgia,serif;font-weight:500!important;color:#fff!important}
+.market-body .shop-catalog-head h1{font-family:Georgia,serif;font-weight:500!important}
+.market-body .shop-category-strip a{border-radius:999px!important}
+.market-body .shop-category-strip a.active{background:#673e69!important;color:#fff!important}
+.market-body .premium-access-card{background:#fffafd!important;border:1px solid #eadbeb!important;border-radius:28px!important;box-shadow:0 20px 60px #70456a16!important}
+.market-body .premium-access-card h1{font-family:Georgia,serif!important;font-weight:500!important;color:#542c50!important}
+.market-body .premium-market-access{background:radial-gradient(ellipse at 0 5%,#e9daf5,transparent 52%),radial-gradient(ellipse at 100% 100%,#fce1d6,transparent 55%),#faf4fb!important}
+html[data-theme="dark"] .market-body .premium-market-access{background:#251c32!important}
+html[data-theme="dark"] .market-body .premium-access-card{background:#33263e!important;border-color:#5c4765!important}
+html[data-theme="dark"] .market-body .premium-access-card h1{color:#f9dce9!important}
+html[data-theme="dark"] .mo9-shop-mode-banner{background:#3c2d44;color:#f4e3f5;border-color:#5c4866}
+html[data-theme="dark"] .mo9-shop-mode-banner>span{background:#503c55}
+html[data-theme="dark"] .mo9-shop-mode-banner a{color:#f1c3e3}
+@media(max-width:760px){.mo9-dashboard-actions{grid-template-columns:1fr;gap:8px}.mo9-dashboard-actions a{padding:15px}.mo9-dashboard-actions a>strong{font-size:18px}.mo9-shop-mode-banner{gap:8px}.mo9-shop-mode-banner p{flex:0 0 100%}.staff-dashboard-refined .executive-hero{border-radius:20px!important}}

@@ -17,6 +17,8 @@ from marketplace.models import PaymentConfiguration
 class PosMomoPaymentFlowTests(Fixtures, TestCase):
     def setUp(self):
         self.setup_data()
+        from core.models import Company
+        Company.objects.update(online_payments_enabled=True)
         self.authenticate_client()
         PaymentConfiguration.objects.update_or_create(pk=1, defaults={"provider": "paystack"})
         self.customer.phone = "+233551234567"

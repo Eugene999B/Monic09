@@ -8,6 +8,10 @@ from .models import OnlineOrder, OrderEvent
 @transaction.atomic
 def review_request(user, order, action, note=""):
     order = OnlineOrder.objects.select_for_update().get(pk=order.pk)
+    if not user.has_perm("core.operate_sales") and not user.has_perm("core.manage_company"):
+        raise ValidationError("You do not have permission to review orders.")
+    if not user.is_superuser and not user.access.branches.filter(pk=order.branch_id).exists():
+        raise ValidationError("You do not have access to this location.")
     if not order.is_order_request or order.payment_status != "unpaid" or order.sale_document_id or order.payment_attempts.exists():
         raise ValidationError("This is not an unpaid order request.")
     transitions = {"request_received": {"review": "request_reviewed", "cancel": "cancelled"}, "request_reviewed": {"close": "request_closed", "cancel": "cancelled"}}

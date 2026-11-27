@@ -583,6 +583,7 @@ def post_trade(user, branch, payload, key, kind="sale", *, online_markup_percent
     request.save(update_fields=["document"])
     audit(user, branch, kind + ".posted", doc.reference, {
         "total": str(total), "paid": str(paid), "overrides": overrides,
+        "manual_momo_confirmed": bool(kind == "sale" and payload.get("manual_momo_confirmed") is True and not company.online_payments_enabled),
         "elevated_authority": elevated, "credit_override": str(credit_override),
         "override_reason": override_reason if overrides or credit_override else "",
         "external_reference": external_reference if kind == "purchase" else "",

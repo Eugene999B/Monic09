@@ -28,6 +28,7 @@ class MarketFixtures(TestCase):
     def setUp(self):
         self.branch = Branch.objects.create(name="Main", code="main", active=True)
         Company.objects.create(
+            online_payments_enabled=True,
             name="MONIC 09 Enterprise",
             currency="GHS",
             phone="+233241112222",
@@ -102,7 +103,7 @@ class MarketPublicExperienceTests(MarketFixtures):
         self.assertContains(response, "Shop the Market")
         self.assertContains(response, "Featured picks")
         self.assertContains(response, "mo9-hero")
-        self.assertContains(response, "Everything for today.")
+        self.assertContains(response, "A new standard.")
         self.assertContains(response, "Bulk and wholesale")
         self.assertNotContains(response, "home-hero-products")
         self.assertNotContains(response, "SHOP BY DEPARTMENT")

@@ -24,7 +24,7 @@
 <section class="mo9-service-bar" aria-label="What you can do with MO9">
 <article><span class="mo9-service-icon" aria-hidden="true">◈</span><div><strong>Retail essentials</strong><p>Shop individual products and practical supplies.</p></div></article>
 <article><span class="mo9-service-icon" aria-hidden="true">▣</span><div><strong>Bulk and wholesale</strong><p>Get the quantities your business needs.</p></div></article>
-<article><span class="mo9-service-icon" aria-hidden="true">↗</span><div><strong>Delivery or collection</strong><p>Choose an available fulfilment option at checkout.</p></div></article>
+<article><span class="mo9-service-icon" aria-hidden="true">↗</span><div>{% if online_payments_enabled %}<strong>Delivery or collection</strong><p>Choose an available fulfilment option at checkout.</p>{% else %}<strong>Personal order service</strong><p>Send your selection and our team will contact you.</p>{% endif %}</div></article>
 </section>
 <section class="mo9-section" aria-labelledby="mo9-categories-title">
 <div class="mo9-section-top"><div><p class="mo9-eyebrow">DISCOVER THE MARKET</p><h2 id="mo9-categories-title">Find what you need, faster.</h2><p class="mo9-section-lead">Browse everyday categories or speak to our team about repeat and higher-volume purchases.</p></div><a class="mo9-section-link" href="/market/">Browse the Market →</a></div>
@@ -67,7 +67,7 @@
 {% if company.secondary_phone %}<a href="tel:{{ company.secondary_phone }}" class="contact-method-card"><span>CALL</span><strong>{{ company.secondary_phone }}</strong><small>Alternative business number</small></a>{% endif %}
 {% if company.email %}<a href="mailto:{{ company.email }}" class="contact-method-card"><span>EMAIL</span><strong>{{ company.email }}</strong><small>Business enquiries</small></a>{% endif %}
 {% if company.whatsapp_phone %}<a href="https://wa.me/{{ company.whatsapp_phone|cut:'+' }}" target="_blank" rel="noopener" class="contact-method-card"><span>WHATSAPP</span><strong>{{ company.whatsapp_phone }}</strong><small>Open WhatsApp chat</small></a>{% endif %}
-<a href="/market/messages/" class="contact-method-card contact-method-chat"><span>MO9 CHAT</span><strong>{% if market_customer %}Message customer care{% else %}Sign in to chat with us{% endif %}</strong><small>Product, order and delivery support.</small></a>
+<a href="/market/messages/" class="contact-method-card contact-method-chat"><span>MO9 CHAT</span><strong>{% if market_customer %}Message customer care{% else %}Sign in to chat with us{% endif %}</strong><small>Product and order support.</small></a>
 {% if company.address %}<div class="contact-method-card contact-method-static"><span>LOCATION</span><strong>{{ company.address }}</strong><small>Business address</small></div>{% endif %}
 </div>
 </section>

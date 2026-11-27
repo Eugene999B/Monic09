@@ -23,6 +23,8 @@ SETTINGS = dict(
 class PosPaystackMomoTests(Fixtures, TestCase):
     def setUp(self):
         self.setup_data()
+        from core.models import Company
+        Company.objects.update(online_payments_enabled=True)
         self.customer.phone = "+233551234567"
         self.customer.email = "customer@example.test"
         self.customer.save(update_fields=["phone", "email"])

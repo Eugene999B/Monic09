@@ -9,6 +9,10 @@ from .tests import MarketFixtures
 
 
 class ManualOrderModeTests(MarketFixtures):
+    def setUp(self):
+        super().setUp()
+        Company.objects.update(online_payments_enabled=False)
+
     @patch("marketplace.hubtel.requests.post")
     @patch("marketplace.services.requests.post")
     def test_order_requests_do_not_charge_reserve_or_post(self, paystack, hubtel):
@@ -50,3 +54,29 @@ class ManualOrderModeTests(MarketFixtures):
         self.assertEqual(self.client.get("/delivery/").status_code, 404)
         with self.assertRaises(ValidationError):
             services.delivery_quote("5.6", "-0.2")
+
+    def test_checkout_and_staff_request_pages(self):
+        session = self.client.session
+        session["market_customer_id"] = self.customer.pk
+        session["market_cart"] = {str(self.listing.pk): 2}
+        session.save()
+        page = self.client.get("/market/checkout/")
+        self.assertContains(page, "Send order request")
+        self.assertNotContains(page, "Make payment")
+        response = self.client.post("/market/checkout/", {"fulfilment": "pickup", "recipient_name": self.customer.full_name, "phone": self.customer.phone, "email": self.customer.email, "customer_note": "Please call me"})
+        self.assertEqual(response.status_code, 302)
+        order = OnlineOrder.objects.get()
+        self.assertEqual(order.status, "request_received")
+        detail = self.client.get(response["Location"])
+        self.assertContains(detail, "No online payment has been collected")
+        self.client.force_login(self.staff)
+        session = self.client.session
+        session["access_version"] = self.staff.access.session_version
+        session["mfa_ok"] = True
+        session["branch"] = self.branch.pk
+        session.save()
+        queue = self.client.get("/online-orders/")
+        self.assertContains(queue, order.public_reference)
+        detail = self.client.get("/online-orders/" + str(order.pk) + "/")
+        self.assertContains(detail, "Please call me")
+        self.assertNotContains(detail, "Verify with Paystack")
