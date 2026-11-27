@@ -56,4 +56,6 @@ def prepare_logo():
 
 if __name__=="__main__":
     prepare_logo()
+    from rebase_grove_palette import apply_palette
+    apply_palette()
     print("MO9 Grove brand assets generated.")

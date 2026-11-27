@@ -22,7 +22,7 @@ def print_fonts():
 
 @lru_cache(maxsize=1)
 def official_logo_bytes():
-    """PNG generated from the owner's uploaded master, never legacy artwork."""
+    """PNG generated from the current Grove identity artwork."""
     path=settings.BASE_DIR / "static" / "brand" / "monic09-logo-transparent.png"
     if not path.exists():
         # Developer/test environments may not have run prepare_logo yet.
