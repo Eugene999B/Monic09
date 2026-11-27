@@ -86,6 +86,14 @@ class BrandingConsistencyTests(SimpleTestCase):
                 self.assertEqual(actual.size,(size,size))
                 self.assertEqual(actual.convert("RGBA").tobytes(),expected.tobytes())
 
+    def test_signature_mark_has_transparent_background_and_two_brand_colours(self):
+        from scripts.prepare_logo import mark
+        image = mark()
+        self.assertEqual(image.getpixel((176, 176))[3], 0)
+        colours = set(image.getdata())
+        self.assertIn((24, 35, 58, 255), colours)
+        self.assertIn((52, 86, 201, 255), colours)
+
     def test_favicon_endpoint_delivers_correct_type(self):
         from django.test import Client
         from django.test import override_settings
