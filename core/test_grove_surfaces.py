@@ -17,6 +17,7 @@ class GrovePublicSurfaceTests(TestCase):
                 self.assertContains(response, static("brand/favicon-96.png"))
                 self.assertNotContains(response, 'href="/apps/"')
                 self.assertNotContains(response, 'href="/staff/app/"')
+        self.assertContains(self.client.get("/"), "Staff login")
         login=self.client.get("/login/")
         self.assertContains(login,'name="username"')
         self.assertContains(login,'name="password"')

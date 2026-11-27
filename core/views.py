@@ -15,7 +15,7 @@ from django.contrib.auth.models import User
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import connection, transaction
-from django.db.models import F, Q, Sum
+from django.db.models import F, Q, Sum, Count
 from django.db.models.functions import TruncDate
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -2037,10 +2037,24 @@ def communications(request, branch):
     from .whatsapp_delivery import configuration_error, queue_whatsapp
     whatsapp_cloud_ready = not configuration_error()
     redirect_suffix = ""
+    can_manage = request.user.is_superuser or request.user.has_perm("core.manage_company")
+    staff_directory = Access.objects.filter(user__is_active=True, branches=branch).exclude(recovery_phone="").select_related("user").order_by("user__username").distinct() if can_manage else Access.objects.none()
+    archived = can_manage and request.GET.get("history") == "archive"
     if request.method == "POST":
         try:
             action = request.POST.get("action", "send_compose")
-            if action == "delete":
+            if action == "restore":
+                if not can_manage:
+                    raise PermissionDenied("Company management permission is required.")
+                with transaction.atomic():
+                    item = get_object_or_404(Message.objects.select_for_update(), pk=request.POST.get("id"), branch=branch, archived_at__isnull=False)
+                    item.archived_at = None
+                    item.archived_by = None
+                    item.save(update_fields=["archived_at", "archived_by"])
+                    s.audit(request.user, branch, "communication.restored", item.pk, {"channel": item.channel}, category="communications", entity_type="message", entity_id=str(item.pk))
+                messages.success(request, "Message restored to active history.")
+                return redirect("/communications/?history=archive#sms-history")
+            elif action == "delete":
                 if not (request.user.is_superuser or request.user.has_perm("core.manage_company")):
                     raise PermissionDenied("Company management permission is required to delete communication history.")
                 item = get_object_or_404(
@@ -2094,7 +2108,7 @@ def communications(request, branch):
                 key = uuid.UUID(request.POST.get("key", ""))
                 if channel not in ("sms", "whatsapp"):
                     raise ValidationError("Choose SMS or WhatsApp.")
-                if target not in ("one", "selected", "all", "manual"):
+                if target not in ("one", "selected", "all", "manual", "staff"):
                     raise ValidationError("Choose who should receive the message.")
                 if not body:
                     raise ValidationError("Type a message first.")
@@ -2130,6 +2144,17 @@ def communications(request, branch):
                     selected = list(customers[:201])
                     if customers.count() > 200:
                         raise ValidationError("This location has more than 200 customer numbers. Use selected customers in smaller groups.")
+                elif target == "staff":
+                    if not can_manage or channel != "sms":
+                        raise PermissionDenied("Staff SMS requires company management permission.")
+                    if request.POST.get("confirm_staff") != "yes":
+                        raise ValidationError("Confirm the staff recipients before sending.")
+                    staff_ids = request.POST.getlist("staff_ids")
+                    if not staff_ids or len(staff_ids) > 200 or any(not value.isdigit() for value in staff_ids):
+                        raise ValidationError("Select 1 to 200 staff recipients.")
+                    selected_staff = list(staff_directory.filter(pk__in=staff_ids))
+                    if len(selected_staff) != len(set(staff_ids)):
+                        raise ValidationError("A selected staff account is not available in this location.")
                 else:
                     manual_phone = request.POST.get("phone", "").strip()
                     if not manual_phone:
@@ -2140,6 +2165,15 @@ def communications(request, branch):
                 if target == "manual":
                     normalized = normalize_phone(manual_phone)
                     recipients.append((None, normalized, "Manual number"))
+                elif target == "staff":
+                    for access in selected_staff:
+                        try:
+                            normalized = normalize_phone(access.recovery_phone)
+                        except ValidationError:
+                            continue
+                        if normalized not in seen:
+                            seen.add(normalized)
+                            recipients.append((None, normalized, "Staff: " + (access.user.get_full_name() or access.user.username)))
                 else:
                     for party in selected:
                         try:
@@ -2217,8 +2251,11 @@ def communications(request, branch):
 
     communication_policy = CommunicationSettings.objects.first() or CommunicationSettings.objects.create()
     debt_policy = DebtSettings.objects.first() or DebtSettings.objects.create()
+    all_messages = Message.objects.filter(branch=branch, archived_at__isnull=True)
+    sms_counts = {row["status"]: row["count"] for row in all_messages.filter(channel="sms").values("status").annotate(count=Count("pk"))}
+    history = Message.objects.filter(branch=branch, archived_at__isnull=not archived)
     rows = list(
-        Message.objects.filter(branch=branch, archived_at__isnull=True).select_related(
+        history.select_related(
             "party", "management_contact", "created_by", "submitted_by"
         ).order_by("-created_at")[:120]
     )
@@ -2263,7 +2300,14 @@ def communications(request, branch):
         .order_by("name", "pk")
     )
     return render(request, "communications.html", {
-        "title": "Communications",
+        "title": "SMS Center",
+        "staff_directory": staff_directory,
+        "can_manage_sms": can_manage,
+        "archived_history": archived,
+        "sms_total": sum(sms_counts.values()),
+        "sms_delivered": sms_counts.get("delivered", 0),
+        "sms_sent": sms_counts.get("accepted", 0),
+        "sms_failed": sum(sms_counts.get(status, 0) for status in ("failed", "expired", "undelivered", "unknown")),
         "key": str(uuid.uuid4()),
         "parties": parties,
         "customer_count": len(parties),

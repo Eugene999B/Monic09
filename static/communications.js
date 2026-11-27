@@ -39,12 +39,15 @@
     } else if (target === "all") {
       const all = document.querySelector(".comms-all-summary strong")?.textContent?.trim() || "All customers";
       recipientSummary.textContent = all;
+    } else if (target === "staff") {
+      recipientSummary.textContent = document.querySelectorAll('input[name="staff_ids"]:checked').length + " staff selected";
     } else {
       recipientSummary.textContent = manualPhone?.value.trim() ? "1 number" : "Enter a number";
     }
   }
 
   function setChannel(channel) {
+    if (channel === "whatsapp" && targetInput.value === "staff") setTarget("one");
     channelInput.value = channel;
     document.querySelectorAll("[data-comms-channel]").forEach(button => {
       const active = button.dataset.commsChannel === channel;
@@ -66,6 +69,7 @@
   }
 
   function setTarget(target) {
+    if (target === "staff" && channelInput.value !== "sms") setChannel("sms");
     targetInput.value = target;
     document.querySelectorAll("[data-comms-target]").forEach(button => {
       const active = button.dataset.commsTarget === target;
@@ -135,6 +139,13 @@
   customerChecks.forEach(input => input?.addEventListener("change", updateRecipientSummary));
   oneCustomer?.addEventListener("change", updateRecipientSummary);
   manualPhone?.addEventListener("input", updateRecipientSummary);
+  document.querySelectorAll('input[name="staff_ids"]').forEach(input => input.addEventListener("change", updateRecipientSummary));
+  form.addEventListener("submit", event => {
+    if (event.defaultPrevented) return;
+    if (!body.value.trim()) return;
+    const count=recipientSummary.textContent;
+    if (!window.confirm("Review message to "+count+":\n\n"+body.value+"\n\nContinue?")) event.preventDefault();
+  });
   body?.addEventListener("input", updateCharCount);
 
   document.querySelectorAll("[data-history-channel]").forEach(button => {

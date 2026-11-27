@@ -9,18 +9,19 @@
 </div>
 {% endblock %}
 {% block content %}
+<div class="mo9-sms-center">
 <section class="comms-hero">
   <div>
-    <p class="eyebrow">COMMUNICATIONS</p>
-    <h2>Message customers without the extra steps.</h2>
-    <p>Choose who should receive it, write once, and send through SMS or WhatsApp.</p>
+    <p class="eyebrow">MONIC 09 / COMMUNICATIONS</p>
+    <h2>Staff &amp; Customer SMS Center</h2>
+    <p>Choose recipients, prepare a message and track real delivery evidence.</p>
   </div>
   <div class="comms-live-state">
     <span class="comms-live-dot {% if sms_enabled and not sms_sandbox %}is-live{% endif %}"></span>
     <strong>{% if sms_enabled and not sms_sandbox %}Arkesel live{% elif sms_enabled %}SMS sandbox{% else %}SMS unavailable{% endif %}</strong>
   </div>
 </section>
-
+<div class="sms-metrics"><article><span>Total SMS records</span><strong>{{ sms_total }}</strong></article><article><span>Accepted by provider</span><strong>{{ sms_sent }}</strong></article><article><span>Delivered</span><strong>{{ sms_delivered }}</strong></article><article><span>Failed / unconfirmed</span><strong>{{ sms_failed }}</strong></article></div><nav class="sms-view-nav" aria-label="SMS center"><a href="#sms-compose">Compose</a><a href="#sms-history">Delivery history</a><a href="#sms-tools">Automation &amp; tools</a></nav>
 {% if whatsapp_launch %}
 <section class="comms-wa-ready">
   <div><strong>WhatsApp is ready for {{ whatsapp_launch.recipient_name|default:whatsapp_launch.recipient }}.</strong><span>The message is already filled in.</span></div>
@@ -34,7 +35,7 @@
 </section>
 {% endif %}
 
-<div class="comms-workspace">
+<div class="comms-workspace" id="sms-compose">
   <section class="panel comms-composer">
     <form method="post" id="comms-compose" data-whatsapp-cloud="{{ whatsapp_cloud_ready|yesno:'true,false' }}">
       {% csrf_token %}
@@ -58,7 +59,7 @@
         <button type="button" class="active" data-comms-target="one">One customer</button>
         <button type="button" data-comms-target="selected">Select customers</button>
         <button type="button" data-comms-target="all">All customers</button>
-        <button type="button" data-comms-target="manual">Any number</button>
+        <button type="button" data-comms-target="manual">Any number</button>{% if can_manage_sms %}<button type="button" data-comms-target="staff">Staff</button>{% endif %}
       </div>
 
       <div class="comms-target-pane" data-comms-pane="one">
@@ -113,6 +114,7 @@
         <input id="comms-manual-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="0240000000 or +233240000000">
       </div>
 
+      {% if can_manage_sms %}<div class="comms-target-pane hidden" data-comms-pane="staff"><label>Choose staff in this location</label><div class="comms-customer-list sms-staff-directory">{% for access in staff_directory %}<label class="sms-staff-row"><input type="checkbox" name="staff_ids" value="{{ access.pk }}"><span><strong>{{ access.user.get_full_name|default:access.user.username }}</strong><small>{{ access.recovery_phone }}</small></span></label>{% empty %}<p class="muted">No staff recovery numbers configured in this location.</p>{% endfor %}</div><label class="comms-confirm-all"><input type="checkbox" name="confirm_staff" value="yes"><span>I confirm these staff are intended recipients.</span></label></div>{% endif %}
       <div class="comms-quick-messages">
         <div class="comms-mini-head"><strong>Quick messages</strong><small>Tap to use</small></div>
         <div class="comms-template-row">
@@ -149,7 +151,7 @@
   </aside>
 </div>
 
-<section class="panel comms-automation-panel">
+<section class="panel comms-automation-panel" id="sms-tools">
   <div class="section-heading">
     <div><p class="eyebrow">AUTOMATIC MESSAGES</p><h2>Automatic messages</h2></div>
     {% if perms.core.manage_company %}<a href="/settings/communications/">Change rules →</a>{% endif %}
@@ -162,9 +164,10 @@
   </div>
 </section>
 
-<section class="panel comms-history-panel">
+<section class="panel comms-history-panel" id="sms-history">
   <div class="section-heading">
-    <div><p class="eyebrow">HISTORY</p><h2>Recent messages</h2><p class="muted">Sent means Arkesel accepted the SMS. Delivered appears only after delivery to the handset is confirmed. Deleting removes the item from this workspace while protected delivery/audit evidence remains.</p></div>
+    <div><p class="eyebrow">HISTORY</p><h2>{% if archived_history %}Archived messages{% else %}Delivery history{% endif %}</h2><p class="muted">Sent means Arkesel accepted the SMS. Delivered appears only after delivery to the handset is confirmed. Archiving keeps delivery and audit evidence intact.</p></div>
+    {% if can_manage_sms %}<div class="sms-history-links"><a class="button secondary" href="/communications/#sms-history">Active</a><a class="button secondary" href="/communications/?history=archive#sms-history">Archive</a></div>{% endif %}
     <div class="comms-history-filter" role="group" aria-label="Message history channel">
       <button type="button" class="active" data-history-channel="all">All</button>
       <button type="button" data-history-channel="sms">SMS</button>
@@ -185,6 +188,7 @@
         <td><span class="pill">{{ row.channel|upper }}</span><small data-sms-status="{{ row.pk }}">{{ row.status_label }}</small><small class="comms-status-error{% if not row.last_error %} hidden{% endif %}" data-sms-error="{{ row.pk }}">{{ row.last_error }}</small></td>
         <td>{{ row.created_at|date:"d M, H:i" }}</td>
         <td class="comms-row-action">
+          {% if archived_history %}<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ row.pk }}"><button class="button secondary" name="action" value="restore">Restore</button></form>{% else %}
           {% if row.channel == "whatsapp" and row.whatsapp_url %}
           <a class="button secondary comms-whatsapp-button" href="{{ row.whatsapp_url }}" target="_blank" rel="noopener">Open WhatsApp</a>
           {% elif perms.core.send_messages and row.channel == "whatsapp" %}
@@ -195,13 +199,13 @@
             {% endif %}
           {% endif %}
           {% if perms.core.manage_company %}
-          <form method="post" class="comms-delete-form" onsubmit="return confirm('Remove this message from Communication history? Delivery and audit evidence will still be preserved.');">{% csrf_token %}<input type="hidden" name="id" value="{{ row.pk }}"><button class="text-button danger" name="action" value="delete">Delete</button></form>
-          {% endif %}
+          <form method="post" class="comms-delete-form" onsubmit="return confirm('Remove this message from Communication history? Delivery and audit evidence will still be preserved.');">{% csrf_token %}<input type="hidden" name="id" value="{{ row.pk }}"><button class="text-button danger" name="action" value="delete">Archive</button></form>
+          {% endif %}{% endif %}
         </td>
       </tr>
       {% empty %}<tr><td colspan="5"><div class="empty"><h3>No messages yet.</h3><p>Your SMS and WhatsApp activity will appear here.</p></div></td></tr>{% endfor %}
       </tbody>
     </table>
   </div>
-</section>
+</section></div>
 {% endblock %}

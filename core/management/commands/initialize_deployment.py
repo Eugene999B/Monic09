@@ -34,26 +34,20 @@ class Command(BaseCommand):
                     validate_password(rotation_password, user=admin)
                     with transaction.atomic():
                         admin = User.objects.select_for_update().get(pk=admin.pk)
-                        admin.set_password(rotation_password)
-                        admin.save(update_fields=["password"])
                         access, _ = Access.objects.select_for_update().get_or_create(user=admin)
-                        access.force_password_change = True
-                        access.totp_secret = ""
-                        access.totp_last_step = -1
-                        access.save(update_fields=[
-                            "force_password_change", "totp_secret", "totp_last_step"
-                        ])
-                        audit(
-                            None, None, "admin.emergency_credential_rotated", admin.pk,
-                            {"force_password_change": True},
-                            category="security", severity="critical",
-                            entity_type="user", entity_id=str(admin.pk),
-                        )
-                    self.stdout.write(
-                        "ADMIN credential rotation applied; first sign-in must replace the temporary credential."
-                    )
+                        if not (admin.is_active and admin.is_superuser and access.force_password_change and not access.totp_secret):
+                            self.stdout.write("Existing claimed administrator preserved; no credential or MFA changes.")
+                        elif admin.check_password(rotation_password):
+                            self.stdout.write("Temporary ADMIN credential is already configured.")
+                        else:
+                            admin.set_password(rotation_password)
+                            admin.save(update_fields=["password"])
+                            access.session_version += 1
+                            access.save(update_fields=["session_version"])
+                            audit(None, None, "admin.initial_credential_rotated", admin.pk, {"force_password_change": True}, category="security", severity="critical", entity_type="user", entity_id=str(admin.pk))
+                            self.stdout.write("Unclaimed ADMIN temporary credential rotated; password change required.")
                 else:
-                    self.stdout.write("ADMIN credential rotation requested, but no ADMIN account exists.")
+                    self.stdout.write("No ADMIN account exists; use initial bootstrap.")
             if os.environ.get("MONIC09_LOAD_SHOWCASE_DATA", "").strip() == "1":
                 call_command("load_showcase_data", confirm_live_showcase=True)
             # Existing showcase environments must keep pace with newly added MO9 modules.
