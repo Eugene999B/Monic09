@@ -1094,6 +1094,8 @@ def _consume_map_lookup_budget(request):
 
 
 def market_location_search(request):
+    if not (Company.objects.first() or Company()).online_payments_enabled:
+        return JsonResponse({"error": "Online delivery is disabled."}, status=404)
     if not _map_access_allowed(request):
         return JsonResponse({"error": "Sign in to search locations."}, status=401)
     if not _consume_map_lookup_budget(request):
@@ -1106,6 +1108,8 @@ def market_location_search(request):
 
 
 def market_location_reverse(request):
+    if not (Company.objects.first() or Company()).online_payments_enabled:
+        return JsonResponse({"error": "Online delivery is disabled."}, status=404)
     if not _map_access_allowed(request):
         return JsonResponse({"error": "Sign in to use location services."}, status=401)
     if not _consume_map_lookup_budget(request):
@@ -1118,6 +1122,8 @@ def market_location_reverse(request):
 
 
 def market_delivery_quote(request):
+    if not (Company.objects.first() or Company()).online_payments_enabled:
+        return JsonResponse({"error": "Online delivery is disabled."}, status=404)
     if not _map_access_allowed(request):
         return JsonResponse({"error": "Sign in to calculate delivery."}, status=401)
     if not _consume_map_lookup_budget(request):

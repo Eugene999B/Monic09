@@ -44,12 +44,12 @@ class Command(BaseCommand):
                 user.groups.add(Group.objects.get(name="Owner"))
                 user.access.branches.add(branch)
             examples = [
-                ("KFD-001", "Classic leather sandals", "Footwear", 12, "pair", "box", "65.00", "720.00", "55.00", "600.00", "38.00", 240),
-                ("KFD-002", "Everyday cotton tee", "Apparel", 24, "piece", "carton", "45.00", "960.00", "38.00", "840.00", "25.00", 144),
-                ("KFD-003", "Utility paint brush 3 inch", "Hardware", 12, "piece", "box", "18.00", "192.00", None, "156.00", "9.00", 96),
-                ("KFD-004", "Stainless steel flask", "Homeware", 6, "piece", "carton", "85.00", "480.00", "72.00", "408.00", "45.00", 36),
-                ("KFD-005", "Canvas work gloves", "Hardware", 12, "pair", "pack", "12.00", "132.00", None, "108.00", "6.00", 8),
-                ("KFD-006", "Travel carryall", "Travel", 4, "piece", "box", "160.00", "600.00", "140.00", "520.00", "95.00", 24),
+                ("MO9-001", "Classic leather sandals", "Footwear", 12, "pair", "box", "65.00", "720.00", "55.00", "600.00", "38.00", 240),
+                ("MO9-002", "Everyday cotton tee", "Apparel", 24, "piece", "carton", "45.00", "960.00", "38.00", "840.00", "25.00", 144),
+                ("MO9-003", "Utility paint brush 3 inch", "Hardware", 12, "piece", "box", "18.00", "192.00", None, "156.00", "9.00", 96),
+                ("MO9-004", "Stainless steel flask", "Homeware", 6, "piece", "carton", "85.00", "480.00", "72.00", "408.00", "45.00", 36),
+                ("MO9-005", "Canvas work gloves", "Hardware", 12, "pair", "pack", "12.00", "132.00", None, "108.00", "6.00", 8),
+                ("MO9-006", "Travel carryall", "Travel", 4, "piece", "box", "160.00", "600.00", "140.00", "520.00", "95.00", 24),
             ]
             for sku, name, category, size, unit, pack, ru, rp, wu, wp, cost, qty in examples:
                 product, created = Product.objects.get_or_create(sku=sku, defaults={
