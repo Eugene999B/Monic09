@@ -13,6 +13,8 @@ class GrovePublicSurfaceTests(TestCase):
                 response = self.client.get(path)
                 self.assertContains(response, title)
                 self.assertContains(response, static("mo9-simple.css"))
+                self.assertContains(response, static("brand/favicon-32.png"))
+                self.assertContains(response, static("brand/favicon-96.png"))
                 self.assertNotContains(response, 'href="/apps/"')
                 self.assertNotContains(response, 'href="/staff/app/"')
         login=self.client.get("/login/")

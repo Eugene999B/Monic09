@@ -88,7 +88,7 @@ def favicon_png(request):
         from scripts.prepare_logo import prepare_logo
         prepare_logo()
     response = FileResponse(path.open("rb"), content_type="image/png")
-    response["Cache-Control"] = "public, max-age=86400"
+    response["Cache-Control"] = "public, max-age=300, must-revalidate"
     response["X-Content-Type-Options"] = "nosniff"
     return response
 

@@ -145,8 +145,5 @@ or business records were stored for offline use. Reconnect before continuing.</p
 
 @require_GET
 def market_install(request):
-    from marketplace.views import _market_context
-    from core.native_apps import app_metadata
-    return render(request, "native_apps/web_install.html",
-                  _market_context(request, title="Install MO9 Market",
-                                  app=app_metadata("customer")))
+    from django.shortcuts import redirect
+    return redirect("/market/")
