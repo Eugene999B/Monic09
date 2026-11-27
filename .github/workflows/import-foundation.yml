@@ -1,0 +1,33 @@
+name: Import independent MO9 foundation
+on:
+  push:
+    paths:
+      - '.github/workflows/import-foundation.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mo9-foundation
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Import pinned source and transform
+        run: |
+          test "$GITHUB_REPOSITORY" = "Eugene999B/Monic09"
+          git clone --no-tags https://github.com/Eugene999B/KOFAD.git "$RUNNER_TEMP/source-app"
+          git -C "$RUNNER_TEMP/source-app" checkout --detach f3bb7d597bf59461a6eb68e4cc99c979d648ceed
+          python -m pip install Pillow cairosvg
+          python migration/import_foundation.py "$RUNNER_TEMP/source-app"
+          git status --short
+      - name: Verify syntax and publish foundation
+        run: |
+          python -m compileall -q config core marketplace scripts native/scripts
+          git config user.name "MO9 foundation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git diff --cached --stat
+          git commit -m "Import and rebrand independent MONIC 09 application foundation"
+          git push origin HEAD:main
