@@ -171,7 +171,7 @@ The app includes inventory and transfers, sales/POS, accounting, receivables, cr
 See [launch gate](docs/MO9_LAUNCH_GATE.md). All operational information is provisional until verified. No production deployment is authorized by this import.
 """)
 # Remove the import workflow after successful copying; retained audit provenance is in the commit history.
-(ROOT/".github/workflows/import-foundation.yml").unlink(missing_ok=True)
+# Keep one-time workflow for audit; refuses to overwrite app.
 # The importer is not runtime application code and contains the original brand references.
-Path(__file__).unlink()
+# Keep migration helper for provenance; never invoke once application exists.
 print(f"Imported {copied} text source files, replaced brand and hero artwork; launch remains gated.")
