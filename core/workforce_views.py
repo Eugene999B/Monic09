@@ -99,7 +99,7 @@ def _card_dates(worker):
 
 
 def _card_serial(worker):
-    return f"KFD-{worker.employee_code}-{worker.card_token.hex[:6].upper()}"
+    return f"MO9-{worker.employee_code}-{worker.card_token.hex[:6].upper()}"
 
 
 def _draw_logo(pdf, x, y, size):
@@ -192,7 +192,7 @@ def _money(value, label):
 
 def _code():
     last = Worker.objects.order_by("-pk").values_list("pk", flat=True).first() or 0
-    return f"KFD-{last + 1:04d}"
+    return f"MO9-{last + 1:04d}"
 
 
 def _worker_payload(request):

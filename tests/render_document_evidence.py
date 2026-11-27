@@ -24,7 +24,7 @@ branch = Branch.objects.get(code="main")
 admin.access.force_password_change = False
 admin.access.save(update_fields=["force_password_change"])
 admin.access.branches.add(branch)
-worker, _ = Worker.objects.get_or_create(employee_code="KFD-EVIDENCE-001", defaults={
+worker, _ = Worker.objects.get_or_create(employee_code="MO9-EVIDENCE-001", defaults={
     "branch": branch, "first_name": "Akosua", "last_name": "Mensah-Boateng", "other_names": "Abena",
     "job_title": "Senior Sales & Operations Officer", "department": "Commercial Operations",
     "phone": "+233240000000", "email": "sample@example.test", "hire_date": date(2024, 4, 8),

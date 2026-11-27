@@ -527,7 +527,7 @@ class WorkforcePayrollAccountingTests(Fixtures, TestCase):
     def worker(self):
         from .models import Worker
         return Worker.objects.create(
-            branch=self.branch, employee_code="KFD-0001", first_name="Ama", last_name="Mensah",
+            branch=self.branch, employee_code="MO9-0001", first_name="Ama", last_name="Mensah",
             phone="0240000000", department="Operations", job_title="Store Officer",
             employment_type="permanent", status="active", hire_date="2026-01-01",
             base_salary=Decimal("1000.00"), recurring_allowance=Decimal("0.00"),

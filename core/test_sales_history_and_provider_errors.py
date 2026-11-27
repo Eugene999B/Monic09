@@ -43,7 +43,7 @@ class SaleHistoryEvidenceTests(Fixtures, TestCase):
 
     def test_untrusted_history_flag_without_matching_payment_never_proves_provider(self):
         doc = self.sale()
-        fake_ref = "KFD-POS-UNMATCHED"
+        fake_ref = "MO9-POS-UNMATCHED"
         HeldSale.objects.create(
             user=self.user, branch=self.branch, label=LABEL_PREFIX + fake_ref,
             cart={"payment_request": {

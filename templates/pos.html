@@ -106,8 +106,8 @@
   </section>
 </section>
 
-<section class="panel counter-sale-panel chalin-checkout-panel" id="checkout-panel" tabindex="-1">
-  <header class="chalin-checkout-head">
+<section class="panel counter-sale-panel mo9-checkout-panel" id="checkout-panel" tabindex="-1">
+  <header class="mo9-checkout-head">
     <div>
       <p class="eyebrow">{% if purchase %}STEP 2{% else %}STEP 2{% endif %}</p>
       <h2>{% if purchase %}Supplier & payment{% else %}Customer & payment{% endif %}</h2>
@@ -192,7 +192,7 @@
           {% if payment_methods|length > 1 %}<button type="button" class="payment-method-option" data-payment-method="split">Mixed</button>{% endif %}
         </div>
 
-        <div id="single-payment-wrap" class="single-payment-wrap chalin-single-payment">
+        <div id="single-payment-wrap" class="single-payment-wrap mo9-single-payment">
           <label for="single-payment-value">Amount received</label>
           <input id="single-payment-value" inputmode="decimal" type="number" min="0" step=".01" value="0">
           <div class="quick-money-row">
@@ -274,11 +274,11 @@
       {% endif %}
     </section>
 
-    <section class="chalin-total-panel">
+    <section class="mo9-total-panel">
       <p class="eyebrow">{% if purchase %}DELIVERY TOTAL{% else %}SALE TOTAL{% endif %}</p>
-      <div class="chalin-total-row"><span>Total due</span><strong>{{ company.currency }} <span id="checkout-total-due">0.00</span></strong></div>
-      <div class="chalin-total-row"><span>Paid now</span><strong>{{ company.currency }} <span id="checkout-paid-now">0.00</span></strong></div>
-      <div class="chalin-total-row chalin-balance-row"><span>Balance after sale</span><strong>{{ company.currency }} <span id="checkout-balance">0.00</span></strong></div>
+      <div class="mo9-total-row"><span>Total due</span><strong>{{ company.currency }} <span id="checkout-total-due">0.00</span></strong></div>
+      <div class="mo9-total-row"><span>Paid now</span><strong>{{ company.currency }} <span id="checkout-paid-now">0.00</span></strong></div>
+      <div class="mo9-total-row mo9-balance-row"><span>Balance after sale</span><strong>{{ company.currency }} <span id="checkout-balance">0.00</span></strong></div>
       <div class="checkout-progress"><span id="checkout-progress-fill"></span></div>
 
       <div class="chalin-complete-actions">

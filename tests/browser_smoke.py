@@ -31,7 +31,7 @@ demo_user = User.objects.get(username="demo")
 demo_user.access.branches.add(warehouse)
 main_branch = Branch.objects.get(code="main")
 demo_customer = Party.objects.get(branch=main_branch, kind="customer", name="Sample Trading Store")
-demo_product = Product.objects.get(sku="KFD-001")
+demo_product = Product.objects.get(sku="MO9-001")
 browser_debt = core_services.post_trade(
     demo_user,
     main_branch,
@@ -680,30 +680,30 @@ with sync_playwright() as p:
     assert market_page.locator(".commerce-global-search").count() == 0
     assert market_page.locator(".commerce-category-section").count() == 0
     assert market_page.get_by_text("SHOP BY DEPARTMENT", exact=False).count() == 0
-    assert market_page.locator(".kfd-hero").count() == 1
-    assert market_page.locator("[data-kfd-rotator] [data-hero-image]").count() == 1
+    assert market_page.locator(".mo9-hero").count() == 1
+    assert market_page.locator("[data-mo9-rotator] [data-hero-image]").count() == 1
     assert market_page.get_by_text("Everything for today.", exact=False).count() >= 1
-    assert market_page.locator(".kfd-category-grid .kfd-category").count() == 4
-    assert all(img.evaluate("node => node.complete && node.naturalWidth > 0") for img in market_page.locator(".kfd-category-grid .kfd-category img").all())
+    assert market_page.locator(".mo9-category-grid .mo9-category").count() == 4
+    assert all(img.evaluate("node => node.complete && node.naturalWidth > 0") for img in market_page.locator(".mo9-category-grid .mo9-category img").all())
     assert market_page.locator("[data-hero-image]").evaluate("img => img.naturalWidth > 0")
     assert market_page.locator(".home-featured-grid .market-product-card").count() <= 3
     assert market_page.locator(".public-mobile-actions").is_visible()
     assert market_page.locator(".market-cart-link").count() == 0
-    assert market_page.locator(".kfd-hero").evaluate("el => el.getBoundingClientRect().height") <= 400
+    assert market_page.locator(".mo9-hero").evaluate("el => el.getBoundingClientRect().height") <= 400
     assert market_page.locator("[data-hero-count]").inner_text() == "01 / 06"
     market_page.screenshot(path=str(out / "homepage-market-mobile.png"), full_page=True)
 
     market_page.set_viewport_size({"width":1440,"height":1000})
     market_page.goto("http://127.0.0.1:8000/")
-    assert market_page.locator(".kfd-hero").evaluate("el => el.getBoundingClientRect().height") <= 365
+    assert market_page.locator(".mo9-hero").evaluate("el => el.getBoundingClientRect().height") <= 365
     assert "monic09-home-hero-sharp" in market_page.locator("[data-hero-image]").get_attribute("src")
-    assert market_page.locator(".kfd-hero").evaluate("el => getComputedStyle(el).height !== 'auto'")
+    assert market_page.locator(".mo9-hero").evaluate("el => getComputedStyle(el).height !== 'auto'")
     # The title and primary action must not be clipped behind the navigation or
     # outside the actual slide viewport in the compact desktop composition.
-    assert market_page.locator(".kfd-hero").evaluate("""el => {
+    assert market_page.locator(".mo9-hero").evaluate("""el => {
         const hero = el.getBoundingClientRect();
         const title = el.querySelector("h1").getBoundingClientRect();
-        const cta = el.querySelector(".kfd-cta.primary").getBoundingClientRect();
+        const cta = el.querySelector(".mo9-cta.primary").getBoundingClientRect();
         return title.top >= hero.top - 1 && cta.bottom <= hero.bottom - 10;
     }""")
     assert market_page.get_by_role("button", name="Next photograph").is_visible()
@@ -726,10 +726,10 @@ with sync_playwright() as p:
         assert market_page.evaluate(
             "document.documentElement.scrollWidth <= window.innerWidth"
         ), f"Homepage overflow at {width}px"
-        assert market_page.locator(".kfd-hero").evaluate("""el => {
+        assert market_page.locator(".mo9-hero").evaluate("""el => {
             const hero = el.getBoundingClientRect();
             const head = el.querySelector("h1").getBoundingClientRect();
-            const action = el.querySelector(".kfd-cta.primary").getBoundingClientRect();
+            const action = el.querySelector(".mo9-cta.primary").getBoundingClientRect();
             return head.top >= hero.top - 1
                 && head.right <= hero.right + 1
                 && action.bottom <= hero.bottom - 4

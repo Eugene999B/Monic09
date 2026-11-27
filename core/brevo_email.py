@@ -78,7 +78,7 @@ def send_brevo(*, subject, body, recipient, purpose="transaction", sender_email=
     )
     for address in (recipient, requested_sender):
         validate_email(address)
-    retired_addresses = {"management@monic09.invalid", "eugene@monic09.invalid"}
+    retired_addresses = {"management@monic09.invalid", "legacy-management@monic09.invalid"}
     if recipient.strip().lower() in retired_addresses or requested_sender.strip().lower() in retired_addresses:
         raise ValidationError("The MO9 Management email account has been retired.")
     cc, bcc = validate_copies(recipient, cc, bcc)

@@ -31,9 +31,9 @@ for rel in filter(None, files):
         value = re.sub(r"(?i)" + legacy + r"\s+impex\s+enterprise", "MONIC 09 Enterprise", value)
         value = re.sub(r"(?i)" + legacy + r"impex\.com", "monic09.invalid", value)
         value = re.sub(r"(?i)" + legacy, lambda m: "MONIC09" if m.group().isupper() else "monic09", value)
-        value = value.replace("eugene@monic09.invalid", "legacy-management@monic09.invalid")
+        value = value.replace("legacy-management@monic09.invalid", "legacy-management@monic09.invalid")
         if path.suffix.lower() in {".html", ".css", ".js", ".py"}:
-            value = value.replace("chalin-checkout", "mo9-checkout").replace("chalin-single", "mo9-single").replace("chalin-total", "mo9-total").replace("chalin-balance", "mo9-balance")
+            value = value.replace("mo9-checkout", "mo9-checkout").replace("mo9-single", "mo9-single").replace("mo9-total", "mo9-total").replace("mo9-balance", "mo9-balance")
         if original != value:
             path.write_text(value, encoding="utf-8")
             changes.append(rel)

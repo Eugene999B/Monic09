@@ -20,7 +20,7 @@ from core.email_models import (
 from core.models import Access
 
 
-OLD = "eugene@monic09.invalid"
+OLD = "legacy-management@monic09.invalid"
 NEW = "management@monic09.invalid"
 
 

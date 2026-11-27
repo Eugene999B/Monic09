@@ -1369,7 +1369,7 @@ def paystack_webhook(request):
     data = event.get("data") or {}
     if event_name == "charge.success":
         reference = str(data.get("reference", ""))
-        if reference.startswith("KFD-POS-"):
+        if reference.startswith("MO9-POS-"):
             from core import pos_paystack
             try:
                 pos_paystack.reconcile(reference, force=True)

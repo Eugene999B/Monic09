@@ -497,10 +497,10 @@ html[data-theme="dark"] .sale-success-mark{background:#143a2c;color:#86d5ae}
 .chalin-cart-list .cart-empty{min-height:110px}
 .chalin-cart-total{margin:12px 0 0!important}
 
-.chalin-checkout-panel{height:auto!important;max-height:none!important;overflow:visible!important;display:block!important;align-self:start;padding:18px;position:sticky!important;top:90px!important}
-.chalin-checkout-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
-.chalin-checkout-head h2{font-size:21px;margin:2px 0 4px}.chalin-checkout-head .muted{font-size:10px;line-height:1.55;margin:0}.chalin-checkout-head .held-sales-launch{margin:0;white-space:nowrap}
-.chalin-checkout-panel>#checkout{display:grid!important;gap:12px}
+.mo9-checkout-panel{height:auto!important;max-height:none!important;overflow:visible!important;display:block!important;align-self:start;padding:18px;position:sticky!important;top:90px!important}
+.mo9-checkout-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.mo9-checkout-head h2{font-size:21px;margin:2px 0 4px}.mo9-checkout-head .muted{font-size:10px;line-height:1.55;margin:0}.mo9-checkout-head .held-sales-launch{margin:0;white-space:nowrap}
+.mo9-checkout-panel>#checkout{display:grid!important;gap:12px}
 .chalin-customer-card{padding:12px;border-radius:13px;margin:0;background:var(--white)}
 .chalin-customer-card .counter-customer-results{position:static!important;left:auto!important;right:auto!important;top:auto!important;margin-top:7px;box-shadow:none;max-height:190px}
 .chalin-customer-card .counter-new-customer{grid-template-columns:1fr;gap:7px}
@@ -510,16 +510,16 @@ html[data-theme="dark"] .sale-success-mark{background:#143a2c;color:#86d5ae}
 .chalin-section-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}.chalin-section-title h3{font-size:15px;margin:2px 0 0}.chalin-section-title>strong{font-size:17px;white-space:nowrap}
 .chalin-payment-card>label{margin-top:7px}.chalin-payment-card select{min-height:42px}
 .chalin-payment-card .counter-payment-fieldset{margin-top:12px}.chalin-payment-card .payment-method-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.chalin-single-payment{display:grid!important;grid-template-columns:minmax(0,1fr) 130px auto!important;align-items:end;gap:8px;margin-top:10px}
-.chalin-single-payment label{margin:0}.chalin-single-payment input{min-height:42px;height:42px;text-align:right;font-weight:750}
+.mo9-single-payment{display:grid!important;grid-template-columns:minmax(0,1fr) 130px auto!important;align-items:end;gap:8px;margin-top:10px}
+.mo9-single-payment label{margin:0}.mo9-single-payment input{min-height:42px;height:42px;text-align:right;font-weight:750}
 .quick-money-row{display:flex;align-items:center;gap:5px}.quick-money-row .button,.quick-money-row .text-button{margin:0;min-height:42px;padding:8px 11px;font-size:10px}
 .chalin-payment-card .compact-payment-grid{margin-top:10px}.chalin-payment-card #credit-fields{margin-top:10px}
 .chalin-payment-card .counter-override{margin-top:10px}
 
-.chalin-total-panel{padding:14px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,var(--paper),var(--white))}
-.chalin-total-panel>.eyebrow{margin-bottom:7px}
-.chalin-total-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:7px 0;border-bottom:1px solid var(--line);font-size:11px}
-.chalin-total-row strong{font-size:13px}.chalin-balance-row{border-bottom:0;padding-bottom:4px}
+.mo9-total-panel{padding:14px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,var(--paper),var(--white))}
+.mo9-total-panel>.eyebrow{margin-bottom:7px}
+.mo9-total-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:7px 0;border-bottom:1px solid var(--line);font-size:11px}
+.mo9-total-row strong{font-size:13px}.mo9-balance-row{border-bottom:0;padding-bottom:4px}
 .checkout-progress{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 12px}.checkout-progress span{display:block;height:100%;width:0;background:var(--teal);transition:width .18s ease}
 .chalin-complete-actions{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}.chalin-complete-actions .button{margin:0;min-height:48px}.chalin-complete-actions .complete-sale-button{font-size:12px;font-weight:800}
 .chalin-submit-hint{margin:8px 0 0;font-size:8.5px;line-height:1.5}
@@ -531,7 +531,7 @@ html[data-theme="dark"] .sale-success-mark{background:#143a2c;color:#86d5ae}
 .success-receipt-totals{padding-top:6px}.success-receipt-totals p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:4px 0;font-size:10px}.success-receipt-totals p:first-child strong{font-size:13px}
 .chalin-receipt-dialog .sale-success-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.chalin-receipt-dialog #receipt-view{display:flex;align-items:center;justify-content:center;text-decoration:none}
 
-html[data-theme="dark"] .chalin-customer-card,html[data-theme="dark"] .chalin-payment-card,html[data-theme="dark"] .chalin-total-panel,html[data-theme="dark"] .success-mini-receipt{background:#261421;border-color:var(--line)}
+html[data-theme="dark"] .chalin-customer-card,html[data-theme="dark"] .chalin-payment-card,html[data-theme="dark"] .mo9-total-panel,html[data-theme="dark"] .success-mini-receipt{background:#261421;border-color:var(--line)}
 
 @media(min-width:681px){
   body:has(#pos){overflow:auto!important}
@@ -544,18 +544,18 @@ html[data-theme="dark"] .chalin-customer-card,html[data-theme="dark"] .chalin-pa
 }
 @media(max-width:1100px) and (min-width:681px){
   .chalin-sale-layout{grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:14px}
-  .chalin-checkout-panel{position:static!important}
-  .chalin-single-payment{grid-template-columns:1fr 115px!important}.quick-money-row{grid-column:1/-1}
+  .mo9-checkout-panel{position:static!important}
+  .mo9-single-payment{grid-template-columns:1fr 115px!important}.quick-money-row{grid-column:1/-1}
 }
 @media(max-width:680px){
   body:has(#pos) main{padding-bottom:145px!important}
   .chalin-sale-layout{grid-template-columns:1fr;gap:14px}
   .chalin-sale-builder .counter-empty-state{min-height:190px}.chalin-sale-builder .counter-results{max-height:none!important}
   .chalin-cart-panel{padding:14px;margin-top:12px}.chalin-cart-list{max-height:none!important}
-  .chalin-checkout-panel{position:static!important;padding:14px!important}
-  .chalin-checkout-head{flex-direction:column}.chalin-checkout-head .held-sales-launch{width:100%}
+  .mo9-checkout-panel{position:static!important;padding:14px!important}
+  .mo9-checkout-head{flex-direction:column}.mo9-checkout-head .held-sales-launch{width:100%}
   .chalin-payment-card .payment-method-picker{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .chalin-single-payment{grid-template-columns:1fr 120px!important}.quick-money-row{grid-column:1/-1}
+  .mo9-single-payment{grid-template-columns:1fr 120px!important}.quick-money-row{grid-column:1/-1}
   .chalin-complete-actions{grid-template-columns:1fr}.chalin-complete-actions .complete-sale-button{order:-1}
   .chalin-receipt-dialog{width:calc(100% - 18px);padding:18px 14px}.success-receipt-meta{flex-direction:column}.chalin-receipt-dialog .sale-success-actions{grid-template-columns:1fr}
 }
@@ -840,15 +840,15 @@ td small{font-size:11px}.reference{font-size:12px;color:#55514c}
 .admin-metrics small{font-size:11px}.admin-metrics strong{font-size:25px}
 
 .chalin-sale-layout{gap:20px}
-.chalin-cart-panel,.chalin-checkout-panel,.chalin-customer-card,.chalin-payment-card,.chalin-total-panel{
+.chalin-cart-panel,.mo9-checkout-panel,.chalin-customer-card,.chalin-payment-card,.mo9-total-panel{
   border-color:var(--line);
   border-radius:18px;
   box-shadow:var(--monic09-shadow);
 }
-.chalin-cart-panel,.chalin-checkout-panel{background:#fff}
+.chalin-cart-panel,.mo9-checkout-panel{background:#fff}
 .chalin-customer-card,.chalin-payment-card{background:#fbf9f8}
-.chalin-checkout-head h2{font-size:22px}
-.chalin-checkout-head .muted,.chalin-cart-panel .counter-sale-head .muted{font-size:12px}
+.mo9-checkout-head h2{font-size:22px}
+.mo9-checkout-head .muted,.chalin-cart-panel .counter-sale-head .muted{font-size:12px}
 .chalin-section-title h3{font-size:17px}
 .payment-method-option{
   min-height:46px;
@@ -861,8 +861,8 @@ td small{font-size:11px}.reference{font-size:12px;color:#55514c}
 }
 .payment-method-option:hover{border-color:#c6b3a8;background:#fcf8f5}
 .payment-method-option.active{background:#24211f;color:#fff;border-color:#24211f}
-.chalin-total-panel{background:#f4f0ef}
-.chalin-total-row{font-size:12px}.chalin-total-row strong{font-size:14px}
+.mo9-total-panel{background:#f4f0ef}
+.mo9-total-row{font-size:12px}.mo9-total-row strong{font-size:14px}
 .checkout-progress{height:6px;background:#e6e1dc}.checkout-progress span{background:#b66b45}
 .chalin-submit-hint{font-size:11px;color:#8a8580}
 .chalin-complete-actions .complete-sale-button{font-size:13px}
@@ -947,10 +947,10 @@ html[data-theme="dark"] .metric-card,
 html[data-theme="dark"] .debt-account-pane,
 html[data-theme="dark"] .debt-detail-pane,
 html[data-theme="dark"] .chalin-cart-panel,
-html[data-theme="dark"] .chalin-checkout-panel{background:#191817;border-color:#302d2a;color:var(--ink)}
+html[data-theme="dark"] .mo9-checkout-panel{background:#191817;border-color:#302d2a;color:var(--ink)}
 html[data-theme="dark"] .chalin-customer-card,
 html[data-theme="dark"] .chalin-payment-card,
-html[data-theme="dark"] .chalin-total-panel,
+html[data-theme="dark"] .mo9-total-panel,
 html[data-theme="dark"] .success-mini-receipt{background:#201e1c;border-color:#35312d}
 html[data-theme="dark"] input,
 html[data-theme="dark"] select,
@@ -1015,7 +1015,7 @@ html[data-theme="dark"] .trend svg rect{fill:#c9825f}
   }
   .mobile-dock a{font-size:10px;color:#7d7771;border-radius:12px}
   .mobile-dock a.active{background:#f2e8e2;color:#8d5237}
-  .chalin-cart-panel,.chalin-checkout-panel{border-radius:17px}
+  .chalin-cart-panel,.mo9-checkout-panel{border-radius:17px}
   .chalin-payment-card .payment-method-picker{gap:8px}
   .chalin-submit-hint{font-size:10px}
 }
@@ -1164,7 +1164,7 @@ html[data-theme="dark"] .debt-filter-row a.active,html[data-theme="dark"] .inven
   .body{width:100%!important;min-width:0!important}
   .branch-form{min-width:0}
   .branch-form select{min-width:104px;max-width:128px}
-  .chalin-sale-layout,.chalin-sale-builder,.chalin-cart-panel,.chalin-checkout-panel{width:100%!important;min-width:0!important}
+  .chalin-sale-layout,.chalin-sale-builder,.chalin-cart-panel,.mo9-checkout-panel{width:100%!important;min-width:0!important}
   .counter-search-shell{width:100%!important}
 }
 html[data-theme="dark"] .trend svg rect{fill:#c9825f}
@@ -1272,7 +1272,7 @@ html[data-theme="dark"] :is(
   td strong,
   .cart-total strong,
   .chalin-section-title strong,
-  .chalin-total-row strong,
+  .mo9-total-row strong,
   .checkout-total strong,
   .payment-dialog-total strong,
   .debt-account-balance,
@@ -1298,7 +1298,7 @@ html[data-theme="dark"] :is(
   .section-heading .muted,
   .page-footer,
   .chalin-submit-hint,
-  .chalin-checkout-head .muted,
+  .mo9-checkout-head .muted,
   .counter-sale-head .muted,
   .login-intro-copy,
   .login-security,
@@ -1907,7 +1907,7 @@ html[data-theme="dark"] .check-card,
 html[data-theme="dark"] .permission-row,
 html[data-theme="dark"] .switch-row,
 html[data-theme="dark"] .chalin-cart-panel,
-html[data-theme="dark"] .chalin-checkout-panel,
+html[data-theme="dark"] .mo9-checkout-panel,
 html[data-theme="dark"] .communication-status-grid article,
 html[data-theme="dark"] .automation-catalog article{
   background:#34132b;
@@ -1955,7 +1955,7 @@ html[data-theme="dark"] td{border-color:#4b2741}
 html[data-theme="dark"] tbody tr:hover{background:#3b1631}
 html[data-theme="dark"] .chalin-customer-card,
 html[data-theme="dark"] .chalin-payment-card,
-html[data-theme="dark"] .chalin-total-panel,
+html[data-theme="dark"] .mo9-total-panel,
 html[data-theme="dark"] .success-mini-receipt,
 html[data-theme="dark"] .transaction-message-preview,
 html[data-theme="dark"] .selected-customer,
@@ -2208,7 +2208,7 @@ html[data-theme="light"] .payment-method-option{
 }
 html[data-theme="light"] .payment-method-option:hover{border-color:#c7a5bd;background:#f8f2f6}
 html[data-theme="light"] .payment-method-option.active{background:#812667;color:#fff;border-color:#812667}
-html[data-theme="light"] .chalin-total-panel{background:#f6eff4}
+html[data-theme="light"] .mo9-total-panel{background:#f6eff4}
 html[data-theme="light"] .checkout-progress{background:#ebdfe8}
 html[data-theme="light"] .checkout-progress span{background:#812667}
 html[data-theme="light"] .chalin-submit-hint{color:#8d7185}
@@ -2476,8 +2476,8 @@ html[data-theme="dark"] :where(
   .settings-card,.admin-metrics article,.role-card,.format-card,.export-catalog article,
   .metric-card,.debt-account-pane,.debt-detail-pane,.check-card,.permission-row,
   .permission-box,.switch-row,.transaction-message-preview,.debt-balance-card,
-  .command-rail,.selected-customer,.chalin-cart-panel,.chalin-checkout-panel,
-  .chalin-customer-card,.chalin-payment-card,.chalin-total-panel,.success-mini-receipt
+  .command-rail,.selected-customer,.chalin-cart-panel,.mo9-checkout-panel,
+  .chalin-customer-card,.chalin-payment-card,.mo9-total-panel,.success-mini-receipt
 ){
   background:#2c1225!important;
   border-color:#533049!important;

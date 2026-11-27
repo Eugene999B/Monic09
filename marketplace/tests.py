@@ -101,7 +101,7 @@ class MarketPublicExperienceTests(MarketFixtures):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Shop the Market")
         self.assertContains(response, "Featured picks")
-        self.assertContains(response, "kfd-hero")
+        self.assertContains(response, "mo9-hero")
         self.assertContains(response, "Everything for today.")
         self.assertContains(response, "Bulk and wholesale")
         self.assertNotContains(response, "home-hero-products")
@@ -306,7 +306,7 @@ class MarketCustomerAndCartTests(MarketFixtures):
 
 
 class MarketPaymentTests(MarketFixtures):
-    def payment_attempt(self, order, reference="KFD-TEST-PAY"):
+    def payment_attempt(self, order, reference="MO9-TEST-PAY"):
         order.payment_reference = reference
         order.payment_status = "pending"
         order.save(update_fields=["payment_reference", "payment_status"])
@@ -395,7 +395,7 @@ class MarketPaymentTests(MarketFixtures):
         })
         result.refresh_from_db()
         self.assertEqual(result.payment_status, "paid")
-        self.assertTrue(result.confirmed_reference.startswith("KFD-"))
+        self.assertTrue(result.confirmed_reference.startswith("MO9-"))
         self.assertNotEqual(result.confirmed_reference, result.public_reference)
         self.assertEqual(result.customer_reference, result.confirmed_reference)
         self.assertEqual(result.ledger_status, "posted")
@@ -409,7 +409,7 @@ class MarketPaymentTests(MarketFixtures):
 
     def test_payment_after_daily_close_is_paid_but_not_back_posted(self):
         order = self.order()
-        attempt = self.payment_attempt(order, "KFD-AFTER-CLOSE")
+        attempt = self.payment_attempt(order, "MO9-AFTER-CLOSE")
         Closing.objects.create(
             branch=self.branch,
             date=timezone.localdate(),
@@ -435,7 +435,7 @@ class MarketPaymentTests(MarketFixtures):
 class MarketFulfilmentTests(MarketFixtures):
     def paid_order(self):
         order = self.order()
-        reference = "KFD-HANDOVER"
+        reference = "MO9-HANDOVER"
         MarketPaymentAttempt.objects.create(
             order=order, reference=reference, amount=order.total,
             currency="GHS", status="pending",
@@ -454,7 +454,7 @@ class MarketFulfilmentTests(MarketFixtures):
         self.assertFalse(Message.objects.filter(
             source_key=f"market-event:{order.pk}:paid",
         ).exists())
-        reference = "KFD-SMS-HANDOVER"
+        reference = "MO9-SMS-HANDOVER"
         MarketPaymentAttempt.objects.create(
             order=order, reference=reference, amount=order.total,
             currency="GHS", status="pending",
@@ -619,7 +619,7 @@ class MarketV2CustomerExperienceTests(MarketFixtures):
 
         order = self.order()
         attempt = MarketPaymentAttempt.objects.create(
-            order=order, reference="KFD-PRIVATE-PAYMENT", amount=order.total,
+            order=order, reference="MO9-PRIVATE-PAYMENT", amount=order.total,
             currency="GHS", status="pending",
         )
         order = services.finalize_payment(attempt.reference, {
@@ -1205,7 +1205,7 @@ class MarketV3CommerceTests(MarketFixtures):
 
     def paid_completed_order(self):
         order = self.order()
-        reference = "KFD-V3-PAID"
+        reference = "MO9-V3-PAID"
         MarketPaymentAttempt.objects.create(
             order=order, reference=reference, amount=order.total,
             currency="GHS", status="pending",
@@ -1863,7 +1863,7 @@ class MarketLateDuplicateSettlementTests(MarketFixtures):
     @override_settings(PAYSTACK_SECRET_KEY="sk_test_example")
     def test_second_verified_reference_is_flagged_without_duplicate_sale(self):
         order = self.order()
-        first_ref = "KFD-SETTLED-FIRST"
+        first_ref = "MO9-SETTLED-FIRST"
         order.payment_reference = first_ref
         order.payment_status = "pending"
         order.save(update_fields=["payment_reference", "payment_status"])
@@ -1883,7 +1883,7 @@ class MarketLateDuplicateSettlementTests(MarketFixtures):
         sale_pk = paid.sale_document_id
         stock_after_first = Stock.objects.get(branch=self.branch, product=self.product).quantity
 
-        second_ref = "KFD-LATE-SECOND"
+        second_ref = "MO9-LATE-SECOND"
         second = MarketPaymentAttempt.objects.create(
             order=order, provider="paystack", reference=second_ref,
             amount=order.total, currency="GHS", status="pending",
@@ -1921,7 +1921,7 @@ class MarketLateDuplicateSettlementTests(MarketFixtures):
     @override_settings(PAYSTACK_SECRET_KEY="sk_test_example")
     def test_unsuccessful_late_attempt_does_not_raise_second_payment_alarm(self):
         order = self.order()
-        first_ref = "KFD-SETTLED-ONLY"
+        first_ref = "MO9-SETTLED-ONLY"
         order.payment_reference = first_ref
         order.payment_status = "pending"
         order.save(update_fields=["payment_reference", "payment_status"])
@@ -1934,7 +1934,7 @@ class MarketLateDuplicateSettlementTests(MarketFixtures):
             "currency": "GHS", "amount": int(order.total * 100),
         })
         late = MarketPaymentAttempt.objects.create(
-            order=order, provider="paystack", reference="KFD-LATE-FAILED",
+            order=order, provider="paystack", reference="MO9-LATE-FAILED",
             amount=order.total, currency="GHS", status="pending",
         )
         services.finalize_payment(late.reference, {
@@ -1949,7 +1949,7 @@ class MarketLateDuplicateSettlementTests(MarketFixtures):
     @override_settings(PAYSTACK_SECRET_KEY="sk_test_example")
     def test_late_payment_cannot_reopen_an_already_refunded_order(self):
         order = self.order()
-        original_ref = "KFD-REFUNDED-ORIGINAL"
+        original_ref = "MO9-REFUNDED-ORIGINAL"
         order.payment_reference = original_ref
         order.payment_status = "pending"
         order.save(update_fields=["payment_reference", "payment_status"])
@@ -1968,7 +1968,7 @@ class MarketLateDuplicateSettlementTests(MarketFixtures):
         OnlineOrder.objects.filter(pk=order.pk).update(
             payment_status="refunded", status="refunded",
         )
-        late_ref = "KFD-REFUND-LATE"
+        late_ref = "MO9-REFUND-LATE"
         late = MarketPaymentAttempt.objects.create(
             order=order, provider="paystack", reference=late_ref,
             amount=order.total, currency="GHS", status="pending",

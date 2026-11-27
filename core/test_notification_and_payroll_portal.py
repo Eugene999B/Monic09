@@ -22,12 +22,12 @@ class StaffPayrollIsolationTests(TestCase):
         for user in (self.staff, self.other, self.unlinked):
             user.access.branches.add(self.branch)
         self.worker = Worker.objects.create(
-            employee_code="KFD-SELF-1", branch=self.branch, user=self.staff,
+            employee_code="MO9-SELF-1", branch=self.branch, user=self.staff,
             first_name="Ama", last_name="Worker", phone="+233241234501",
             job_title="Operations", hire_date=date(2024, 1, 1), created_by=self.owner,
         )
         self.worker_two = Worker.objects.create(
-            employee_code="KFD-SELF-2", branch=self.branch, user=self.other,
+            employee_code="MO9-SELF-2", branch=self.branch, user=self.other,
             first_name="Kofi", last_name="Worker", phone="+233241234502",
             job_title="Operations", hire_date=date(2024, 1, 1), created_by=self.owner,
         )
@@ -64,7 +64,7 @@ class StaffPayrollIsolationTests(TestCase):
         self.assertContains(response, "Ama Worker")
         self.assertContains(response, "1300.00")
         self.assertNotContains(response, "8000.00")
-        self.assertNotContains(response, "KFD-SELF-2")
+        self.assertNotContains(response, "MO9-SELF-2")
         own = self.client.get(f"/payroll/{self.period.pk}/payslip/{self.own_entry.pk}/pdf/")
         self.assertEqual(own.status_code, 200)
         self.assertEqual(own["Content-Type"], "application/pdf")

@@ -36,7 +36,7 @@ def _accessible(request, branch):
 
 def _payment(request, branch, reference):
     _accessible(request, branch)
-    if not reference.startswith("KFD-POS-"):
+    if not reference.startswith("MO9-POS-"):
         raise Http404("Unknown Paystack payment.")
     queryset = HeldSale.objects.filter(branch=branch, label=pos_paystack.LABEL_PREFIX + reference)
     if not _manager(request, branch):

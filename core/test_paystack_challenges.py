@@ -9,14 +9,14 @@ class ChargeChallengeTests(SimpleTestCase):
     @patch("core.paystack_challenges.requests.post")
     def test_code_submitted_only_to_fixed_provider_endpoint(self, post):
         post.return_value = Mock(status_code=200, json=lambda: {"status": True,
-            "data": {"status": "send_otp", "reference": "KFD-TEST-1"}})
-        charge_step("KFD-TEST-1", otp="123456")
+            "data": {"status": "send_otp", "reference": "MO9-TEST-1"}})
+        charge_step("MO9-TEST-1", otp="123456")
         self.assertEqual(post.call_args.args[0], "https://api.paystack.co/charge/submit_otp")
         self.assertFalse(post.call_args.kwargs["allow_redirects"])
 
     @patch("core.paystack_challenges.requests.post")
     def test_bad_code_or_reference_does_not_reach_provider(self, post):
-        for reference, code in [("KFD-TEST-1", "PIN"), ("../invalid", "123456")]:
+        for reference, code in [("MO9-TEST-1", "PIN"), ("../invalid", "123456")]:
             with self.assertRaises(ValidationError):
                 charge_step(reference, otp=code)
         post.assert_not_called()
@@ -26,4 +26,4 @@ class ChargeChallengeTests(SimpleTestCase):
         post.return_value = Mock(status_code=200, json=lambda: {"status": True,
             "data": {"status": "success", "reference": "WRONG"}})
         with self.assertRaises(ValidationError):
-            charge_step("KFD-TEST-1", otp="123456")
+            charge_step("MO9-TEST-1", otp="123456")

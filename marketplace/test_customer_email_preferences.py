@@ -92,7 +92,7 @@ class CustomerEmailTests(MarketFixtures):
         )
         document = Document.objects.create(
             branch=self.branch, party=party, kind="sale",
-            reference="KFD-TEST-POS-01", total="200.00", paid="200.00",
+            reference="MO9-TEST-POS-01", total="200.00", paid="200.00",
             created_by=self.staff,
         )
         self.assertEqual(queue_pos_transaction_email(document), 1)

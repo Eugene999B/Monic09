@@ -7,7 +7,7 @@ the MO9 ingestion compatibility rule.
 from django.db import migrations
 
 
-OLD = "eugene@monic09.invalid"
+OLD = "legacy-management@monic09.invalid"
 NEW = "management@monic09.invalid"
 
 

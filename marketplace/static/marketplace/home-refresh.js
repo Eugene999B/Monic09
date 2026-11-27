@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const root = document.querySelector("[data-kfd-rotator]");
+  const root = document.querySelector("[data-mo9-rotator]");
   if (!root) return;
 
   const img = root.querySelector("[data-hero-image]");
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Broken remote category imagery never replaces the sharp bundled fallback.
-  document.querySelectorAll(".kfd-category img[data-remote-photo]").forEach(node => {
+  document.querySelectorAll(".mo9-category img[data-remote-photo]").forEach(node => {
     const preload = new Image();
     preload.onload = () => { node.src = preload.src; };
     preload.onerror = () => {};

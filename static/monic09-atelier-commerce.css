@@ -3,62 +3,62 @@
    colours, payment controls or hidden-state logic are replaced. */
 
 /* Editorial hero typography must fit under the header at every viewport. */
-body.is-monic09-home .kfd-hero{
+body.is-monic09-home .mo9-hero{
   background:#34122b!important;
 }
-body.is-monic09-home .kfd-hero-inner{
+body.is-monic09-home .mo9-hero-inner{
   height:100%;align-items:center!important;
 }
-body.is-monic09-home .kfd-hero-copy{
+body.is-monic09-home .mo9-hero-copy{
   padding:8px 0 37px!important;max-width:690px!important;
   min-height:0!important;
 }
-body.is-monic09-home .kfd-hero .kfd-eyebrow{
+body.is-monic09-home .mo9-hero .mo9-eyebrow{
   font-size:10px!important;margin-bottom:8px!important;
   letter-spacing:.105em!important;line-height:1.25!important;
 }
-body.is-monic09-home .kfd-hero h1{
+body.is-monic09-home .mo9-hero h1{
   font-size:clamp(32px,3.25vw,47px)!important;
   line-height:1.09!important;max-width:600px!important;
   letter-spacing:-.043em!important;margin:0!important;
 }
-body.is-monic09-home .kfd-hero-copy>p:not(.kfd-eyebrow){
+body.is-monic09-home .mo9-hero-copy>p:not(.mo9-eyebrow){
   font-size:clamp(12px,.95vw,14px)!important;
   line-height:1.47!important;max-width:550px!important;
   margin:10px 0 14px!important;
 }
-body.is-monic09-home .kfd-hero-cta{gap:8px!important}
-body.is-monic09-home .kfd-hero .kfd-cta{
+body.is-monic09-home .mo9-hero-cta{gap:8px!important}
+body.is-monic09-home .mo9-hero .mo9-cta{
   padding:8px 12px!important;min-height:37px!important;
   border-radius:8px!important;font-size:12px!important;
 }
-body.is-monic09-home .kfd-hero-image{
+body.is-monic09-home .mo9-hero-image{
   object-position:center 49%;image-rendering:auto;
   filter:saturate(1.06) contrast(1.025);
 }
-body.is-monic09-home .kfd-hero::after{
+body.is-monic09-home .mo9-hero::after{
   background:linear-gradient(90deg,rgba(33,11,27,.93) 0%,rgba(40,13,32,.86) 26%,rgba(40,13,32,.45) 57%,rgba(33,11,27,.07) 100%)!important;
 }
-body.is-monic09-home .kfd-hero-meta{bottom:12px!important}
+body.is-monic09-home .mo9-hero-meta{bottom:12px!important}
 @media(max-width:640px){
- body.is-monic09-home .kfd-hero{min-height:370px!important;max-height:395px!important;height:395px!important}
- body.is-monic09-home .kfd-hero-inner{align-items:center!important}
- body.is-monic09-home .kfd-hero-copy{padding:8px 0 38px!important}
- body.is-monic09-home .kfd-hero .kfd-eyebrow{font-size:9px!important;margin-bottom:6px!important}
- body.is-monic09-home .kfd-hero h1{font-size:clamp(30px,7.4vw,38px)!important;line-height:1.08!important}
- body.is-monic09-home .kfd-hero-copy>p:not(.kfd-eyebrow){
+ body.is-monic09-home .mo9-hero{min-height:370px!important;max-height:395px!important;height:395px!important}
+ body.is-monic09-home .mo9-hero-inner{align-items:center!important}
+ body.is-monic09-home .mo9-hero-copy{padding:8px 0 38px!important}
+ body.is-monic09-home .mo9-hero .mo9-eyebrow{font-size:9px!important;margin-bottom:6px!important}
+ body.is-monic09-home .mo9-hero h1{font-size:clamp(30px,7.4vw,38px)!important;line-height:1.08!important}
+ body.is-monic09-home .mo9-hero-copy>p:not(.mo9-eyebrow){
    font-size:12px!important;line-height:1.4!important;margin:9px 0 12px!important;
    max-width:440px!important;
  }
- body.is-monic09-home .kfd-hero-cta{gap:6px!important}
- body.is-monic09-home .kfd-hero .kfd-cta{min-height:34px!important;padding:7px 10px!important;font-size:11px!important}
- body.is-monic09-home .kfd-hero::after{
+ body.is-monic09-home .mo9-hero-cta{gap:6px!important}
+ body.is-monic09-home .mo9-hero .mo9-cta{min-height:34px!important;padding:7px 10px!important;font-size:11px!important}
+ body.is-monic09-home .mo9-hero::after{
    background:linear-gradient(90deg,rgba(33,11,27,.95),rgba(33,11,27,.6))!important;
  }
 }
 @media(max-width:375px){
- body.is-monic09-home .kfd-hero .kfd-cta{padding:6px 9px!important;font-size:10px!important}
- body.is-monic09-home .kfd-hero h1{font-size:30px!important}
+ body.is-monic09-home .mo9-hero .mo9-cta{padding:6px 9px!important;font-size:10px!important}
+ body.is-monic09-home .mo9-hero h1{font-size:30px!important}
 }
 /* Counter & POS: confident point-of-sale surfaces with protected button legibility. */
 body[data-session-zone="staff"] #pos{
@@ -92,7 +92,7 @@ body[data-session-zone="staff"] .atelier-finance-context>a{
   padding:7px 12px;min-height:34px;display:inline-flex;align-items:center;
 }
 body[data-session-zone="staff"] .chalin-sale-builder,
-body[data-session-zone="staff"] .chalin-checkout-panel{
+body[data-session-zone="staff"] .mo9-checkout-panel{
   background:var(--ops-card,var(--atelier-surface))!important;
   border:1px solid var(--ops-edge,var(--atelier-edge))!important;
   border-radius:18px!important;min-width:0;
@@ -109,7 +109,7 @@ body[data-session-zone="staff"] #pos :is(.chalin-cart-panel,.purchase-product-so
   border-color:var(--ops-edge,var(--atelier-edge))!important;
   border-radius:15px!important;
 }
-body[data-session-zone="staff"] #pos :is(.counter-sale-head,.chalin-checkout-head) h2{
+body[data-session-zone="staff"] #pos :is(.counter-sale-head,.mo9-checkout-head) h2{
   color:var(--ops-ink,var(--atelier-text))!important;
   letter-spacing:-.025em;font-size:clamp(18px,1.7vw,23px);
 }
@@ -366,7 +366,7 @@ html[data-theme="dark"] .market-body .atelier-market-intro-art:after{
              linear-gradient(0deg,rgba(35,12,28,.76),transparent 70%)!important;
 }
 /* Make the remaining arrow-only controls large enough to use on phones. */
-body.is-monic09-home .kfd-hero-controls button{
+body.is-monic09-home .mo9-hero-controls button{
   width:38px!important;height:38px!important;min-width:38px;
   font-size:20px!important;touch-action:manipulation;
 }
@@ -405,7 +405,7 @@ body.is-monic09-home .kfd-hero-controls button{
   }
   .market-body .commerce-checkout-steps span{flex-shrink:0}
   .market-body .atelier-market-intro-art{background-position:center 42%}
-  body.is-monic09-home .kfd-hero-controls button{width:39px!important;height:39px!important}
+  body.is-monic09-home .mo9-hero-controls button{width:39px!important;height:39px!important}
 }
 @media(max-width:375px){
   .market-body .commerce-checkout-steps{padding:8px!important;gap:3px!important}

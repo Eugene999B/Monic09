@@ -22,7 +22,7 @@ class Monic09HeroAssetTests(SimpleTestCase):
         self.assertEqual(js.count('"/static/marketplace/monic09-home-hero-sharp.webp'), 5)
         self.assertIn('data-hero-count', html)
         self.assertIn("01 / 06", html)
-        self.assertIn('id="kfd-hero-title"', html)
+        self.assertIn('id="mo9-hero-title"', html)
         self.assertNotIn("data-slide-pause", html)
         self.assertNotIn("data-slide-pause", js)
         self.assertIn("setInterval", js)

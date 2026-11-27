@@ -39,7 +39,7 @@ MAX_BODY_CHARS = 100000
 
 # This retired department must not be recreated or receive new MO9 mail.
 RETIRED_MANAGEMENT_ADDRESSES = frozenset({
-    "eugene@monic09.invalid", "management@monic09.invalid",
+    "legacy-management@monic09.invalid", "management@monic09.invalid",
 })
 
 

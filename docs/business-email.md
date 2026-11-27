@@ -33,7 +33,7 @@ to this actually registered nine-address inventory.
 ### Management mailbox permanently decommissioned
 
 At the business owner's request, **both**
-`management@monic09.invalid` and `eugene@monic09.invalid`
+`management@monic09.invalid` and `legacy-management@monic09.invalid`
 have been retired from the MO9 Email Centre. Neither is an authorised
 new mailbox, sender, copied recipient, or incoming target in the application.
 

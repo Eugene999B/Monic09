@@ -9,7 +9,7 @@ or reenable permissions on reverse migration.
 from django.db import migrations
 from django.db.models.deletion import ProtectedError
 
-RETIRED = ("management@monic09.invalid", "eugene@monic09.invalid")
+RETIRED = ("management@monic09.invalid", "legacy-management@monic09.invalid")
 
 
 def retire_management(apps, schema_editor):

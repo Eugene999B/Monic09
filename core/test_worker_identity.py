@@ -23,7 +23,7 @@ class WorkerIdentityExperienceTests(TestCase):
         )
         self.worker = Worker.objects.create(
             branch=self.branch,
-            employee_code="KFD-ID-001",
+            employee_code="MO9-ID-001",
             first_name="Ama",
             last_name="Mensah",
             phone="0240000000",

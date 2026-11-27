@@ -77,7 +77,7 @@ class PosPaystackMomoTests(Fixtures, TestCase):
     @patch("core.pos_paystack.requests.post")
     def test_start_requests_momo_without_posting_sale(self, post):
         key = uuid.uuid4()
-        reference = "KFD-POS-" + key.hex[:20]
+        reference = "MO9-POS-" + key.hex[:20]
         post.return_value = self.charge_response(reference)
 
         result = pos_paystack.start(
@@ -101,7 +101,7 @@ class PosPaystackMomoTests(Fixtures, TestCase):
         self.customer.email = ""
         self.customer.save(update_fields=["email"])
         key = uuid.uuid4()
-        reference = "KFD-POS-" + key.hex[:20]
+        reference = "MO9-POS-" + key.hex[:20]
         post.return_value = self.charge_response(reference)
         payload = self.payload()
         result = pos_paystack.start(
@@ -134,7 +134,7 @@ class PosPaystackMomoTests(Fixtures, TestCase):
     @patch("core.pos_paystack.requests.post")
     def test_real_customer_email_is_still_used_for_paystack(self, post):
         key = uuid.uuid4()
-        reference = "KFD-POS-" + key.hex[:20]
+        reference = "MO9-POS-" + key.hex[:20]
         post.return_value = self.charge_response(reference)
         pos_paystack.start(
             self.user, self.branch, self.payload(), key,
@@ -147,7 +147,7 @@ class PosPaystackMomoTests(Fixtures, TestCase):
     @patch("core.pos_paystack.requests.post")
     def test_start_is_idempotent_for_same_sale_key(self, post):
         key = uuid.uuid4()
-        reference = "KFD-POS-" + key.hex[:20]
+        reference = "MO9-POS-" + key.hex[:20]
         post.return_value = self.charge_response(reference)
         for _ in range(2):
             pos_paystack.start(
@@ -161,7 +161,7 @@ class PosPaystackMomoTests(Fixtures, TestCase):
     @patch("core.pos_paystack.requests.post")
     def test_verified_payment_posts_sale_once_with_provider_reference(self, post, get):
         key = uuid.uuid4()
-        reference = "KFD-POS-" + key.hex[:20]
+        reference = "MO9-POS-" + key.hex[:20]
         post.return_value = self.charge_response(reference)
         pos_paystack.start(
             self.user, self.branch, self.payload(), key,
@@ -189,7 +189,7 @@ class PosPaystackMomoTests(Fixtures, TestCase):
     @patch("core.pos_paystack.requests.post")
     def test_wrong_verified_amount_never_posts_sale(self, post, get):
         key = uuid.uuid4()
-        reference = "KFD-POS-" + key.hex[:20]
+        reference = "MO9-POS-" + key.hex[:20]
         post.return_value = self.charge_response(reference)
         pos_paystack.start(
             self.user, self.branch, self.payload(), key,
@@ -209,7 +209,7 @@ class PosPaystackMomoTests(Fixtures, TestCase):
     @patch("core.pos_paystack.requests.post")
     def test_background_reconciliation_finishes_without_browser(self, post, get):
         key = uuid.uuid4()
-        reference = "KFD-POS-" + key.hex[:20]
+        reference = "MO9-POS-" + key.hex[:20]
         post.return_value = self.charge_response(reference)
         pos_paystack.start(
             self.user, self.branch, self.payload(), key,
@@ -322,7 +322,7 @@ class PosPaystackMomoTests(Fixtures, TestCase):
     @patch("core.paystack_challenges.charge_step")
     def test_staff_otp_keeps_sale_unposted_until_independent_verification(self, step, post):
         key = uuid.uuid4()
-        reference = "KFD-POS-" + key.hex[:20]
+        reference = "MO9-POS-" + key.hex[:20]
         response = self.charge_response(reference)
         response.json.return_value["data"]["status"] = "send_otp"
         post.return_value = response
@@ -341,7 +341,7 @@ class PosPaystackMomoTests(Fixtures, TestCase):
     @patch("core.paystack_challenges.charge_step")
     def test_staff_cannot_submit_code_for_unknown_payment(self, step, post):
         with self.assertRaises(ValidationError):
-            pos_paystack.submit_otp(self.user, self.branch, "KFD-POS-unknown", "988776")
+            pos_paystack.submit_otp(self.user, self.branch, "MO9-POS-unknown", "988776")
         step.assert_not_called()
         post.assert_not_called()
 
@@ -350,7 +350,7 @@ class PosPaystackMomoTests(Fixtures, TestCase):
     @patch("core.paystack_challenges.charge_step")
     def test_staff_active_code_challenge_is_not_prematurely_failed(self, step, verify, post):
         key = uuid.uuid4()
-        reference = "KFD-POS-" + key.hex[:20]
+        reference = "MO9-POS-" + key.hex[:20]
         response = self.charge_response(reference)
         response.json.return_value["data"]["status"] = "send_otp"
         post.return_value = response
@@ -373,7 +373,7 @@ class PosPaystackMomoTests(Fixtures, TestCase):
         payload = self.payload()
         payload["payments"][1]["amount"] = "51.25"
         key = uuid.uuid4()
-        reference = "KFD-POS-" + key.hex[:20]
+        reference = "MO9-POS-" + key.hex[:20]
         post.return_value = self.charge_response(reference)
         result = pos_paystack.start(self.user, self.branch, payload, key,
             "0551234567", "mtn", "customer@example.test")
