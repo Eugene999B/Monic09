@@ -69,10 +69,14 @@ class ManualOrderModeTests(MarketFixtures):
         self.assertEqual(order.status, "request_received")
         detail = self.client.get(response["Location"])
         self.assertContains(detail, "No online payment has been collected")
+        self.client.logout()
         self.client.force_login(self.staff)
+        self.staff.access.refresh_from_db()
+        from django.utils import timezone
         session = self.client.session
         session["access_version"] = self.staff.access.session_version
         session["mfa_ok"] = True
+        session["mfa_verified_at"] = timezone.now().timestamp()
         session["branch"] = self.branch.pk
         session.save()
         queue = self.client.get("/online-orders/")

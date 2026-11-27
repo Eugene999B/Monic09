@@ -61,36 +61,7 @@ GitHub Actions proves bootstrap behavior only against isolated CI databases; CI 
 
 For Arkesel web/worker configuration, see SMS.md.
 
-## Live MO9 environment
+## Independent MO9 Railway environment
 
-Project: MO9 (816fb38a-1d03-4508-ba65-07a8b9de12f1). Environment: production.
-
-- Web: monic09-web, Dockerfile builder, port 8000, healthcheck /health/.
-- Worker: monic09-sms, same image source, start command python manage.py process_sms --loop, no public domain or HTTP healthcheck.
-- Database: Postgres, PostgreSQL 16, persistent 5 GB volume mounted at /var/lib/postgresql/data, private networking only.
-- Both application services run python manage.py initialize_deployment before release.
-- Application services must be pinned to a specific verified release commit in Railway production. The `railway-release` branch remains a human-readable promotion pointer, but a direct branch push must not automatically change the running production commit.
-- GitHub's promotion workflow advances `railway-release` only after Verify MO9 succeeds for the current main commit. GitHub Actions are pinned to immutable commit SHAs.
-- The database Backups dashboard was checked on 2026-10-02. It reports backup creation and PITR require Pro; the workspace remains on Hobby at the owner's request. Do not rely on Railway backup protection on Hobby. MO9's application backup download is encrypted with AES-256-GCM using a passphrase supplied by the administrator; store the encrypted file and its passphrase separately and rehearse restore. An automated off-platform schedule is still recommended.
-
-The web service stores DJANGO_SECRET_KEY privately. DATABASE_URL references Postgres.DATABASE_URL. The worker references web-service SMS variables so credentials have one configured source. SMS_ENABLED=0 and SMS_SANDBOX=1 until Arkesel credentials and the sender are verified.
-
-MONIC09_INITIAL_ADMIN_PASSWORD was removed after the first live account was created. No demo users, demo products, or demo transactions are seeded on Railway.
-
-Staff access uses the official `staff.monic09.invalid` origin. Do not publish or rely on Railway-generated service URLs as a second user-facing login path.
-
-
-## Official domains
-
-- https://monic09.invalid — company homepage and public staff-card verification.
-- https://market.monic09.invalid/market/ — customer shopping and account.
-- https://staff.monic09.invalid/workspace/ — authenticated staff operations.
-- www redirects to the company homepage.
-
-Railway manages root and wildcard DNS/TLS on the existing web service. Unknown hosts remain rejected by the explicit allowlist. No extra services are needed.
-
-Canonical routing keeps the customer and staff pages on separate origins. Wrong-host writes are rejected instead of forwarding submitted credentials or transactions. Production uses a Secure, HttpOnly, host-only __Host-monic09_session cookie. Do not configure a parent-domain cookie or sibling CSRF trusted origins. Existing users must sign in once again after the cookie-name change.
-
-This separates browser origins, not application infrastructure: the app and database remain shared, and role/branch checks still govern every staff operation. Saved signed SMS/WhatsApp/Paystack webhook URLs remain valid; provider authentication still applies.
-
-Include healthcheck.railway.app in DJANGO_ALLOWED_HOSTS. Leave CSRF_TRUSTED_ORIGINS empty for this same-origin form deployment. Provider callbacks and customer/staff links must use the official MO9 domains. SMS_PUBLIC_ORIGIN and WHATSAPP_PUBLIC_ORIGIN remain https://monic09.invalid.
+Project MONIC 09 Enterprise: e7042675-d791-46e9-a7aa-306fdddad727, production.
+Web service: monic09-web. Database: independent PostgreSQL with persistent volume. Temporary public origin: https://monic09-web-production.up.railway.app. Configure actual branded domains only when ownership and DNS are confirmed. Online payments and SMS are off by default; no old credentials or demo data are reused. Production uses a private secret key, HTTPS, secure cookies and enforced privileged staff MFA. The initial ADMIN is forced to replace its temporary password. Clear the one-time bootstrap variable after initial setup. Verify customer registration with an independently configured OTP provider before opening the marketplace to customers. No production credentials belong in this file.
