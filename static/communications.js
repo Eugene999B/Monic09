@@ -1,214 +1,32 @@
 (() => {
-  const form = document.querySelector("#comms-compose");
-  if (!form) return;
-
-  const channelInput = document.querySelector("#comms-channel");
-  const targetInput = document.querySelector("#comms-target");
-  const body = document.querySelector("#comms-body");
-  const sendButton = document.querySelector("#comms-send-button");
-  const charCount = document.querySelector("#comms-char-count");
-  const sendHint = document.querySelector("#comms-send-hint");
-  const recipientSummary = document.querySelector("#comms-recipient-summary");
-  const customerSearch = document.querySelector("#comms-customer-search");
-  const customerRows = [...document.querySelectorAll(".comms-customer-row")];
-  const customerChecks = customerRows.map(row => row.querySelector('input[type="checkbox"]'));
-  const selectedCount = document.querySelector("#comms-selected-count");
-  const oneCustomer = document.querySelector("#comms-one-customer");
-  const oneSearch = document.querySelector("#comms-one-search");
-  const oneRows = [...document.querySelectorAll("[data-one-customer]")];
-  const manualPhone = document.querySelector("#comms-manual-phone");
-
-  function selectedVisibleChecks() {
-    return customerRows
-      .filter(row => !row.classList.contains("hidden"))
-      .map(row => row.querySelector('input[type="checkbox"]'));
-  }
-
-  function currentSelectedCount() {
-    return customerChecks.filter(input => input?.checked).length;
-  }
-
-  function updateRecipientSummary() {
-    const target = targetInput.value;
-    if (target === "one") {
-      recipientSummary.textContent = oneCustomer?.value ? "1 customer" : "Choose a customer";
-    } else if (target === "selected") {
-      const count = currentSelectedCount();
-      recipientSummary.textContent = count + " selected";
-      if (selectedCount) selectedCount.textContent = String(count);
-    } else if (target === "all") {
-      const all = document.querySelector(".comms-all-summary strong")?.textContent?.trim() || "All customers";
-      recipientSummary.textContent = all;
-    } else if (target === "staff") {
-      recipientSummary.textContent = document.querySelectorAll('input[name="staff_ids"]:checked').length + " staff selected";
-    } else {
-      recipientSummary.textContent = manualPhone?.value.trim() ? "1 number" : "Enter a number";
-    }
-  }
-
-  function setChannel(channel) {
-    if (channel === "whatsapp" && targetInput.value === "staff") setTarget("one");
-    channelInput.value = channel;
-    document.querySelectorAll("[data-comms-channel]").forEach(button => {
-      const active = button.dataset.commsChannel === channel;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-
-    if (channel === "sms") {
-      body.maxLength = 480;
-      sendButton.textContent = "Send SMS →";
-      sendHint.textContent = "SMS is sent directly to Arkesel.";
-    } else {
-      body.maxLength = 1000;
-      const cloud = form.dataset.whatsappCloud === "true";
-      sendButton.textContent = cloud ? "Send WhatsApp →" : "Prepare WhatsApp →";
-      sendHint.textContent = cloud ? "Sent through WhatsApp Business. An approved template is used outside an active customer conversation." : "MO9 prepares the chat and opens WhatsApp with your message ready.";
-    }
-    updateCharCount();
-  }
-
-  function setTarget(target) {
-    if (target === "staff" && channelInput.value !== "sms") setChannel("sms");
-    targetInput.value = target;
-    document.querySelectorAll("[data-comms-target]").forEach(button => {
-      const active = button.dataset.commsTarget === target;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-    document.querySelectorAll("[data-comms-pane]").forEach(pane => {
-      pane.classList.toggle("hidden", pane.dataset.commsPane !== target);
-    });
-    updateRecipientSummary();
-  }
-
-  function updateCharCount() {
-    if (!body || !charCount) return;
-    charCount.textContent = body.value.length + " / " + body.maxLength;
-  }
-
-  document.querySelectorAll("[data-comms-channel]").forEach(button => {
-    button.addEventListener("click", () => setChannel(button.dataset.commsChannel));
-  });
-  document.querySelectorAll("[data-comms-target]").forEach(button => {
-    button.addEventListener("click", () => setTarget(button.dataset.commsTarget));
-  });
-
-  document.querySelectorAll("[data-comms-template]").forEach(button => {
-    button.addEventListener("click", () => {
-      body.value = button.dataset.commsTemplate || "";
-      body.focus();
-      updateCharCount();
-    });
-  });
-
-  oneSearch?.addEventListener("input", () => {
-    const q = oneSearch.value.trim().toLowerCase();
-    if (oneCustomer && oneCustomer.value && !q) oneCustomer.value = "";
-    oneRows.forEach(row => {
-      row.classList.toggle("hidden", Boolean(q) && !row.dataset.search.includes(q));
-      row.classList.toggle("active", row.dataset.oneCustomer === oneCustomer?.value);
-    });
-    updateRecipientSummary();
-  });
-
-  oneRows.forEach(row => row.addEventListener("click", () => {
-    if (oneCustomer) oneCustomer.value = row.dataset.oneCustomer || "";
-    if (oneSearch) oneSearch.value = [row.dataset.name, row.dataset.phone].filter(Boolean).join(" · ");
-    oneRows.forEach(item => item.classList.toggle("active", item === row));
-    updateRecipientSummary();
-  }));
-
-  customerSearch?.addEventListener("input", () => {
-    const q = customerSearch.value.trim().toLowerCase();
-    customerRows.forEach(row => {
-      row.classList.toggle("hidden", Boolean(q) && !row.dataset.search.includes(q));
-    });
-  });
-
-  document.querySelector("#comms-select-filtered")?.addEventListener("click", () => {
-    selectedVisibleChecks().forEach(input => { if (input) input.checked = true; });
-    updateRecipientSummary();
-  });
-
-  document.querySelector("#comms-clear-selected")?.addEventListener("click", () => {
-    customerChecks.forEach(input => { if (input) input.checked = false; });
-    updateRecipientSummary();
-  });
-
-  customerChecks.forEach(input => input?.addEventListener("change", updateRecipientSummary));
-  oneCustomer?.addEventListener("change", updateRecipientSummary);
-  manualPhone?.addEventListener("input", updateRecipientSummary);
-  document.querySelectorAll('input[name="staff_ids"]').forEach(input => input.addEventListener("change", updateRecipientSummary));
-  form.addEventListener("submit", event => {
-    if (event.defaultPrevented) return;
-    if (!body.value.trim()) return;
-    const count=recipientSummary.textContent;
-    if (!window.confirm("Review message to "+count+":\n\n"+body.value+"\n\nContinue?")) event.preventDefault();
-  });
-  body?.addEventListener("input", updateCharCount);
-
-  document.querySelectorAll("[data-history-channel]").forEach(button => {
-    button.addEventListener("click", () => {
-      const channel = button.dataset.historyChannel;
-      document.querySelectorAll("[data-history-channel]").forEach(item => {
-        item.classList.toggle("active", item === button);
-      });
-      document.querySelectorAll("[data-history-row]").forEach(row => {
-        row.classList.toggle("hidden", channel !== "all" && row.dataset.historyRow !== channel);
-      });
-    });
-  });
-
-  setChannel(channelInput.value || "sms");
-  setTarget(targetInput.value || "one");
-
-  const SMS_STATUS_LABELS = {
-    draft: "Ready to send",
-    queued: "Queued",
-    sending: "Sending…",
-    accepted: "Sent",
-    delivered: "Delivered",
-    read: "Read",
-    sent: "Sent",
-    ready: "Ready to open",
-    undelivered: "Not delivered",
-    expired: "Expired",
-    failed: "Failed",
-    unknown: "Delivery unknown",
-    simulated: "Test sent",
-  };
-
-  async function refreshSmsStatuses() {
-    const rows = [...document.querySelectorAll('[data-history-row][data-message-id]')];
-    if (!rows.length || document.hidden) return;
-    const ids = rows.map(row => row.dataset.messageId).filter(Boolean);
-    if (!ids.length) return;
-    try {
-      const response = await fetch("/api/communications/status/?ids=" + encodeURIComponent(ids.join(",")), {
-        headers: {"Accept": "application/json"},
-        credentials: "same-origin",
-      });
-      if (!response.ok) return;
-      const payload = await response.json();
-      (payload.messages || []).forEach(item => {
-        const status = document.querySelector('[data-sms-status="' + item.id + '"]');
-        const error = document.querySelector('[data-sms-error="' + item.id + '"]');
-        if (status) {
-          status.textContent = SMS_STATUS_LABELS[item.status] || String(item.status || "").replaceAll("_", " ");
-          status.dataset.deliveryState = item.status || "";
-        }
-        if (error) {
-          error.textContent = item.last_error || "";
-          error.classList.toggle("hidden", !item.last_error);
-        }
-      });
-    } catch (_) {
-      // Delivery tracking is best-effort in the browser; the server remains authoritative.
-    }
-  }
-
-  refreshSmsStatuses();
-  window.setInterval(refreshSmsStatuses, 4000);
-
+ const form=document.querySelector("#comms-compose");if(!form)return;
+ const q=(s,p=document)=>p.querySelector(s),qa=(s,p=document)=>[...p.querySelectorAll(s)];
+ const field=n=>form.elements.namedItem(n),err=q("#sms-form-error"),body=field("body"),send=q("#comms-send-button");
+ let step=1,busy=false,review=null,submitted=false,historyChannel="all";
+ const showError=msg=>{err.textContent=msg;err.hidden=!msg};
+ function setView(name){qa("[data-sms-view-panel]").forEach(p=>p.hidden=p.dataset.smsViewPanel!==name);qa("[data-sms-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.smsView===name)));}
+ function invalidate(){review=null;field("review_token").value="";field("review_confirm").checked=false;send.disabled=true;}
+ function setStep(n){step=n;qa("[data-sms-step]").forEach(p=>p.hidden=Number(p.dataset.smsStep)!==n);qa("[data-sms-step-indicator]").forEach(p=>{if(Number(p.dataset.smsStepIndicator)===n)p.setAttribute("aria-current","step");else p.removeAttribute("aria-current")});showError("");if(n!==3)invalidate();}
+ function count(){let t=field("target").value;if(t==="manual")return field("phone").value.trim()?1:0;return qa("input[name='"+(t==="staff"?"staff_ids":"customer_ids")+"']:checked").length;}
+ function update(){q("#sms-selected-count").textContent=count()+" selected";q("#comms-char-count").textContent=body.value.length+" / "+body.maxLength;}
+ function channel(c){field("channel").value=c;body.maxLength=c==="sms"?480:1000;qa("[data-channel]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.channel===c));b.disabled=b.dataset.channel==="whatsapp"&&field("target").value==="staff"});invalidate();update();}
+ function target(t){field("target").value=t;qa("[data-target]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.target===t)));qa("[data-recipient-pane]").forEach(p=>p.hidden=p.dataset.recipientPane!==t);if(t==="staff")channel("sms");else channel(field("channel").value);update();}
+ qa("[data-target]").forEach(b=>b.addEventListener("click",()=>target(b.dataset.target)));
+ qa("[data-channel]").forEach(b=>b.addEventListener("click",()=>channel(b.dataset.channel)));
+ qa("[data-search-directory]").forEach(i=>i.addEventListener("input",()=>qa("[data-contact-row]",q("[data-directory='"+i.dataset.searchDirectory+"']")).forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(i.value.toLowerCase()))));
+ qa("[data-select-directory],[data-clear-directory]").forEach(b=>b.addEventListener("click",()=>{let d=q("[data-directory='"+(b.dataset.selectDirectory||b.dataset.clearDirectory)+"']");qa("[data-contact-row]",d).forEach(r=>{if(b.dataset.clearDirectory||!r.hidden)q("input",r).checked=!!b.dataset.selectDirectory});invalidate();update()}));
+ form.addEventListener("input",e=>{if(e.target!==field("review_confirm"))invalidate();update()});
+ q("#sms-template").addEventListener("change",e=>{if(e.target.value)body.value=e.target.value;invalidate();update()});
+ qa("[data-next]").forEach(b=>b.addEventListener("click",()=>{let n=Number(b.dataset.next);if(n===2&&step===1&&(!count()||count()>200||(field("target").value==="staff"&&!field("confirm_staff").checked))){showError("Choose 1–200 recipients and confirm staff eligibility.");return;}setStep(n)}));
+ q("#sms-review").addEventListener("click",async()=>{if(busy)return;if(!body.value.trim()){showError("Write your message first.");return;}busy=true;q("#sms-review").disabled=true;showError("");try{const data=new FormData(form);data.set("action","preview_compose");const res=await fetch(form.action||location.pathname,{method:"POST",body:data,credentials:"same-origin",headers:{"Accept":"application/json"}});const j=await res.json();if(!res.ok)throw Error(j.error||"Unable to review message.");review=j;field("review_token").value=j.token;setStep(3);q("#sms-review-count").textContent=j.count+" unique recipient(s)"+(field("channel").value==="sms"?" · "+j.segments+" segment(s) each · estimated "+j.credits+" credits":"");q("#sms-review-message").textContent=body.value;let dest=q("#sms-review-recipients");dest.replaceChildren();j.recipients.forEach(r=>{let line=document.createElement("p");line.textContent=r.name+" · "+r.phone;dest.append(line)});let sms=field("channel").value==="sms",ready=form.dataset.smsReady==="true";q("#sms-review-provider").textContent=sms&&!ready?"SMS offline. This will save drafts only.":sms&&form.dataset.smsSandbox==="true"?"Test mode — no live delivery.":sms?"Provider configured. Delivery will be tracked.":"WhatsApp will prepare or submit the message.";send.textContent=sms&&!ready?"Save drafts":sms?"Send "+j.count+" message(s)":"Confirm WhatsApp";send.disabled=true;}catch(e){showError(e.message||"Review failed. Please retry.")}finally{busy=false;q("#sms-review").disabled=false}});
+ field("review_confirm").addEventListener("change",()=>send.disabled=!review||!field("review_confirm").checked);
+ form.addEventListener("submit",e=>{if(submitted||!review||!field("review_confirm").checked){e.preventDefault();return;}submitted=true;send.disabled=true;send.textContent="Processing…"});
+ qa("[data-sms-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.smsView)));
+ const params=new URLSearchParams(location.search);setView(params.has("history")||params.get("view")==="history"||params.has("wa")||params.has("wa_batch")?"history":"compose");
+ function filterHistory(){const val=q("#sms-history-search")?.value.toLowerCase()||"";qa("[data-history-row]").forEach(r=>r.hidden=(historyChannel!=="all"&&r.dataset.historyRow!==historyChannel)||!r.textContent.toLowerCase().includes(val))}
+ qa("[data-history-channel]").forEach(b=>b.addEventListener("click",()=>{historyChannel=b.dataset.historyChannel;qa("[data-history-channel]").forEach(x=>x.classList.toggle("active",x===b));filterHistory()}));q("#sms-history-search")?.addEventListener("input",filterHistory);
+ qa("[data-confirm-archive]").forEach(f=>f.addEventListener("submit",e=>{if(!confirm("Archive this message? Delivery evidence will be retained."))e.preventDefault()}));
+ const labels={draft:"Ready to send",queued:"Queued",sending:"Sending…",accepted:"Accepted",delivered:"Delivered",failed:"Failed",undelivered:"Not delivered",expired:"Expired",unknown:"Delivery unknown",simulated:"Test sent",ready:"Ready to open",sent:"Sent",read:"Read"};
+ async function refresh(){if(document.hidden||q("#sms-history")?.hidden||params.get("history")==="archive")return;const ids=qa("[data-message-id]").map(r=>r.dataset.messageId).slice(0,80);if(!ids.length)return;try{const r=await fetch("/api/communications/status/?ids="+ids.join(","));if(!r.ok)return;const j=await r.json();j.messages.forEach(m=>{let x=q('[data-sms-status="'+m.id+'"]');if(x)x.textContent=labels[m.status]||m.status;let y=q('[data-sms-error="'+m.id+'"]');if(y){y.textContent=m.last_error||"";y.classList.toggle("hidden",!m.last_error)}})}catch(_){}}
+ target("selected");setStep(1);setInterval(refresh,5000);
 })();

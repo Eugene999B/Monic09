@@ -61,6 +61,7 @@ jobs:
       - name: Verify theme in real browser
         env:
           DEMO_PASSWORD: ci-theme-only-password-3482
+          PRIVILEGED_MFA_ENFORCED: "0"
         run: |
           python manage.py bootstrap --demo
           python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/mo9-theme-server.log 2>&1 &

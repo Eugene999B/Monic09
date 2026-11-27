@@ -1,180 +1,37 @@
 {% extends "base.html" %}{% load static %}
 {% block head %}<script defer src="{% static 'communications.js' %}"></script>{% endblock %}
-{% block actions %}
-<div class="actions">
-  {% if perms.core.manage_company %}
-  <a class="button secondary" href="/settings/communications/">Communication settings</a>
-  <a class="button secondary" href="/settings/debt/">Debt settings</a>
-  {% endif %}
-</div>
-{% endblock %}
 {% block content %}
-<div class="mo9-sms-center">
-<section class="comms-hero">
-  <div>
-    <p class="eyebrow">MONIC 09 / COMMUNICATIONS</p>
-    <h2>Staff &amp; Customer SMS Center</h2>
-    <p>Choose recipients, prepare a message and track real delivery evidence.</p>
-  </div>
-  <div class="comms-live-state">
-    <span class="comms-live-dot {% if sms_enabled and not sms_sandbox %}is-live{% endif %}"></span>
-    <strong>{% if sms_enabled and not sms_sandbox %}Arkesel live{% elif sms_enabled %}SMS sandbox{% else %}SMS unavailable{% endif %}</strong>
-  </div>
+<div class="mo9-sms-center sms-studio">
+<header class="sms-studio-hero"><div><p class="eyebrow">COMMUNICATIONS / {{ current_branch.name }}</p><h2>Staff &amp; Customer SMS Center</h2><p>Send a message in three simple steps.</p></div><span class="sms-provider-state">{% if sms_ready %}{% if sms_sandbox %}Test mode{% else %}Provider connected{% endif %}{% else %}SMS offline · drafts only{% endif %}</span></header>
+<nav class="sms-studio-tabs" aria-label="Communication views"><button type="button" data-sms-view="compose" aria-pressed="true">Compose message</button><button type="button" data-sms-view="history" aria-pressed="false">Delivery history</button><button type="button" data-sms-view="tools" aria-pressed="false">Automation &amp; tools</button></nav>
+{% if whatsapp_launch %}<div class="panel"><strong>WhatsApp chat prepared</strong> <a class="button" href="{{ whatsapp_launch.whatsapp_url }}" target="_blank" rel="noopener">Open WhatsApp</a></div>{% endif %}
+{% if whatsapp_batch %}<div class="panel"><strong>{{ whatsapp_batch|length }} chats prepared.</strong> Open each from delivery history.</div>{% endif %}
+<section class="sms-studio-grid" data-sms-view-panel="compose">
+<div class="panel sms-studio-card">
+<ol class="sms-steps" aria-label="Message steps"><li data-sms-step-indicator="1" aria-current="step"><span>1</span> Recipients</li><li data-sms-step-indicator="2"><span>2</span> Message</li><li data-sms-step-indicator="3"><span>3</span> Review</li></ol>
+<form method="post" id="comms-compose" data-sms-ready="{{ sms_ready|yesno:'true,false' }}" data-sms-sandbox="{{ sms_sandbox|yesno:'true,false' }}" data-whatsapp-cloud="{{ whatsapp_cloud_ready|yesno:'true,false' }}">
+{% csrf_token %}<input type="hidden" name="action" value="send_compose"><input type="hidden" name="key" value="{{ key }}"><input type="hidden" name="target" value="selected"><input type="hidden" name="channel" value="sms"><input type="hidden" name="review_token" value="">
+<p class="notice error" id="sms-form-error" role="alert" hidden></p>
+<section data-sms-step="1"><h3>Who are you messaging?</h3><p class="muted">Select an audience from this business location.</p><div class="sms-option-grid" role="group" aria-label="Recipient type"><button type="button" data-target="selected" aria-pressed="true">Customers</button>{% if can_manage_sms %}<button type="button" data-target="staff" aria-pressed="false">Staff</button>{% endif %}<button type="button" data-target="manual" aria-pressed="false">Enter a number</button></div>
+<div data-recipient-pane="selected"><label for="sms-customer-search">Search customers</label><input id="sms-customer-search" type="search" placeholder="Name or number" data-search-directory="customers"><div class="sms-selection-bar"><strong>{{ customer_count }} saved contacts</strong><button type="button" data-select-directory="customers">Select shown</button><button type="button" data-clear-directory="customers">Clear</button></div><div class="sms-directory" data-directory="customers">{% for p in parties %}<label data-contact-row><input type="checkbox" name="customer_ids" value="{{ p.pk }}"><span><strong>{{ p.name }}</strong><small>{{ p.phone }}</small></span></label>{% empty %}<p class="muted">No customers with saved phone numbers yet.</p>{% endfor %}</div></div>
+{% if can_manage_sms %}<div data-recipient-pane="staff" hidden><label for="sms-staff-search">Search staff</label><input id="sms-staff-search" type="search" placeholder="Name or number" data-search-directory="staff"><div class="sms-selection-bar"><strong>Active staff in this location</strong><button type="button" data-select-directory="staff">Select shown</button><button type="button" data-clear-directory="staff">Clear</button></div><div class="sms-directory" data-directory="staff">{% for access in staff_directory %}<label data-contact-row><input type="checkbox" name="staff_ids" value="{{ access.pk }}"><span><strong>{{ access.user.get_full_name|default:access.user.username }}</strong><small>{{ access.recovery_phone }}</small></span></label>{% empty %}<p class="muted">No staff phone numbers configured.</p>{% endfor %}</div><label class="sms-check"><input type="checkbox" name="confirm_staff" value="yes">These staff are intended recipients.</label></div>{% endif %}
+<div data-recipient-pane="manual" hidden><label for="sms-phone">Phone number</label><input id="sms-phone" name="phone" type="tel" placeholder="024 123 4567" autocomplete="tel"></div>
+<div class="sms-step-actions"><span id="sms-selected-count">0 selected</span><button class="button" type="button" data-next="2">Continue →</button></div></section>
+<section data-sms-step="2" hidden><h3>Write your message</h3><p class="muted">Choose a template or type your own.</p><label>Channel</label><div class="sms-option-grid"><button type="button" data-channel="sms" aria-pressed="true">SMS</button><button type="button" data-channel="whatsapp" aria-pressed="false">WhatsApp</button></div><label for="sms-template">Quick template</label><select id="sms-template"><option value="">Write my own</option><option value="MONIC 09 Enterprise: Thank you for doing business with us.">Thank you</option><option value="MONIC 09 Enterprise: Your order is ready for collection.">Order ready</option><option value="MONIC 09 Enterprise: New stock is available. Contact us for details.">New stock</option><option value="MONIC 09 Enterprise: Kindly contact us about your outstanding balance.">Payment reminder</option><option value="MONIC 09 Enterprise: Please note the following business update.">Staff notice</option></select><label for="comms-body">Message</label><textarea name="body" id="comms-body" rows="6" maxlength="480" placeholder="Write your message here…"></textarea><small id="comms-char-count">0 / 480</small><p class="muted">Do not include passwords, PINs or verification codes.</p><div class="sms-step-actions"><button class="button secondary" type="button" data-next="1">Back</button><button type="button" class="button" id="sms-review">Review message →</button></div></section>
+<section data-sms-step="3" hidden><h3>Review and confirm</h3><p class="muted" id="sms-review-count"></p><div id="sms-review-message" class="sms-message-preview"></div><details><summary>Review recipient names and numbers</summary><div class="sms-directory" id="sms-review-recipients"></div></details><p id="sms-review-provider" class="notice"></p><label class="sms-check"><input name="review_confirm" type="checkbox" value="yes">I confirm the recipients are eligible and the message is correct.</label><div class="sms-step-actions"><button type="button" class="button secondary" data-next="2">Edit message</button><button class="button" id="comms-send-button" type="submit" disabled>Confirm</button></div></section></form></div>
+<aside class="panel sms-studio-aside"><h3>Message activity</h3><div class="sms-metrics"><article><span>Records</span><strong>{{ sms_total }}</strong></article><article><span>Accepted</span><strong>{{ sms_sent }}</strong></article><article><span>Delivered</span><strong>{{ sms_delivered }}</strong></article><article><span>Unconfirmed</span><strong>{{ sms_failed }}</strong></article></div><p class="muted">Accepted means the provider received the request. Delivered requires confirmation.</p><button class="button secondary" type="button" data-sms-view="history">View history</button></aside>
 </section>
-<div class="sms-metrics"><article><span>Total SMS records</span><strong>{{ sms_total }}</strong></article><article><span>Accepted by provider</span><strong>{{ sms_sent }}</strong></article><article><span>Delivered</span><strong>{{ sms_delivered }}</strong></article><article><span>Failed / unconfirmed</span><strong>{{ sms_failed }}</strong></article></div><nav class="sms-view-nav" aria-label="SMS center"><a href="#sms-compose">Compose</a><a href="#sms-history">Delivery history</a><a href="#sms-tools">Automation &amp; tools</a></nav>
-{% if whatsapp_launch %}
-<section class="comms-wa-ready">
-  <div><strong>WhatsApp is ready for {{ whatsapp_launch.recipient_name|default:whatsapp_launch.recipient }}.</strong><span>The message is already filled in.</span></div>
-  <a class="button comms-whatsapp-button" href="{{ whatsapp_launch.whatsapp_url }}" target="_blank" rel="noopener">Open WhatsApp →</a>
-</section>
-{% endif %}
-{% if whatsapp_batch %}
-<section class="comms-wa-ready">
-  <div><strong>{{ whatsapp_batch|length }} WhatsApp chats are ready.</strong><span>Open the first chat now, then continue from Recent messages.</span></div>
-  <a class="button comms-whatsapp-button" href="{{ whatsapp_batch.0.whatsapp_url }}" target="_blank" rel="noopener">Open first WhatsApp →</a>
-</section>
-{% endif %}
-
-<div class="comms-workspace" id="sms-compose">
-  <section class="panel comms-composer">
-    <form method="post" id="comms-compose" data-whatsapp-cloud="{{ whatsapp_cloud_ready|yesno:'true,false' }}">
-      {% csrf_token %}
-      <input type="hidden" name="action" value="send_compose">
-      <input type="hidden" name="key" value="{{ key }}">
-      <input type="hidden" name="channel" id="comms-channel" value="sms">
-      <input type="hidden" name="target" id="comms-target" value="one">
-
-      <div class="comms-section-head">
-        <div>
-          <p class="eyebrow">CHANNEL</p>
-          <h2>Send a message</h2>
-        </div>
-        <div class="comms-channel-switch" role="group" aria-label="Message channel">
-          <button type="button" class="active" data-comms-channel="sms">SMS</button>
-          <button type="button" data-comms-channel="whatsapp">WhatsApp</button>
-        </div>
-      </div>
-
-      <div class="comms-target-switch" role="group" aria-label="Recipients">
-        <button type="button" class="active" data-comms-target="one">One customer</button>
-        <button type="button" data-comms-target="selected">Select customers</button>
-        <button type="button" data-comms-target="all">All customers</button>
-        <button type="button" data-comms-target="manual">Any number</button>{% if can_manage_sms %}<button type="button" data-comms-target="staff">Staff</button>{% endif %}
-      </div>
-
-      <div class="comms-target-pane" data-comms-pane="one">
-        <label for="comms-one-search">Customer</label>
-        <input type="hidden" id="comms-one-customer" name="party">
-        <input id="comms-one-search" type="search" placeholder="Search customer by name or phone" autocomplete="off">
-        <div class="comms-customer-list comms-one-results" id="comms-one-results">
-          {% for p in parties %}
-          <button type="button" class="comms-customer-row comms-one-customer-row" data-one-customer="{{ p.pk }}" data-name="{{ p.name }}" data-phone="{{ p.phone }}" data-search="{{ p.name|lower }} {{ p.phone|lower }}">
-            <span><strong>{{ p.name }}</strong><small>{{ p.phone }}</small></span><em>Choose</em>
-          </button>
-          {% empty %}<p class="muted">No customers with phone numbers yet.</p>{% endfor %}
-        </div>
-      </div>
-
-      <div class="comms-target-pane hidden" data-comms-pane="selected">
-        <div class="comms-recipient-tools">
-          <div class="comms-search-wrap">
-            <label for="comms-customer-search">Find customers</label>
-            <input id="comms-customer-search" type="search" placeholder="Search name or phone" autocomplete="off">
-          </div>
-          <div class="comms-recipient-actions">
-            <button class="text-button" type="button" id="comms-select-filtered">Select shown</button>
-            <button class="text-button" type="button" id="comms-clear-selected">Clear</button>
-          </div>
-        </div>
-        <div class="comms-selected-count"><strong id="comms-selected-count">0</strong> selected</div>
-        <div class="comms-customer-list" id="comms-customer-list">
-          {% for p in parties %}
-          <label class="comms-customer-row" data-search="{{ p.name|lower }} {{ p.phone|lower }}">
-            <input type="checkbox" name="customer_ids" value="{{ p.pk }}">
-            <span><strong>{{ p.name }}</strong><small>{{ p.phone }}</small></span>
-          </label>
-          {% empty %}<p class="muted">No customers with phone numbers yet.</p>{% endfor %}
-        </div>
-      </div>
-
-      <div class="comms-target-pane hidden" data-comms-pane="all">
-        <div class="comms-all-summary">
-          <span>Recipients</span>
-          <strong>{{ customer_count }} customer{{ customer_count|pluralize }}</strong>
-          <small>Every customer in this location with a saved phone number.</small>
-        </div>
-        <label class="comms-confirm-all">
-          <input type="checkbox" name="confirm_all" value="yes">
-          <span>Confirm send to all {{ customer_count }} customer{{ customer_count|pluralize }}</span>
-        </label>
-      </div>
-
-      <div class="comms-target-pane hidden" data-comms-pane="manual">
-        <label for="comms-manual-phone">Phone number</label>
-        <input id="comms-manual-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="0240000000 or +233240000000">
-      </div>
-
-      {% if can_manage_sms %}<div class="comms-target-pane hidden" data-comms-pane="staff"><label>Choose staff in this location</label><div class="comms-customer-list sms-staff-directory">{% for access in staff_directory %}<label class="sms-staff-row"><input type="checkbox" name="staff_ids" value="{{ access.pk }}"><span><strong>{{ access.user.get_full_name|default:access.user.username }}</strong><small>{{ access.recovery_phone }}</small></span></label>{% empty %}<p class="muted">No staff recovery numbers configured in this location.</p>{% endfor %}</div><label class="comms-confirm-all"><input type="checkbox" name="confirm_staff" value="yes"><span>I confirm these staff are intended recipients.</span></label></div>{% endif %}
-      <div class="comms-quick-messages">
-        <div class="comms-mini-head"><strong>Quick messages</strong><small>Tap to use</small></div>
-        <div class="comms-template-row">
-          <button type="button" data-comms-template="MONIC 09 Enterprise: Thank you for doing business with us. We appreciate you.">Thank you</button>
-          <button type="button" data-comms-template="MONIC 09 Enterprise: Your order is ready for collection. Thank you.">Order ready</button>
-          <button type="button" data-comms-template="MONIC 09 Enterprise: Kindly contact us regarding your account. Thank you.">Account notice</button>
-          <button type="button" data-comms-template="MONIC 09 Enterprise: New stock is now available. Contact us for details.">New stock</button>
-        </div>
-      </div>
-
-      <label for="comms-body">Message</label>
-      <textarea id="comms-body" name="body" rows="7" maxlength="480" required placeholder="Type your message…"></textarea>
-
-      <div class="comms-send-bar">
-        <div>
-          <strong id="comms-recipient-summary">1 customer</strong>
-          <small id="comms-send-hint">SMS is sent directly to Arkesel.</small>
-        </div>
-        <div class="comms-send-action">
-          <span id="comms-char-count">0 / 480</span>
-          <button class="button" id="comms-send-button" type="submit" {% if not perms.core.send_messages %}disabled{% endif %}>Send SMS →</button>
-        </div>
-      </div>
-    </form>
-  </section>
-
-  <aside class="comms-help-panel">
-    <div class="comms-help-icon">↗</div>
-    <h3 id="comms-help-title">Fast SMS</h3>
-    <p id="comms-help-copy">Press send once. MO9 submits the SMS to Arkesel immediately, then updates Sent / Delivered / Failed automatically.</p>
-    <div class="comms-help-rule"></div>
-    <strong>WhatsApp</strong>
-    <p>{% if whatsapp_cloud_ready %}WhatsApp Business delivers directly. Outside a 24-hour customer conversation, an approved notification template is required. Delivery and read confirmations appear below.{% else %}MO9 prepares a WhatsApp chat. Press Send inside WhatsApp to deliver it. Automatic delivery becomes available after the business account is connected.{% endif %}</p>
-  </aside>
-</div>
-
-<section class="panel comms-automation-panel" id="sms-tools">
-  <div class="section-heading">
-    <div><p class="eyebrow">AUTOMATIC MESSAGES</p><h2>Automatic messages</h2></div>
-    {% if perms.core.manage_company %}<a href="/settings/communications/">Change rules →</a>{% endif %}
-  </div>
-  <div class="auto-message-list compact-auto-list">
-    <div><span>Sale completed</span><strong>{{ communication_policy.get_sale_receipt_mode_display }}</strong></div>
-    <div><span>Debt payment received</span><strong>{{ communication_policy.get_payment_confirmation_mode_display }}</strong></div>
-    <div><span>Debt reminders</span><strong>{{ debt_policy.get_delivery_mode_display }}</strong></div>
-    <div><span>Daily closing</span><strong>{{ communication_policy.get_daily_closing_mode_display }}</strong></div>
-  </div>
-</section>
-
-<section class="panel comms-history-panel" id="sms-history">
+<section class="panel comms-history-panel" id="sms-history" data-sms-view-panel="history">
   <div class="section-heading">
     <div><p class="eyebrow">HISTORY</p><h2>{% if archived_history %}Archived messages{% else %}Delivery history{% endif %}</h2><p class="muted">Sent means Arkesel accepted the SMS. Delivered appears only after delivery to the handset is confirmed. Archiving keeps delivery and audit evidence intact.</p></div>
-    {% if can_manage_sms %}<div class="sms-history-links"><a class="button secondary" href="/communications/#sms-history">Active</a><a class="button secondary" href="/communications/?history=archive#sms-history">Archive</a></div>{% endif %}
+    {% if can_manage_sms %}<div class="sms-history-links"><a class="button secondary" href="/communications/?view=history">Active</a><a class="button secondary" href="/communications/?view=history&amp;history=archive">Archive</a></div>{% endif %}
     <div class="comms-history-filter" role="group" aria-label="Message history channel">
       <button type="button" class="active" data-history-channel="all">All</button>
       <button type="button" data-history-channel="sms">SMS</button>
       <button type="button" data-history-channel="whatsapp">WhatsApp</button>
     </div>
   </div>
-  <div class="table-wrap">
+  <div class="sms-history-search"><label for="sms-history-search">Search history</label><input id="sms-history-search" type="search" placeholder="Name, phone or message"></div><div class="table-wrap">
     <table class="comms-history-table">
       <thead><tr><th>Recipient</th><th>Message</th><th>Channel / status</th><th>Time</th><th></th></tr></thead>
       <tbody>
@@ -199,7 +56,7 @@
             {% endif %}
           {% endif %}
           {% if perms.core.manage_company %}
-          <form method="post" class="comms-delete-form" onsubmit="return confirm('Remove this message from Communication history? Delivery and audit evidence will still be preserved.');">{% csrf_token %}<input type="hidden" name="id" value="{{ row.pk }}"><button class="text-button danger" name="action" value="delete">Archive</button></form>
+          <form method="post" class="comms-delete-form" data-confirm-archive>{% csrf_token %}<input type="hidden" name="id" value="{{ row.pk }}"><button class="text-button danger" name="action" value="delete">Archive</button></form>
           {% endif %}{% endif %}
         </td>
       </tr>
@@ -207,5 +64,17 @@
       </tbody>
     </table>
   </div>
-</section></div>
-{% endblock %}
+</section><section class="panel comms-automation-panel" id="sms-tools" data-sms-view-panel="tools">
+  <div class="section-heading">
+    <div><p class="eyebrow">AUTOMATIC MESSAGES</p><h2>Automatic messages</h2></div>
+    {% if perms.core.manage_company %}<a href="/settings/communications/">Change rules →</a>{% endif %}
+  </div>
+  <div class="auto-message-list compact-auto-list">
+    <div><span>Sale completed</span><strong>{{ communication_policy.get_sale_receipt_mode_display }}</strong></div>
+    <div><span>Debt payment received</span><strong>{{ communication_policy.get_payment_confirmation_mode_display }}</strong></div>
+    <div><span>Debt reminders</span><strong>{{ debt_policy.get_delivery_mode_display }}</strong></div>
+    <div><span>Daily closing</span><strong>{{ communication_policy.get_daily_closing_mode_display }}</strong></div>
+  </div>
+</section>
+
+</div>{% endblock %}
