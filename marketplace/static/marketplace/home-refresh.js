@@ -7,21 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const progress = root.querySelector("[data-hero-progress]");
   const caption = root.querySelector("[data-photo-caption]");
   const local = img.dataset.fallback || "/static/marketplace/monic09-home-hero-sharp.webp";
-  const photos = [local,
-    "/static/marketplace/monic09-home-hero-sharp.webp",
-    "/static/marketplace/monic09-home-hero-sharp.webp",
-    "/static/marketplace/monic09-home-hero-sharp.webp",
-    "/static/marketplace/monic09-home-hero-sharp.webp",
-    "/static/marketplace/monic09-home-hero-sharp.webp"
-  ];
-  const captions = [
-    "Retail and wholesale shopping imagery",
-    "Fresh groceries and everyday supplies",
-    "Household shopping and daily essentials",
-    "Warehousing and distribution imagery",
-    "Wholesale stock and business supply",
-    "Retail and supply chain imagery"
-  ];
+  const photos = [local, img.dataset.slideFlow || local, img.dataset.slideForm || local];
+  const captions = ["MONIC 09 Enterprise — signature", "MO9 — flowing rose gold", "MO9 — modern elegance"];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const bad = new Set();
   let current = 0;
