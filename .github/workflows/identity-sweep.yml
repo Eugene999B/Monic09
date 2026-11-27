@@ -1,0 +1,27 @@
+name: MO9 identity sweep
+on:
+  push:
+    paths:
+      - '.github/workflows/identity-sweep.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Remove retired runtime identifiers
+        run: |
+          python scripts/identity_audit.py --rewrite
+          python scripts/identity_audit.py
+          python -m compileall -q config core marketplace
+      - name: Commit reviewed mechanical identity replacements
+        run: |
+          git add --all
+          if ! git diff --cached --quiet; then
+            git config user.name "MO9 identity audit"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Remove remaining retired application identifiers across source and tests"
+            git push origin HEAD:main
+          fi

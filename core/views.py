@@ -917,7 +917,7 @@ def pos_paystack_momo_status(request, reference):
     s.permit(request.user, branch, "operate_sales")
     try:
         from . import pos_paystack, pos_hubtel
-        processor = pos_paystack if reference.startswith("KFD-POS-") else pos_hubtel
+        processor = pos_paystack if reference.startswith("MO9-POS-") else pos_hubtel
         result = processor.status_for_staff(request.user, branch, reference)
         response = JsonResponse(result)
         response["Cache-Control"] = "no-store, private"

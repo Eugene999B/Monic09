@@ -285,7 +285,7 @@ def export(
         body_style = ParagraphStyle("Monic09Body", parent=styles["BodyText"], fontName=regular, fontSize=8.3, leading=11.5)
         number_style = ParagraphStyle("Monic09Number", parent=body_style, alignment=2)
         head_style = ParagraphStyle("Monic09Head", parent=body_style, fontName=bold, textColor=colors.white, leading=11)
-        small_style = ParagraphStyle("Monic09Small", parent=body_style, fontSize=8, leading=11, textColor=colors.HexColor("#526271"))
+        small_style = ParagraphStyle("Monic09Small", parent=body_style, fontSize=8, leading=11, textColor=colors.HexColor("#785E70"))
         title_style = ParagraphStyle("Monic09Title", parent=styles["Heading1"], fontName=bold, fontSize=20, leading=25, textColor=colors.HexColor("#171717"))
 
         def chrome(pdf, document):

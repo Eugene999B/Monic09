@@ -18,7 +18,7 @@ class PaymentBoundaryTests(Fixtures, TestCase):
         self.customer.email = "customer@example.test"
         self.customer.save()
         self.key = uuid.uuid4()
-        self.reference = "KFD-POS-" + self.key.hex[:20]
+        self.reference = "MO9-POS-" + self.key.hex[:20]
         self.payload = {
             "kind": "sale", "party": self.customer.pk,
             "items": [{"product": self.product.pk, "mode": "retail_unit", "quantity": 1}],

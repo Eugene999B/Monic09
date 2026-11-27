@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[2]
 FAVICON = ROOT / "static" / "brand" / "favicon-512.png"
 MOBILE = ROOT / "native" / "mobile" / "assets"
 DESKTOP = ROOT / "native" / "desktop" / "build"
-NAVY = (10, 40, 61, 255)
-DARK = (7, 26, 42, 255)
-COPPER = (211, 156, 91, 255)
+NAVY = (84, 44, 80, 255)
+DARK = (46, 28, 65, 255)
+COPPER = (230, 180, 162, 255)
 
 
 def icon(channel, size=1024, transparent=False):
@@ -62,7 +62,7 @@ def main():
     graphic.convert("RGB").save(MOBILE / "icon-only.png", optimize=True)
     graphic.save(MOBILE / "icon-foreground.png", optimize=True)
     Image.new("RGBA", (1024, 1024), NAVY).save(MOBILE / "icon-background.png", optimize=True)
-    splash(args.channel, (246, 249, 249, 255)).save(MOBILE / "splash.png", optimize=True)
+    splash(args.channel, (249, 244, 249, 255)).save(MOBILE / "splash.png", optimize=True)
     splash(args.channel, NAVY).save(MOBILE / "splash-dark.png", optimize=True)
     graphic.save(DESKTOP / "icon.ico", format="ICO", sizes=[
         (16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)

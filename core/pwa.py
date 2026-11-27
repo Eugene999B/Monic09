@@ -19,8 +19,8 @@ CHANNELS = {
         "scope": "/market/",
         "script": "/market/app/sw.js",
         "offline": "/market/app/offline/",
-        "background_color": "#f3f7f7",
-        "theme_color": "#103c50",
+        "background_color": "#f9f4f9",
+        "theme_color": "#542c50",
     },
     "staff": {
         "name": "MO9 Staff",
@@ -30,8 +30,8 @@ CHANNELS = {
         "scope": "/",
         "script": "/staff/app/sw.js",
         "offline": "/staff/app/offline/",
-        "background_color": "#f3f7f7",
-        "theme_color": "#103c50",
+        "background_color": "#f9f4f9",
+        "theme_color": "#542c50",
     },
 }
 
@@ -121,10 +121,10 @@ def offline(request, kind):
     # Static, deliberately unpersonalized. Displayed only when offline.
     html = ("""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#103c50">
+<meta name="theme-color" content="#542c50">
 <title>Connection needed | MO9</title>
 <style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:520px;
-margin:0 auto;padding:12vh 22px;background:#f3f7f7;color:#17374b}
+margin:0 auto;padding:12vh 22px;background:#f9f4f9;color:#17374b}
 section{background:#fff;border:1px solid #d7e8e7;border-radius:20px;padding:27px}
 strong{display:block;color:#117c78;letter-spacing:.14em;font-size:12px}
 h1{font-size:30px;line-height:1.2}p{color:#5e7681}
