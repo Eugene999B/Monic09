@@ -1,0 +1,29 @@
+{% extends "marketplace/base.html" %}{% load static %}
+{% block after_styles %}<link rel="stylesheet" href="{% static 'marketplace/customer-auth-premium.css' %}">{% endblock %}
+{% block content %}
+<section class="monic09-entry simple-customer-access premium-market-access" aria-labelledby="market-access-title">
+<div class="monic09-entry-shell">
+
+<div class="monic09-entry-form simple-access-card premium-access-card">
+<div class="premium-access-logo"><img src="{% static 'brand/monic09-official-logo.svg' %}" alt="MONIC 09 Enterprise" width="184" height="110"></div>
+<span class="monic09-access-label"><span aria-hidden="true">●</span> SECURE CUSTOMER ACCESS</span>
+<h1 id="market-access-title">Sign in or create account</h1>
+<p class="monic09-auth-description">Choose Google for fast access, or use your mobile number to sign in or create your account.</p>
+{% include "marketplace/_auth_messages.html" %}
+{% if google_ready %}
+<a class="monic09-google-button" href="{% url 'google_customer_login' %}" aria-label="Continue securely with Google"><svg class="google-colour-mark" viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.8 3-4.3 3-7.3Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 .9-3.4.9-2.6 0-4.8-1.8-5.6-4.2H3.1v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 13.8a6 6 0 0 1 0-3.6V7.6H3.1a10 10 0 0 0 0 8.8l3.3-2.6Z"/><path fill="#EA4335" d="M12 6c1.5 0 2.9.5 4 1.6L18.8 5A9.7 9.7 0 0 0 12 2a10 10 0 0 0-8.9 5.6l3.3 2.6C7.2 7.8 9.4 6 12 6Z"/></svg><span>Continue with Google</span><span class="monic09-button-arrow" aria-hidden="true">→</span></a>
+<div class="monic09-oauth-separator"><span>or continue with your number</span></div>
+{% endif %}
+<form method="post" class="access-phone-form monic09-access-form">
+{% csrf_token %}{{ form.non_field_errors }}
+<label for="{{ form.phone.id_for_label }}">Mobile number</label>
+{{ form.phone }}{{ form.phone.errors }}
+<p class="monic09-phone-help">Use your Ghana mobile number to sign in or register.</p>
+<button class="market-button primary wide" type="submit">Continue with mobile number <span aria-hidden="true">→</span></button>
+</form>
+<div class="monic09-access-bottom"><a class="monic09-password-link" href="/market/account/login/">Already have a password? <strong>Sign in</strong></a>
+<a class="monic09-market-back" href="/market/">← Back to MO9 Market</a></div>
+<p class="monic09-privacy-note">Your account is private. Google and mobile sign-in are separate options; linking them is your choice.</p>
+{% include "marketplace/_support_contacts.html" %}
+</div></div></section>
+{% endblock %}

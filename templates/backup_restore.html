@@ -1,0 +1,142 @@
+{% extends "base.html" %}{% load static %}
+{% block head %}<script defer src="{% static 'maintenance.js' %}"></script>{% endblock %}
+{% block actions %}<a class="button secondary" href="/settings/">← Settings</a>{% endblock %}
+{% block content %}
+<section class="hero-panel">
+  <div>
+    <p class="eyebrow">SYSTEM RECOVERY</p>
+    <h2>Backup before you change what cannot be undone.</h2>
+    <p>Full-system backups preserve MO9 Core and Market data: business records, staff, products, stock, accounting, workers, online customers, orders, support conversations, product galleries, returns, delivery tracking, settings and database-stored files/photos. Restore accepts only an untampered backup created by this MO9 installation on the exact deployed schema.</p>
+  </div>
+  <span class="pill">System administrator only</span>
+</section>
+
+<section class="panel" aria-labelledby="backup-disaster-recovery-warning">
+  <div class="notice" role="note">
+    <strong id="backup-disaster-recovery-warning">Disaster-recovery protection is not automated yet.</strong>
+    MO9 can generate encrypted backups, but this installation has not verified automatic off-site backup storage,
+    a retention schedule, or a successful restoration rehearsal. Downloading a backup is not proof that a safe,
+    separate copy exists. Until those controls are verified, keep encrypted copies outside Railway,
+    store the passphrase separately, and periodically test a restore into an isolated database.
+    Do not store confidential backup files in the public GitHub repository.
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">1 · BACKUP</p>
+      <h2>Download an encrypted full-system backup</h2>
+      <p class="muted">The file captures a consistent database snapshot, is checksummed and signed, then protected with AES-256-GCM using a key derived from your backup passphrase. The passphrase is never stored by MO9. Active browser sessions and temporary one-time security codes are intentionally not restored. Keep the passphrase separately from the backup; losing it makes the encrypted file unrecoverable.</p>
+    </div>
+    <span class="pill status-good" data-backup-ready-badge {% if not recent_backup %}hidden{% endif %}>Safety backup ready</span>
+  </div>
+  <div class="notice">
+    <strong>Before restore or reset:</strong> MO9 requires a fresh backup download from this browser session within the previous 30 minutes.
+  </div>
+  <form method="post" action="{% url 'backup_download' %}" class="stack-form" data-backup-download data-backup-status-url="{% url 'backup_status' %}">
+    {% csrf_token %}
+    <label for="backup-current-password">Administrator password</label>
+    <input id="backup-current-password" type="password" name="password" autocomplete="current-password" required>
+    <label for="backup-passphrase">Backup encryption passphrase</label>
+    <input id="backup-passphrase" type="password" name="backup_passphrase" autocomplete="new-password" minlength="16" required>
+    <label for="backup-passphrase-confirm">Confirm backup passphrase</label>
+    <input id="backup-passphrase-confirm" type="password" name="backup_passphrase_confirm" autocomplete="new-password" minlength="16" required>
+    <p class="hint">Use at least 16 characters. MO9 cannot recover this passphrase for you.</p>
+    <button class="button" type="submit">⇩ Download encrypted MO9 backup</button>
+  </form>
+  <div class="maintenance-backup-state {% if recent_backup %}ready{% endif %}" data-backup-state aria-live="polite">
+    {% if recent_backup %}
+      <strong>Safety backup confirmed.</strong><span>Restore and reset are unlocked for this browser session for up to 30 minutes.</span>
+    {% else %}
+      <strong>Safety backup required.</strong><span>Download the backup above. The destructive actions will unlock automatically when the server confirms it.</span>
+    {% endif %}
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">2 · VALIDATE</p>
+      <h2>Check a backup without changing data</h2>
+      <p class="muted">Validation verifies the MO9 format, HMAC signature, SHA-256 checksum, model manifest and exact migration schema.</p>
+    </div>
+  </div>
+  <form method="post" enctype="multipart/form-data" class="stack-form">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="validate">
+    <label for="validate-file">MO9 backup file</label>
+    <input id="validate-file" type="file" name="backup_file" accept=".enc,.json,.monic09.enc,.monic09.json,application/octet-stream,application/json" required>
+    <label for="validate-passphrase">Backup passphrase <small>Required for encrypted backups</small></label>
+    <input id="validate-passphrase" type="password" name="backup_passphrase" autocomplete="off">
+    <button class="button secondary">Validate backup</button>
+  </form>
+  {% if validation %}
+  <div class="notice success">
+    <strong>Valid backup</strong><br>
+    Created {{ validation.created_at }} by {{ validation.created_by }} · {{ validation.record_count }} records across {{ validation.model_count }} model areas.<br>
+    <small>SHA-256: {{ validation.checksum }}</small>
+  </div>
+  {% endif %}
+</section>
+
+<section class="panel danger-zone">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">3 · RESTORE</p>
+      <h2>Replace the current system from a backup</h2>
+      <p class="muted">Restore replaces the current Core and Marketplace database state with the selected backup snapshot, including customer accounts, online orders, product media, support history and operational records. Active browser sessions are invalidated. You will be signed out after a successful restore.</p>
+    </div>
+    <span class="pill amber">Destructive</span>
+  </div>
+  <form method="post" enctype="multipart/form-data" class="stack-form maintenance-confirm-form" data-required-confirmation="{{ restore_phrase }}">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="restore">
+    <label for="restore-file">Backup file to restore</label>
+    <input id="restore-file" type="file" name="backup_file" accept=".enc,.json,.monic09.enc,.monic09.json,application/octet-stream,application/json" required>
+    <label for="restore-passphrase">Backup passphrase <small>Required for encrypted backups</small></label>
+    <input id="restore-passphrase" type="password" name="backup_passphrase" autocomplete="off">
+    <label for="restore-password">Administrator password</label>
+    <input id="restore-password" type="password" name="password" autocomplete="current-password" required>
+    <label for="restore-confirm">Type exactly: <code>{{ restore_phrase }}</code></label>
+    <input id="restore-confirm" name="confirmation" autocomplete="off" required>
+    <label class="switch-row">
+      <input type="checkbox" name="understand" value="yes" required>
+      <span><strong>I understand the current database contents will be replaced.</strong><small>The uploaded backup must pass all integrity and schema checks first.</small></span>
+    </label>
+    <button class="button danger" data-requires-recent-backup {% if not recent_backup %}disabled title="Download a fresh backup first"{% endif %}>Restore full system</button>
+  </form>
+</section>
+
+<section class="panel danger-zone">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">4 · RESET</p>
+      <h2>Fresh-start reset</h2>
+      <p class="muted">This clears all Core and Marketplace activity: products, stock, customers, suppliers, sales, purchases, finance, workers, payroll, accounting, audit history, Market customers, online orders, OTP records, wishlists, support conversations/files, product galleries, returns/refunds and delivery tracking.</p>
+    </div>
+    <span class="pill amber">Fresh start</span>
+  </div>
+  <div class="notice">
+    <strong>What survives:</strong> only the system administrator account performing the reset, Django permission definitions, deployment secrets and freshly rebuilt standard role templates. Company/contact settings and location details are reset to a clean starting state. Every other staff/demo/customer/business/Market record is removed.
+  </div>
+  <form method="post" class="stack-form maintenance-confirm-form" data-required-confirmation="{{ reset_phrase }}">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="reset">
+    <label for="reset-password">Administrator password</label>
+    <input id="reset-password" type="password" name="password" autocomplete="current-password" required>
+    <label for="reset-confirm">Type exactly: <code>{{ reset_phrase }}</code></label>
+    <input id="reset-confirm" name="confirmation" autocomplete="off" required>
+    <label class="switch-row">
+      <input type="checkbox" name="understand" value="yes" required>
+      <span><strong>I understand MO9 will be returned to a clean launch state.</strong><small>All Core and Marketplace data except the minimum administrator access described above will be removed. A fresh downloaded backup is required first.</small></span>
+    </label>
+    <button class="button danger" data-requires-recent-backup {% if not recent_backup %}disabled title="Download a fresh backup first"{% endif %}>Reset MO9 to fresh start</button>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="section-heading"><div><p class="eyebrow">RECOVERY RULES</p><h2>What MO9 protects</h2></div><span class="pill status-good">Server enforced</span></div>
+  <p>Backup files are never trusted by filename. New downloads are encrypted before leaving the server and MO9 checks authenticated encryption, signature, checksum, record manifest and migration schema during recovery. Legacy signed plaintext backups remain restorable for compatibility. Restore and reset require the signed-in system administrator’s current password, an exact typed phrase, an explicit acknowledgement and a fresh safety backup.</p>
+</section>
+{% endblock %}

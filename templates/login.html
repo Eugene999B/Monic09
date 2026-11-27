@@ -1,0 +1,92 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102B46">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Sign in · MO9</title>
+<link rel="icon" type="image/png" sizes="48x48" href="{% static 'brand/favicon-48.png' %}"><link rel="icon" type="image/png" sizes="96x96" href="{% static 'brand/favicon-96.png' %}"><link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'brand/apple-touch-icon.png' %}">
+<link rel="stylesheet" href="{% static 'cookie-consent.css' %}"><script src="{% static 'cookie-consent.js' %}"></script>
+<script src="{% static 'theme.js' %}"></script>
+<link rel="stylesheet" href="{% static 'app.css' %}">
+<link rel="stylesheet" href="{% static 'ui-v4.css' %}">
+<link rel="stylesheet" href="{% static 'brand-system.css' %}">
+<link rel="stylesheet" href="{% static 'brand-transparent.css' %}">
+<link rel="stylesheet" href="{% static 'experience-upgrade.css' %}"><link rel="stylesheet" href="{% static 'monic09-contrast-mobile.css' %}">
+<script defer src="{% static 'app.js' %}"></script>
+<link rel="stylesheet" href="{% static 'monic09-atelier.css' %}">
+<link rel="stylesheet" href="{% static 'password-visibility.css' %}"><script defer src="{% static 'password-visibility.js' %}"></script><link rel="stylesheet" href="{% static 'mo9-identity.css' %}"></head>
+<body class="login-page">
+<div class="login-brand-intro" aria-hidden="true"><div class="intro-mark"><img src="{% static 'brand/monic09-official-logo.svg' %}" alt=""></div><span>MO9</span></div>
+
+<header class="login-header premium-login-header">
+<a class="brand" href="/" aria-label="MONIC 09 Enterprise home">{% include "brand.html" %}</a>
+<div class="login-header-actions"><button type="button" class="theme-toggle mode-toggle login-theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button><div class="login-header-meta"><span class="login-online-dot"></span><span>Private workspace · verified access</span></div></div>
+</header>
+
+<div class="login-layout premium-login-layout">
+<section class="login-story premium-login-story" aria-label="MO9 business workspace">
+<div class="login-story-grid" aria-hidden="true"></div>
+<div class="login-story-top">
+<p class="eyebrow">MO9 OPERATIONS</p>
+<h1>One place to run<br><span>the whole trading day.</span></h1>
+<p class="story-copy">Search products. Serve customers. Control stock. Follow debt. Reconcile the day. Every action leaves a trace.</p>
+</div>
+
+<div class="login-command-map" aria-hidden="true">
+<div class="command-rail"><span></span><span></span><span></span><span></span></div>
+<article><b>01</b><div><strong>Sell faster</strong><small>Search-first retail & wholesale counter</small></div><span>→</span></article>
+<article><b>02</b><div><strong>Know stock</strong><small>Packs, loose units, receiving & controls</small></div><span>→</span></article>
+<article><b>03</b><div><strong>Know customers</strong><small>Accounts, debt, payments & statements</small></div><span>→</span></article>
+<article><b>04</b><div><strong>Close with confidence</strong><small>Cash, channels, variance & evidence</small></div><span>✓</span></article>
+</div>
+
+<div class="login-story-bottom">
+<div class="login-emblem-orbit"><img src="{% static 'brand/monic09-official-logo.svg' %}" alt=""></div>
+<div><strong>MONIC 09 Enterprise</strong><small>Sales · Stock · Customers · Finance</small></div>
+</div>
+</section>
+
+<main class="login-card premium-login-card" id="main">
+<div class="login-access-chip"><span>PRIVATE STAFF ACCESS</span><b>● LIVE</b></div>
+<div class="login-card-top">
+<div class="welcome-icon premium-welcome-icon" aria-hidden="true"><img src="{% static 'brand/monic09-official-logo.svg' %}" alt=""></div>
+<div><p class="eyebrow">WELCOME BACK</p><h2>Sign in to MO9.</h2></div>
+</div>
+<p class="muted login-intro-copy">Your permissions decide exactly what you can see and do after sign-in.</p>
+
+{% for message in messages %}<div class="notice {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+{% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
+
+<form method="post" class="premium-login-form">{% csrf_token %}
+<label for="username">Username, mobile number or verified email</label>
+<div class="login-input-shell"><span aria-hidden="true">◎</span><input id="username" name="username" value="{{ username }}" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus placeholder="Username, phone or verified email"></div>
+
+<label for="password">Password</label>
+<div class="password-field login-input-shell"><span aria-hidden="true">⌁</span><input id="password" name="password" type="password" autocomplete="current-password" data-login-password required placeholder="Enter your password"></div>
+
+<div class="login-form-row"><span>Authorized staff only</span><a href="/forgot-password/">Forgot password?</a></div>
+<button class="button wide login-submit premium-login-submit">Sign in to workspace <span aria-hidden="true">→</span></button>
+</form>
+{% if google_ready %}
+<div class="monic09-oauth-separator"><span>or continue with</span></div>
+<a class="monic09-google-button" href="{% url 'google_staff_login' %}">
+  <span class="monic09-google-mark" aria-hidden="true">G</span> Sign in with Google
+</a>
+<p class="monic09-google-hint">Only linked staff Google accounts can sign in. Staff security checks still apply.</p>
+{% endif %}
+
+<div class="login-assurance">
+<div><span>✓</span><p><strong>Permission scoped</strong><small>Only your assigned workspaces and locations.</small></p></div>
+<div><span>✓</span><p><strong>Audited activity</strong><small>Critical business actions retain evidence.</small></p></div>
+</div>
+<p class="login-security">Need account access? <a href="/forgot-password/">Recover password by SMS or verified email</a>, or contact your MO9 administrator.</p>
+</main>
+</div>
+
+<footer class="login-footer"><span>© {% now "Y" %} MONIC 09 Enterprise</span><span>Built for controlled, connected trading.</span></footer>
+{% include "cookie_choices.html" %}</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "marketplace/base.html" %}{% block content %}
+<section class="return-request-v3-page">
+<nav class="commerce-breadcrumb"><a href="/market/orders/">Orders</a><span>›</span><a href="/market/orders/{{ order.pk }}/">{{ order.customer_reference }}</a><span>›</span><strong>Return request</strong></nav>
+<header class="return-request-hero"><div><p class="market-eyebrow">RETURN REQUEST</p><h1>Choose what you’re returning</h1></div><span>{{ order.customer_reference }}</span></header>
+<form method="post" enctype="multipart/form-data" class="return-request-layout">{% csrf_token %}
+<div class="return-request-main">
+<section class="return-v3-card"><div class="account-section-head"><div><p class="market-eyebrow">01 · ITEMS</p><h2>Choose return quantities.</h2></div></div><div class="return-line-list">{% for row in rows %}<article class="{% if not row.eligible %}disabled{% endif %}"><div><strong>{{ row.line.description }}</strong><small>{{ row.line.sku }} · Bought {{ row.line.quantity }} · {{ row.eligible }} eligible</small></div><label>Quantity<input type="number" name="qty_{{ row.line.pk }}" value="0" min="0" max="{{ row.eligible }}" {% if not row.eligible %}disabled{% endif %}></label><label>Condition<select name="condition_{{ row.line.pk }}" {% if not row.eligible %}disabled{% endif %}><option value="sellable">Unused / sellable</option><option value="damaged">Damaged / faulty</option></select></label></article>{% endfor %}</div></section>
+<section class="return-v3-card"><div class="account-section-head"><div><p class="market-eyebrow">02 · REASON</p><h2>Explain the problem.</h2></div></div><label>Preferred resolution{{ form.resolution }}{{ form.resolution.errors }}</label><label>What happened?{{ form.reason }}{{ form.reason.errors }}</label><label>Evidence <small>{{ form.evidence.help_text }}</small>{{ form.evidence }}{{ form.evidence.errors }}</label>{{ form.non_field_errors }}</section>
+</div>
+<aside class="return-request-side"><button class="market-button primary wide">Submit return request <span>→</span></button></aside>
+</form></section>{% endblock %}

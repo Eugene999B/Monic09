@@ -1,0 +1,16 @@
+/* MONIC 09 Enterprise — aubergine, ivory and polished rose gold. */
+:root{--mo9-plum:#52273f;--mo9-dark:#251525;--mo9-rose:#a96172;--mo9-gold:#d8a299;--mo9-paper:#fbf5f4;--mo9-edge:#e8d8dc;--mo9-ink:#382337}
+html:not([data-theme="dark"]){--atelier-paper:var(--mo9-paper);--atelier-navy:var(--mo9-plum);--atelier-navy-deep:var(--mo9-dark);--atelier-text:var(--mo9-ink);--atelier-brass:#a96172;--atelier-edge:var(--mo9-edge);--atelier-muted:#785e70;--atelier-subtle:#f2e8ed}
+html[data-theme="dark"]{--atelier-paper:#201520;--atelier-surface:#302232;--atelier-subtle:#3c2b3d;--atelier-text:#f8ebef;--atelier-edge:#514051;--atelier-brass:#e8aeb2;--atelier-muted:#c6afbf}
+body[data-session-zone="staff"] .sidebar{background:linear-gradient(158deg,#331b30,#51283f 68%,#271725)!important}
+body[data-session-zone="staff"] .sidebar nav a.active,body[data-session-zone="staff"] .sidebar nav a[aria-current="page"]{background:#f0d0cb!important;color:#412339!important;border-radius:12px}
+body[data-session-zone="staff"] .topbar{border-bottom:1px solid var(--atelier-edge)!important}
+body[data-session-zone="staff"] .page-heading h1,.market-body h1,.kfd-hero h1{letter-spacing:-.035em}
+body[data-session-zone="staff"] .panel,.market-body .market-card{border-radius:18px}
+.kfd-hero-image{object-position:right center}
+.kfd-hero::after{background:linear-gradient(90deg,rgba(35,17,34,.97),rgba(46,23,44,.76) 42%,rgba(55,25,45,.12) 100%)!important}
+.kfd-hero h1 span,.kfd-home .kfd-eyebrow{color:#f4c8b9!important}
+.kfd-home .kfd-cta.primary{background:#efc5bb!important;color:#382237!important;border-color:#efc5bb!important}
+.market-body .market-auth-brand-mark img,.brand-official-logo img{object-fit:contain}
+:where(a,button,input,select,textarea,summary):focus-visible{outline-color:#b46b7d!important}
+@media(max-width:640px){.kfd-hero{min-height:420px}.kfd-hero-inner{width:calc(100% - 32px)}.kfd-hero-copy{max-width:100%}.kfd-hero::after{background:linear-gradient(90deg,rgba(35,17,34,.95),rgba(46,23,44,.68))!important}}

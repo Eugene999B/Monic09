@@ -1,0 +1,317 @@
+/* MO9 official brand system — generated from the approved logo asset */
+:root{
+  --monic09-brand-navy:#4e193f;
+  --monic09-brand-navy-deep:#37162e;
+  --monic09-brand-charcoal:#282126;
+  --monic09-brand-gold:#c6978a;
+  --monic09-brand-gold-strong:#aa6f60;
+  --monic09-brand-ivory:#f6f0ee;
+  --monic09-brand-paper:#f7f8f8;
+  --monic09-brand-line:#e5e0e4;
+  --monic09-brand-muted:#71808a;
+
+  /* Remap legacy UI variables so old screens inherit the official identity. */
+  --paper:#f7f8f8;
+  --white:#ffffff;
+  --ink:#282126;
+  --muted:#71808a;
+  --line:#e5e0e4;
+  --green:#4e193f;
+  --gold:#c6978a;
+  --teal:#4e193f;
+  --soft:#f2ebea;
+
+  --market-bg:#f7f8f8;
+  --market-surface:#ffffff;
+  --market-ink:#282126;
+  --market-muted:#71808a;
+  --market-line:#e5e0e4;
+  --market-navy:#37162e;
+  --market-navy-2:#4e193f;
+  --market-teal:#4e193f;
+  --market-teal-2:#c6978a;
+  --market-gold:#c6978a;
+  --market-soft:#f2ebea;
+}
+
+/* One official logo, used everywhere. */
+.brand-official-logo,
+.official-logo,
+.premium-access-logo,
+.welcome-icon,
+.intro-mark,
+.login-emblem-orbit{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.brand-official-logo{
+  width:148px!important;
+  height:81px!important;
+  border-radius:14px!important;
+}
+.brand-official-logo img,
+.official-logo img,
+.premium-access-logo img,
+.welcome-icon img,
+.intro-mark img,
+.login-emblem-orbit img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  display:block!important;
+}
+.shop-shell-brand-mark{width:122px!important;height:66px!important;border-radius:12px!important}
+.market-auth-brand-mark{width:130px!important;height:71px!important;border-radius:12px!important}
+.market-brand-mark{width:136px!important;height:74px!important;border-radius:12px!important}
+.public-site-brand,.shop-shell-brand,.market-auth-brand{min-width:max-content!important}
+
+
+.market-body input:focus,
+.market-body select:focus,
+.market-body textarea:focus{
+  border-color:var(--monic09-brand-gold-strong)!important;
+  box-shadow:0 0 0 4px rgba(198,151,138,.18)!important;
+}
+.market-eyebrow,
+.market-section-head a,
+.product-card-actions>a,
+.catalog-side>a:hover,
+.catalog-side>a.active{
+  color:var(--monic09-brand-navy)!important;
+}
+
+/* Public customer shell: quiet, premium, one palette. */
+.public-site-header,
+.shop-shell-header{
+  background:rgba(255,255,255,.97)!important;
+  border-color:var(--monic09-brand-line)!important;
+  box-shadow:0 8px 28px rgba(55,21,45,.055)!important;
+}
+.public-desktop-nav a,
+.shop-shell-subnav a{color:#705869!important}
+.public-desktop-nav a:hover,
+.shop-shell-subnav a:hover,
+.shop-shell-subnav a.active{color:var(--monic09-brand-navy)!important}
+.public-market-link,
+.shop-shell-search>button,
+.market-button.primary,
+.home-hero-v9-primary{
+  background:var(--monic09-brand-navy)!important;
+  border-color:var(--monic09-brand-navy)!important;
+  color:#fff!important;
+}
+.public-market-link:hover,
+.shop-shell-search>button:hover,
+.market-button.primary:hover,
+.home-hero-v9-primary:hover{background:#632351!important;border-color:#632351!important}
+.market-contact-link,
+.home-hero-v9-secondary{border-color:#d4cbd2!important;color:var(--monic09-brand-navy)!important}
+.shop-shell-subnav a.active{border-bottom-color:var(--monic09-brand-gold-strong)!important}
+.market-mobile-dock a.active{background:#f1e8e6!important;color:var(--monic09-brand-navy)!important}
+.market-mobile-dock a.active b{background:#e3d0cb!important}
+.commerce-support-fab{background:var(--monic09-brand-navy)!important;color:#fff!important}
+.market-footer{background:#22141e!important}
+.footer-brand-row .market-brand-mark{width:150px!important;height:82px!important}
+
+/* Customer authentication. */
+.market-access-page{
+  background:
+    radial-gradient(circle at 8% 10%,rgba(198,151,138,.15),transparent 28rem),
+    radial-gradient(circle at 92% 90%,rgba(78,25,63,.08),transparent 30rem),
+    linear-gradient(180deg,#fafaf8,#f2f4f4)!important;
+}
+.market-auth-header{
+  background:rgba(255,255,255,.96)!important;
+  border-bottom:1px solid var(--monic09-brand-line)!important;
+}
+.premium-access-card{
+  background:rgba(255,255,255,.985)!important;
+  border:1px solid #e5e0e4!important;
+  box-shadow:0 28px 85px rgba(55,22,46,.12)!important;
+}
+.premium-access-card:after{
+  background:#f1e7e4!important;
+  color:#643e33!important;
+}
+.premium-access-card h1{color:var(--monic09-brand-charcoal)!important}
+.premium-access-card>p{color:var(--monic09-brand-muted)!important}
+.premium-access-card :is(input,select){
+  border-color:#dfd7dd!important;
+  background:#fcfbfc!important;
+}
+.premium-access-card :is(input,select):focus{
+  border-color:var(--monic09-brand-gold-strong)!important;
+  box-shadow:0 0 0 4px rgba(198,151,138,.18)!important;
+  outline:0!important;
+}
+.premium-access-card .market-button{
+  background:linear-gradient(135deg,var(--monic09-brand-navy-deep),var(--monic09-brand-navy))!important;
+  border-color:var(--monic09-brand-navy)!important;
+  box-shadow:0 12px 26px rgba(78,25,63,.16)!important;
+}
+
+/* Private staff sign-in. */
+body.login-page{
+  min-height:100vh!important;
+  background:
+    radial-gradient(circle at 8% 8%,rgba(198,151,138,.13),transparent 34rem),
+    linear-gradient(135deg,#f6f0ee 0%,#f4f6f6 44%,#f2eff1 100%)!important;
+  color:var(--monic09-brand-charcoal)!important;
+}
+.login-header{
+  background:rgba(255,255,255,.94)!important;
+  border-bottom:1px solid #e4dee2!important;
+  box-shadow:0 8px 30px rgba(55,21,45,.055)!important;
+  backdrop-filter:blur(18px)!important;
+}
+.login-header .brand{color:var(--monic09-brand-charcoal)!important}
+.login-header-meta{color:#7d6a78!important}
+.login-online-dot{background:var(--monic09-brand-gold-strong)!important;box-shadow:0 0 0 5px rgba(198,151,138,.18)!important}
+.premium-login-layout{
+  width:min(1180px,calc(100% - 40px))!important;
+  gap:0!important;
+  border-radius:30px!important;
+  overflow:hidden!important;
+  box-shadow:0 34px 100px rgba(48,20,40,.16)!important;
+}
+.premium-login-story{
+  background:
+    linear-gradient(145deg,rgba(78,25,63,.97),rgba(42,27,38,.99))!important;
+  color:#fff!important;
+}
+.premium-login-story .eyebrow{color:#cfa89e!important}
+.premium-login-story h1{color:#fff!important}
+.premium-login-story h1 span{color:#dfbeb5!important}
+.premium-login-story .story-copy,
+.premium-login-story small{color:#d3c7d0!important}
+.login-command-map article{
+  border-color:rgba(255,255,255,.11)!important;
+  background:rgba(255,255,255,.045)!important;
+}
+.login-command-map article>b{color:#cfa89e!important}
+.login-command-map article>span{color:#cfa89e!important}
+.login-command-map article:hover{background:rgba(255,255,255,.075)!important}
+.login-card{
+  background:#fff!important;
+  border:0!important;
+}
+.login-access-chip{
+  background:#f2e8e6!important;
+  border-color:#dfc6bf!important;
+  color:#5a372e!important;
+}
+.login-access-chip b{color:#6a4035!important}
+.premium-welcome-icon{
+  width:104px!important;
+  height:57px!important;
+  border-radius:11px!important;
+}
+.login-card .eyebrow{color:#6f473d!important}
+.login-card h2{color:var(--monic09-brand-charcoal)!important}
+.login-input-shell{
+  border-color:#dfd7dd!important;
+  background:#fbfafb!important;
+  box-shadow:none!important;
+}
+.login-input-shell:focus-within{
+  border-color:var(--monic09-brand-gold-strong)!important;
+  box-shadow:0 0 0 4px rgba(198,151,138,.18)!important;
+}
+.login-input-shell>span{color:#80564a!important}
+.login-submit{
+  background:linear-gradient(135deg,var(--monic09-brand-navy-deep),var(--monic09-brand-navy))!important;
+  border-color:var(--monic09-brand-navy)!important;
+  box-shadow:0 13px 30px rgba(78,25,63,.18)!important;
+}
+.login-submit:hover{background:linear-gradient(135deg,#4e1e40,#692656)!important}
+.login-form-row a{color:var(--monic09-brand-navy)!important}
+.login-assurance>div>span{background:#eee1de!important;color:#6d4337!important}
+.login-footer{color:#7d6a78!important}
+.login-theme-toggle{border-color:#e0d9de!important;background:#fff!important;color:var(--monic09-brand-navy)!important}
+.login-brand-intro{background:var(--monic09-brand-charcoal)!important}
+.login-brand-intro .intro-mark{width:176px!important;height:96px!important;border-radius:16px!important}
+
+/* Staff recovery/MFA pages use the same identity. */
+body.mfa-page{
+  background:
+    radial-gradient(circle at 12% 8%,rgba(198,151,138,.13),transparent 28rem),
+    linear-gradient(145deg,#f6f0ee,#f3f0f2)!important;
+}
+body.mfa-page .panel.narrow{
+  border:1px solid #e4dde2!important;
+  border-radius:26px!important;
+  box-shadow:0 28px 80px rgba(55,21,45,.12)!important;
+}
+body.mfa-page .auth-brand{justify-content:center!important;margin-bottom:24px!important;color:var(--monic09-brand-charcoal)!important}
+
+/* Workspace brand accents. */
+.sidebar{background:#37162e!important}
+.sidebar nav a.active{box-shadow:inset 3px 0 var(--monic09-brand-gold)!important;background:#4a203e!important}
+.brand-emblem{display:none!important}
+.sidebar>.brand{justify-content:center!important}
+.topbar{border-color:#e5e0e4!important}
+.button{background:var(--monic09-brand-navy)!important;border-color:var(--monic09-brand-navy)!important}
+.button.secondary{background:#fff!important;color:var(--monic09-brand-navy)!important;border-color:#dbd1d8!important}
+.status-dot{background:var(--monic09-brand-gold)!important}
+
+html[data-theme="dark"] body.login-page,
+html[data-theme="dark"] .market-access-page,
+html[data-theme="dark"] body.mfa-page{background:#1c131a!important}
+html[data-theme="dark"] .login-header,
+html[data-theme="dark"] .market-auth-header{background:rgba(29,20,27,.96)!important;border-color:#3e2f3a!important}
+html[data-theme="dark"] .login-card,
+html[data-theme="dark"] .premium-access-card,
+html[data-theme="dark"] body.mfa-page .panel.narrow{background:#251922!important;border-color:#463541!important;color:#f4eff3!important}
+html[data-theme="dark"] .login-card h2,
+html[data-theme="dark"] .premium-access-card h1{color:#fff!important}
+html[data-theme="dark"] .login-input-shell,
+html[data-theme="dark"] .premium-access-card :is(input,select){background:#1e131b!important;border-color:#4c3a47!important;color:#fff!important}
+
+@media(max-width:720px){
+  .shop-shell-brand-mark{width:96px!important;height:52px!important}
+  .market-auth-brand-mark{width:108px!important;height:59px!important}
+  .market-brand-mark{width:106px!important;height:58px!important}
+  .public-site-brand{max-width:112px!important}
+  .premium-login-layout{width:calc(100% - 24px)!important;border-radius:22px!important}
+  .premium-login-story{display:none!important}
+  .login-card{padding:28px 22px!important}
+  .brand-official-logo{width:126px!important;height:69px!important}
+  .login-header{padding-left:14px!important;padding-right:14px!important}
+  .login-header-meta{display:none!important}
+}
+
+/* Re-map legacy Market tokens to the approved brand palette. */
+:root{
+  --market-bg:#f5f6f5!important;
+  --market-surface:#ffffff!important;
+  --market-ink:#282126!important;
+  --market-muted:#71808a!important;
+  --market-line:#e5e0e4!important;
+  --market-navy:#37162e!important;
+  --market-navy-2:#4e193f!important;
+  --market-teal:#4e193f!important;
+  --market-teal-2:#c6978a!important;
+  --market-gold:#c6978a!important;
+  --market-soft:#f1e8e6!important;
+  --market-shadow:0 18px 50px rgba(55,22,46,.08)!important;
+}
+.market-body :is(input,select,textarea):focus{
+  border-color:var(--monic09-brand-gold-strong)!important;
+  box-shadow:0 0 0 4px rgba(198,151,138,.18)!important;
+}
+.market-eyebrow,
+.market-section-head a,
+.product-card-actions>a,
+.account-foot a,
+.resend-form button{color:var(--monic09-brand-navy)!important}
+.featured-badge,
+.market-search button,
+.cart-update-row button{background:var(--monic09-brand-navy)!important;color:#fff!important}
+.status-paid,.status-confirmed,.status-preparing{background:#f2eff1!important;color:var(--monic09-brand-navy)!important}
+.status-ready_pickup,.status-out_for_delivery{background:#f2e6e3!important;color:#623a30!important}

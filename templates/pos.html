@@ -1,0 +1,337 @@
+{% extends "base.html" %}{% load static %}
+{% block head %}<script defer src="{% static 'pos.js' %}"></script>{% endblock %}
+{% block after_styles %}<link rel="stylesheet" href="{% static 'pos-refinement.css' %}">{% endblock %}
+{% block actions %}
+<div class="actions">
+{% if purchase %}<a class="button secondary" href="/parties/?kind=supplier">Suppliers</a><a class="button secondary" href="/creditors/">Creditors</a><a class="button secondary" href="/inventory/">Inventory</a>
+{% else %}<a class="button secondary" href="/parties/">Customers</a><a class="button secondary" href="/debts/">Debt Desk</a>{% endif %}
+</div>
+{% endblock %}
+{% block content %}
+<div id="pos"
+ data-kind="{{ kind }}"
+ data-key="{{ key }}"
+ data-user="{{ request.user.pk }}"
+ data-branch="{{ current_branch.pk }}"
+ data-currency="{{ company.currency }}"
+ data-allow-credit="{{ allow_credit_sales|yesno:"true,false" }}"
+ data-max-credit-days="{{ max_credit_days }}"
+ data-allow-discounts="{{ allow_discounts|yesno:"true,false" }}"
+ data-allow-price-overrides="{{ allow_price_overrides|yesno:"true,false" }}"
+ data-max-discount="{{ max_discount }}"
+ data-max-price-reduction="{{ max_price_reduction }}"
+ data-momo-gateway="{{ pos_momo_gateway }}"
+ data-online-markup-percent="{{ pos_online_markup_percent }}"
+ data-paystack-pos-momo-ready="{{ paystack_pos_momo_ready|yesno:"true,false" }}"
+ data-paystack-pos-momo-configured="{{ paystack_pos_momo_configured|yesno:"true,false" }}">
+
+<nav class="atelier-counter-context" aria-label="Sales workspace shortcuts"><strong>{% if purchase %}STOCK RECEIVING{% else %}COUNTER SALES{% endif %}</strong><span>{% if purchase %}Check items and supplier details before posting the delivery.{% else %}Search a product, review the cart, and verify the payment before completing a sale.{% endif %}</span><a href="/inventory/">Inventory ↗</a>{% if not purchase %}<a href="/online-orders/">Online orders ↗</a>{% endif %}</nav>
+<div id="pos-error" class="notice error hidden" role="alert"></div>
+
+<div class="counter-layout chalin-sale-layout">
+<section class="counter-products chalin-sale-builder" aria-label="Product search and sale items">
+  <div class="sale-search-shell counter-search-shell">
+    <form method="get" id="catalog-search" class="sale-product-search">
+      <span aria-hidden="true">⌕</span>
+      <label class="sr-only" for="product-query">Search products</label>
+      <input id="product-query" name="q" value="{{ q }}" placeholder="Search product, SKU, barcode or category…" autofocus autocomplete="off" spellcheck="false">
+      <button class="button secondary">Search</button>
+    </form>
+    <div class="sale-search-help"><span>Type a product or scan a barcode</span><kbd>/</kbd></div>
+  </div>
+
+  {% if purchase %}
+  <section class="purchase-product-source" aria-label="Choose product source">
+    <div class="purchase-source-head">
+      <div><p class="eyebrow">PRODUCT SOURCE</p><h3>Existing product or new product?</h3><p class="muted">Existing products receive stock immediately. New products are created only when this purchase posts successfully.</p></div>
+      <div class="purchase-source-switch" role="group" aria-label="Product source">
+        <button type="button" class="active" data-purchase-source="existing">Existing product</button>
+        <button type="button" data-purchase-source="new">New product</button>
+      </div>
+    </div>
+    <div class="purchase-new-builder hidden" id="purchase-new-builder">
+      <div class="purchase-new-grid">
+        <label>Product name<input id="purchase-new-name" maxlength="150" autocomplete="off" placeholder="e.g. Heavy duty oil filter"></label>
+        <label>SKU<input id="purchase-new-sku" maxlength="40" autocomplete="off" placeholder="Unique stock code"></label>
+        <label>Barcode <small>Optional</small><input id="purchase-new-barcode" maxlength="80" autocomplete="off"></label>
+        <label>Category<input id="purchase-new-category" maxlength="80" autocomplete="off" placeholder="e.g. Filters"></label>
+        <label>Base unit<input id="purchase-new-base-unit" maxlength="24" value="piece"></label>
+        <label>Pack name<input id="purchase-new-pack-name" maxlength="24" value="carton"></label>
+        <label>Units per pack<input id="purchase-new-pack-size" type="number" min="1" max="1000000" step="1" value="1" inputmode="numeric"></label>
+        <label>Reorder level<input id="purchase-new-reorder" type="number" min="0" max="1000000000" step="1" value="10" inputmode="numeric"></label>
+      </div>
+      <div class="purchase-new-commercial">
+        <div><p class="eyebrow">THIS PURCHASE</p><h4>Quantity and supplier price</h4></div>
+        <div class="purchase-new-grid compact">
+          <label>Buying as<select id="purchase-new-mode"><option value="retail_unit">Base units</option><option value="retail_pack">Full packs</option></select></label>
+          <label>Quantity<input id="purchase-new-quantity" type="number" min="1" max="1000000" step="1" value="1" inputmode="numeric"></label>
+          <label>Purchase price per selected unit · {{ company.currency }}<input id="purchase-new-cost" type="number" min="0" step=".01" inputmode="decimal" placeholder="0.00"></label>
+        </div>
+      </div>
+      <details class="purchase-selling-prices">
+        <summary>Set selling prices now <small>Optional</small></summary>
+        <div class="purchase-new-grid">
+          <label>Retail / base unit<input id="purchase-new-retail-unit" type="number" min="0" step=".01" inputmode="decimal"></label>
+          <label>Retail / pack<input id="purchase-new-retail-pack" type="number" min="0" step=".01" inputmode="decimal"></label>
+          <label>Wholesale / base unit<input id="purchase-new-wholesale-unit" type="number" min="0" step=".01" inputmode="decimal"></label>
+          <label>Wholesale / pack<input id="purchase-new-wholesale-pack" type="number" min="0" step=".01" inputmode="decimal"></label>
+        </div>
+      </details>
+      <button class="button" type="button" id="purchase-add-new-product">＋ Add new product to this purchase</button>
+    </div>
+  </section>
+  {% endif %}
+  <div id="catalog-status" class="catalog-status counter-empty-state">
+    <span class="catalog-empty-icon">⌕</span>
+    <h3>{% if purchase %}Find an existing product{% else %}Find a product{% endif %}</h3>
+    <p>{% if purchase %}Search an existing product, or choose New product above.{% else %}Search, choose the item, and add it to this sale.{% endif %}</p>
+  </div>
+  <div class="product-grid search-results-grid counter-results" id="catalog"></div>
+
+  <section class="panel chalin-cart-panel" aria-label="Sale items">
+    <header class="counter-sale-head">
+      <div>
+        <p class="eyebrow">{% if purchase %}DELIVERY ITEMS{% else %}SALE ITEMS{% endif %}</p>
+        <h2>{% if purchase %}Items being received{% else %}Review the cart{% endif %}</h2>
+        <p class="muted">{% if purchase %}Confirm quantities before posting stock.{% else %}Quantities and prices remain visible while you finish customer and payment details.{% endif %}</p>
+      </div>
+      <span class="pill" id="cart-count">0 lines</span>
+    </header>
+    <div id="cart" class="counter-cart chalin-cart-list" aria-live="polite"></div>
+    <div class="cart-total counter-total chalin-cart-total">
+      <span>{% if purchase %}Delivery total{% else %}Sale total{% endif %} · {{ company.currency }}</span>
+      <strong id="total">0.00</strong>
+    </div>
+  </section>
+</section>
+
+<section class="panel counter-sale-panel chalin-checkout-panel" id="checkout-panel" tabindex="-1">
+  <header class="chalin-checkout-head">
+    <div>
+      <p class="eyebrow">{% if purchase %}STEP 2{% else %}STEP 2{% endif %}</p>
+      <h2>{% if purchase %}Supplier & payment{% else %}Customer & payment{% endif %}</h2>
+      <p class="muted">{% if purchase %}Choose the supplier, record payment and post the delivery.{% else %}Choose a customer only when needed, select how they paid, then complete the sale once.{% endif %}</p>
+    </div>
+    {% if not purchase and held %}
+    <button type="button" class="button secondary held-sales-launch" id="open-held-sales">Held sales · {{ held|length }}</button>
+    {% endif %}
+  </header>
+
+  <form id="checkout">{% csrf_token %}
+    {% if purchase %}
+    <section class="counter-customer chalin-customer-card supplier-search-card">
+      <input type="hidden" id="party" name="party">
+      <div class="counter-customer-title"><label for="supplier-search">Supplier <small>Required</small></label><a class="text-link" href="/parties/new/?kind=supplier">＋ New supplier</a><button type="button" class="text-button hidden" id="clear-supplier">Change</button></div>
+      <input id="supplier-search" type="search" autocomplete="off" placeholder="Search supplier by name, phone, email or address">
+      <div id="supplier-results" class="customer-results counter-customer-results" role="listbox" aria-label="Supplier search results"></div>
+      <div id="selected-supplier" class="selected-customer hidden" aria-live="polite"></div>
+      <div class="purchase-invoice-fields">
+        <label>Supplier invoice / reference<input id="purchase-reference" maxlength="120" placeholder="Duplicate references are blocked"></label>
+        <label>Supplier invoice date<input id="purchase-document-date" type="date" value="{{ today|date:'Y-m-d' }}"></label>
+        <label>Purchase note<textarea id="purchase-note" maxlength="2000" placeholder="Delivery note, terms or any useful purchasing detail"></textarea></label>
+      </div>
+    </section>
+    {% else %}
+    <section class="counter-customer chalin-customer-card">
+      <input type="hidden" id="party" name="party">
+      <div class="counter-customer-title">
+        <label for="customer-search">Customer <small>Optional for a fully paid walk-in sale</small></label>
+        <button type="button" class="text-button" id="new-customer-toggle">＋ New customer</button>
+        <button type="button" class="text-button hidden" id="clear-customer">Change</button>
+      </div>
+      <div class="customer-choice" id="customer-mode-picker" role="group" aria-label="Choose customer type">
+        <button type="button" class="customer-choice-button active" data-customer-mode="walkin" aria-pressed="true">Walk-in sale<small>No customer record</small></button>
+        <button type="button" class="customer-choice-button" data-customer-mode="saved" aria-pressed="false">Saved customer<small>History and debts</small></button>
+        <button type="button" class="customer-choice-button" data-customer-mode="new" aria-pressed="false">New customer<small>Keep future records</small></button>
+      </div>
+      <p class="customer-choice-note" id="walkin-explanation">Walk-in is for eligible fully paid sales only. Choose a saved or new customer for any unpaid balance.</p>
+      <div id="customer-search-wrap" class="hidden">
+        <label for="customer-search" class="customer-field-label">Find a saved customer</label>
+        <input id="customer-search" type="search" autocomplete="off" placeholder="Search by name or Ghana phone">
+        <div id="customer-results" class="customer-results counter-customer-results" role="listbox" aria-label="Customer search results"></div>
+      </div>
+      <div id="selected-customer" class="selected-customer hidden" aria-live="polite"></div>
+      <div id="new-customer-fields" class="new-customer-fields hidden counter-new-customer">
+        <input id="customer-name" maxlength="120" autocomplete="name" placeholder="Customer name">
+        <div class="phone-input"><span>+233</span><input id="customer-phone" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="241234567"></div>
+        <input id="customer-email" type="email" maxlength="254" autocomplete="email" placeholder="Customer email (optional for direct MoMo)">
+      </div>
+      <div id="customer-duplicate-alert" class="customer-duplicate-alert hidden" role="alert" aria-live="assertive"></div>
+      <label class="checkout-consent compact-consent" id="customer-consent-wrap">
+        <input id="customer-consent" type="checkbox" checked>
+        <span><strong>Send receipt by SMS</strong></span>
+      </label>
+      <label class="checkout-consent compact-consent" id="customer-whatsapp-wrap">
+        <input id="customer-whatsapp" type="checkbox">
+        <span><strong>Send receipt by WhatsApp</strong></span>
+      </label>
+    </section>
+    {% endif %}
+
+    <section class="chalin-payment-card">
+      <div class="chalin-section-title">
+        <div><p class="eyebrow">PAYMENT</p><h3>{% if purchase %}How was this paid?{% else %}How did the customer pay?{% endif %}</h3></div>
+        <strong>{{ company.currency }} <span id="payment-total">0.00</span></strong>
+      </div>
+
+      {% if not purchase %}
+      <label for="payment-plan">Settlement</label>
+      <select id="payment-plan">
+        <option value="full">Paid in full now</option>
+        {% if allow_credit_sales %}<option value="part">Part payment · balance becomes debt</option><option value="credit">Credit · pay later</option>{% endif %}
+      </select>
+      {% endif %}
+
+      <fieldset class="counter-payment-fieldset">
+        <legend>Payment method</legend>
+        <div class="payment-method-picker" id="payment-method-picker">
+          {% for value,label in payment_methods %}
+          <button type="button" class="payment-method-option" data-payment-method="{{ value }}">{{ label }}</button>
+          {% endfor %}
+          {% if payment_methods|length > 1 %}<button type="button" class="payment-method-option" data-payment-method="split">Mixed</button>{% endif %}
+        </div>
+
+        <div id="single-payment-wrap" class="single-payment-wrap chalin-single-payment">
+          <label for="single-payment-value">Amount received</label>
+          <input id="single-payment-value" inputmode="decimal" type="number" min="0" step=".01" value="0">
+          <div class="quick-money-row">
+            <button class="button secondary" type="button" id="exact-payment">Exact</button>
+            <button class="text-button" type="button" id="clear-payment">Clear</button>
+          </div>
+        </div>
+
+        <div id="split-payment-grid" class="payment-grid compact-payment-grid hidden">
+          {% for value,label in payment_methods %}<label>{{ label }}<input id="pay-{{ value }}" inputmode="decimal" type="number" min="0" step=".01" value="0"></label>{% endfor %}
+        </div>
+      </fieldset>
+
+      {% if not purchase %}
+      <section id="paystack-momo-panel" class="notice subtle hidden" aria-live="polite">
+        <div>
+          <strong>{% if pos_momo_gateway == "hubtel" %}Hubtel secure Mobile Money checkout{% else %}Paystack direct Mobile Money approval{% endif %}</strong>
+          {% if paystack_pos_momo_ready %}
+          <p>{% if pos_momo_gateway == "hubtel" %}Create a secure Hubtel payment link for this sale. MO9 records the sale only after independent verification.{% else %}Enter the MoMo number and send the approval prompt. A full payment can be a walk-in sale; for part payment, choose a customer and due date so the unpaid balance becomes debt. MO9 posts the sale only after Paystack confirms the deposit.{% endif %}</p>
+          <div class="two-column">
+            <label{% if pos_momo_gateway == "hubtel" %} class="hidden"{% endif %}>Network
+              <select id="paystack-momo-provider">
+                <option value="mtn">MTN MoMo</option>
+                <option value="atl">AT Money</option>
+                <option value="vod">Telecel Cash</option>
+              </select>
+            </label>
+            <label>MoMo number
+              <input id="paystack-momo-phone" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="0551234567">
+            </label>
+          </div>
+          <label>Customer email (optional for direct MoMo)
+            <input id="paystack-momo-email" type="email" maxlength="254" autocomplete="email" placeholder="customer@example.com">
+          </label>
+          {% if pos_momo_gateway == "paystack" %}
+          <p class="hint"><a href="{% url 'pos_momo_payments' %}">View previous MoMo payments and receipts →</a></p>
+          {% endif %}
+          {% if pos_momo_gateway != "hubtel" %}<p class="hint">No email? Paystack receives a unique processor-only address for this wallet. It is not saved as the customer's email; consented receipts still use MO9's SMS/WhatsApp options.</p>{% endif %}
+          <a id="hubtel-momo-checkout-link" class="button hidden" target="_blank" rel="noopener noreferrer" href="#">Open secure Hubtel checkout ↗</a>
+          <div id="paystack-momo-challenge" class="hidden">
+            <label>One-time payment code
+              <input id="paystack-momo-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code sent for this payment">
+            </label>
+            <p class="hint">Only enter the code sent for this payment. Never ask for or enter the customer's MoMo PIN.</p>
+            <button id="paystack-momo-otp-submit" type="button">Verify payment code</button>
+          </div>
+          {% if pos_momo_gateway == "paystack" %}<div id="momo-deposit-summary" class="momo-deposit-summary" aria-live="polite"><div><span>MoMo to collect now</span><strong id="momo-deposit-amount">GHS 0.00</strong></div><div><span>Balance to customer debt</span><strong id="momo-balance-amount">GHS 0.00</strong></div></div><p class="hint">Paystack cannot identify the wallet holder by name. Confirm the number directly with the customer. The MoMo PIN is entered only on their phone.</p>{% endif %}
+          <p id="paystack-momo-status" class="hint" role="status">{% if pos_momo_gateway == "hubtel" %}When you continue, MO9 will create a hosted Hubtel checkout and wait for independently confirmed payment.{% else %}When you continue, MO9 will send the MoMo approval request and wait for verified payment.{% endif %}</p>
+          {% else %}
+          <p>{{ pos_momo_gateway|title }} Mobile Money payment is not activated yet. Check gateway credentials and activation in Payment Settings.</p>
+          {% endif %}
+        </div>
+      </section>
+      {% endif %}
+
+      <div id="credit-fields" {% if not purchase %}class="hidden"{% endif %}>
+        <label for="due-date">Due date <small>Required while a balance remains</small></label>
+        <input id="due-date" type="date" max="9999-12-31">
+        {% if not purchase %}
+        <div class="credit-email-capture">
+          <label for="credit-customer-email">Customer email for credit records <small>Optional</small></label>
+          <input id="credit-customer-email" type="email" maxlength="254" autocomplete="email" placeholder="customer@example.com">
+          <label class="checkout-consent compact-consent" for="credit-debt-email-consent">
+            <input id="credit-debt-email-consent" type="checkbox">
+            <span><strong>Customer agrees to receive credit statements and debt reminders by email</strong></span>
+          </label>
+          <p class="hint">Confirm this address with the customer. Reminders follow Debt Settings, not marketing preferences. Without this choice, no debt emails are sent.</p>
+        </div>
+        {% endif %}
+        {% if not purchase %}<p class="hint">Credit policy allows up to {{ max_credit_days }} days.</p>{% endif %}
+      </div>
+
+      {% if policy_controls %}
+      <details class="counter-override">
+        <summary>Discount / price override reason</summary>
+        <textarea id="override-reason" maxlength="500" placeholder="Required only when an override is used."></textarea>
+      </details>
+      {% endif %}
+    </section>
+
+    <section class="chalin-total-panel">
+      <p class="eyebrow">{% if purchase %}DELIVERY TOTAL{% else %}SALE TOTAL{% endif %}</p>
+      <div class="chalin-total-row"><span>Total due</span><strong>{{ company.currency }} <span id="checkout-total-due">0.00</span></strong></div>
+      <div class="chalin-total-row"><span>Paid now</span><strong>{{ company.currency }} <span id="checkout-paid-now">0.00</span></strong></div>
+      <div class="chalin-total-row chalin-balance-row"><span>Balance after sale</span><strong>{{ company.currency }} <span id="checkout-balance">0.00</span></strong></div>
+      <div class="checkout-progress"><span id="checkout-progress-fill"></span></div>
+
+      <div class="chalin-complete-actions">
+        {% if not purchase %}<button class="button secondary" type="button" id="hold">Hold sale</button>{% endif %}
+        <button class="button complete-sale-button" id="complete">{% if purchase %}Post purchase & receive stock{% else %}Complete Sale & Generate Receipt{% endif %}</button>
+      </div>
+      <p class="hint chalin-submit-hint" id="complete-sale-hint">One click posts the transaction. After a sale, the receipt and its Print / PDF / SMS actions appear immediately.</p>
+    </section>
+  </form>
+</section>
+</div>
+
+{% if not purchase %}
+<dialog id="held-sales-dialog" class="monic09-dialog held-sales-dialog">
+  <div class="dialog-heading">
+    <div><p class="eyebrow">HELD SALES</p><h2>Resume a sale</h2></div>
+    <button class="icon-button" type="button" id="close-held-sales" aria-label="Close held sales">×</button>
+  </div>
+  <div class="held-sales-list">
+    {% for sale in held %}<button class="held-item held-sale-row" data-id="{{ sale.pk }}"><span>{{ sale.label }}</span><small>{{ sale.created_at|date:"H:i" }}</small></button>{% empty %}<p class="empty">No held sales.</p>{% endfor %}
+  </div>
+</dialog>
+
+<dialog id="sale-success-dialog" class="monic09-dialog sale-success-dialog chalin-receipt-dialog">
+  <div class="sale-success-mark" aria-hidden="true">✓</div>
+  <p class="eyebrow">SALE COMPLETE</p>
+  <h2>Receipt ready</h2>
+  <strong class="sale-success-reference" id="success-reference">—</strong>
+
+  <div class="success-mini-receipt">
+    <div class="success-receipt-meta">
+      <span id="success-customer">Walk-in customer</span>
+      <span id="success-payment">Payment recorded</span>
+    </div>
+    <div id="success-items" class="success-receipt-items"></div>
+    <div class="success-receipt-totals">
+      <p><span>Total</span><strong>{{ company.currency }} <span id="success-total">0.00</span></strong></p>
+      <p><span>Paid</span><strong>{{ company.currency }} <span id="success-paid">0.00</span></strong></p>
+      <p><span>Balance</span><strong>{{ company.currency }} <span id="success-balance">0.00</span></strong></p>
+    </div>
+  </div>
+
+  <div id="success-message-status" class="notice subtle hidden" role="status"></div>
+  <div class="sale-success-actions">
+    <a class="button" id="receipt-print" target="_blank" rel="noopener">Print receipt</a>
+    <button class="button secondary" type="button" id="receipt-sms">Send SMS receipt</button>
+    <a class="button secondary" id="receipt-a4" target="_blank" rel="noopener">A4 PDF</a>
+    <a class="button secondary" id="receipt-view">Open full receipt</a>
+  </div>
+  <button class="button wide new-sale-button" type="button" id="new-sale-after-success">Start next sale</button>
+</dialog>
+{% endif %}
+
+<button class="mobile-cart button" id="cart-jump" type="button"><span>Checkout · <span id="mobile-cart-count">0</span> lines</span><strong>{{ company.currency }} <span id="mobile-cart-total">0.00</span> →</strong></button>
+</div>
+{{ catalog|json_script:"catalog-data" }}
+{{ payment_method_codes|json_script:"payment-methods-data" }}
+{% endblock %}

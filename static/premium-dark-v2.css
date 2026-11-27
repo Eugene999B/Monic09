@@ -1,0 +1,167 @@
+/* MO9 premium dark system v2 — charcoal glass, teal signal, warm gold */
+html[data-theme="dark"]{
+  --paper:#0e090d;
+  --white:#191217;
+  --ink:#f6f3f5;
+  --muted:#ae9ca9;
+  --line:#372a34;
+  --green:#bf60a4;
+  --gold:#da7c63;
+  --red:#ff7d73;
+  --soft:#21171e;
+  --teal:#bd58a1;
+  color-scheme:dark;
+}
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(circle at 82% -10%,rgba(189,88,161,.055),transparent 32rem),
+    radial-gradient(circle at -10% 80%,rgba(218,124,99,.035),transparent 30rem),
+    var(--paper);
+  color:var(--ink);
+}
+html[data-theme="dark"] .workspace{background:transparent}
+html[data-theme="dark"] .sidebar{
+  background:
+    linear-gradient(180deg,rgba(28,19,26,.98),rgba(15,9,13,.99)),
+    #130c11;
+  border-right:1px solid #332630;
+  box-shadow:18px 0 50px rgba(0,0,0,.12);
+  scrollbar-color:#4a3845 #130c11;
+}
+html[data-theme="dark"] .sidebar .brand{filter:brightness(1.08)}
+html[data-theme="dark"] .sidebar nav a{color:#beadb9}
+html[data-theme="dark"] .sidebar nav a:hover{
+  color:#f6f0f4;
+  background:#251821;
+}
+html[data-theme="dark"] .sidebar nav a.active{
+  color:#faf8fa;
+  background:linear-gradient(90deg,rgba(189,88,161,.17),rgba(189,88,161,.055));
+  box-shadow:inset 3px 0 0 #bd58a1;
+}
+html[data-theme="dark"] .nav-label{color:#816c7b}
+html[data-theme="dark"] .sidebar-bottom{border-color:#32252f;color:#9e8898}
+html[data-theme="dark"] .topbar{
+  background:rgba(20,13,18,.88);
+  border-color:#32252f;
+  box-shadow:0 10px 35px rgba(0,0,0,.14);
+  backdrop-filter:blur(18px) saturate(145%);
+}
+html[data-theme="dark"] .top-user-card:hover,
+html[data-theme="dark"] .mode-toggle:hover,
+html[data-theme="dark"] .icon-button:hover{background:#251821;border-color:#412f3c}
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .metrics article,
+html[data-theme="dark"] .quick-action,
+html[data-theme="dark"] .setup-step,
+html[data-theme="dark"] .product-card,
+html[data-theme="dark"] .settings-card,
+html[data-theme="dark"] .admin-metrics article,
+html[data-theme="dark"] .role-card,
+html[data-theme="dark"] .format-card,
+html[data-theme="dark"] .export-catalog article,
+html[data-theme="dark"] .metric-card,
+html[data-theme="dark"] .check-card,
+html[data-theme="dark"] .permission-row,
+html[data-theme="dark"] .switch-row{
+  background:linear-gradient(180deg,#1b1319,#181016);
+  border-color:#382a34;
+  color:var(--ink);
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+html[data-theme="dark"] .hero-panel,
+html[data-theme="dark"] .online-order-command{
+  background:
+    radial-gradient(circle at 85% 20%,rgba(189,88,161,.14),transparent 24rem),
+    linear-gradient(135deg,#190f16,#21141d 58%,#23121e);
+  border:1px solid #3a2c36;
+  box-shadow:0 24px 60px rgba(0,0,0,.18);
+}
+html[data-theme="dark"] .hero-panel h2,
+html[data-theme="dark"] .online-order-command h2{color:#fbf9fb}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .branch-form select,
+html[data-theme="dark"] .login-card input{
+  background:#150d13;
+  border-color:#42333e;
+  color:#f9f6f8;
+  box-shadow:none;
+}
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus{
+  border-color:#bd5da2;
+  box-shadow:0 0 0 4px rgba(189,93,162,.10);
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{color:#816d7b}
+html[data-theme="dark"] th{background:#21171e;color:#bfadba;border-color:#3a2b36}
+html[data-theme="dark"] td{border-color:#32252f}
+html[data-theme="dark"] tbody tr:hover{background:#1e151c}
+html[data-theme="dark"] .button.secondary{
+  background:#21171e;
+  color:#f0e9ee;
+  border-color:#43333e;
+}
+html[data-theme="dark"] .button.secondary:hover{background:#291c25;border-color:#513e4c}
+html[data-theme="dark"] .button:not(.secondary),
+html[data-theme="dark"] button.button:not(.secondary){
+  box-shadow:0 10px 24px rgba(0,0,0,.14);
+}
+html[data-theme="dark"] .notice{background:#22151e;color:#dff7f4;border-color:#9a4c84}
+html[data-theme="dark"] .notice.success{background:#11261f;color:#c9f1df}
+html[data-theme="dark"] .notice.error{background:#2c1719;color:#ffd0cb;border-color:#b95d57}
+html[data-theme="dark"] .pill{background:#23161f;color:#d898c6}
+html[data-theme="dark"] .pill.amber{background:#2c1c18;color:#e29885}
+html[data-theme="dark"] .status-good{background:#11271f;color:#8dddb8}
+html[data-theme="dark"] .status-muted{background:#261c23;color:#baabb6}
+html[data-theme="dark"] .product-symbol,
+html[data-theme="dark"] .quick-action>span,
+html[data-theme="dark"] .settings-icon,
+html[data-theme="dark"] .metric-icon,
+html[data-theme="dark"] .export-catalog article>span{
+  background:#23161f;
+  color:#c773b0;
+}
+html[data-theme="dark"] .mobile-dock{
+  background:rgba(22,14,20,.96);
+  border-color:#372833;
+  box-shadow:0 -10px 38px rgba(0,0,0,.34);
+  backdrop-filter:blur(18px);
+}
+html[data-theme="dark"] .mobile-dock a{color:#b29fad}
+html[data-theme="dark"] .mobile-dock a.active{background:#23161f;color:#cc78b5}
+html[data-theme="dark"] .approval-attention{
+  background:#1e121b!important;
+  border-color:#4c3c47!important;
+  box-shadow:0 18px 54px rgba(0,0,0,.32)!important;
+}
+html[data-theme="dark"] .trade-hub,
+html[data-theme="dark"] .checkout-customer,
+html[data-theme="dark"] .selected-customer,
+html[data-theme="dark"] .customer-result{
+  background:#191217!important;
+  color:var(--ink)!important;
+  border-color:#3b2c37!important;
+}
+html[data-theme="dark"] .login-page,
+html[data-theme="dark"] .mfa-page{
+  background:
+    radial-gradient(circle at 50% 8%,rgba(189,88,161,.08),transparent 28rem),
+    #0e090d;
+}
+html[data-theme="dark"] .login-welcome-overlay{
+  background:
+    radial-gradient(circle at 50% 42%,rgba(189,88,161,.16),transparent 18rem),
+    linear-gradient(145deg,#0e090d,#1e121b);
+}
+html[data-theme="dark"] .login-brand-intro{background:#0e090d}
+html[data-theme="dark"] .login-card,
+html[data-theme="dark"] .mfa-page .panel{
+  background:#191217;
+  border-color:#3a2d37;
+  box-shadow:0 30px 90px rgba(0,0,0,.34);
+}
+html[data-theme="dark"] .page-footer{color:#846c7d}

@@ -1,0 +1,256 @@
+import os
+import re
+from pathlib import Path
+
+import dj_database_url
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
+if len(SECRET_KEY) < 32:
+    raise RuntimeError("Set DJANGO_SECRET_KEY to at least 32 random characters.")
+ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",")
+CSRF_TRUSTED_ORIGINS = [s for s in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if s]
+CSRF_FAILURE_VIEW = "core.views.csrf_failure"
+INSTALLED_APPS = [
+    "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
+    "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles", "core",
+    "marketplace.apps.MarketplaceConfig",
+]
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware", "core.domain_middleware.OfficialDomainMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware", "core.middleware.RequestSizeLimitMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware", "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware", "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "core.middleware.AccessMiddleware", "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+ROOT_URLCONF = "config.urls"
+TEMPLATES = [{
+    "BACKEND": "django.template.backends.django.DjangoTemplates",
+    "DIRS": [BASE_DIR / "templates"], "APP_DIRS": True,
+    "OPTIONS": {"context_processors": [
+        "django.template.context_processors.request", "django.contrib.auth.context_processors.auth",
+        "django.contrib.messages.context_processors.messages", "core.context.shell", "core.cookie_preferences.context",
+    ]},
+}]
+WSGI_APPLICATION = "config.wsgi.application"
+DATABASES = {"default": dj_database_url.config(conn_max_age=60, conn_health_checks=True)}
+if not DATABASES["default"]:
+    raise RuntimeError("DATABASE_URL is required. PostgreSQL is required for transaction safety.")
+if DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":
+    raise RuntimeError("Use PostgreSQL; SQLite does not provide the required row locks.")
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 12}},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+LANGUAGE_CODE = "en-gb"
+TIME_ZONE = "Africa/Accra"
+USE_I18N = True
+USE_TZ = True
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+STATICFILES_DIRS = [BASE_DIR / "static"]
+STORAGES = {"default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+            "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"}}
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+STAFF_LOGIN_SLUG = os.environ.get("STAFF_LOGIN_SLUG", "login").strip("/")
+if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,80}", STAFF_LOGIN_SLUG):
+    raise RuntimeError("STAFF_LOGIN_SLUG must contain only lowercase letters, digits and hyphens.")
+STAFF_LOGIN_PATH = f"/{STAFF_LOGIN_SLUG}/"
+PUBLIC_SITE_ORIGIN = os.environ.get("PUBLIC_SITE_ORIGIN", "https://monic09.invalid").rstrip("/")
+MARKET_SITE_ORIGIN = os.environ.get("MARKET_SITE_ORIGIN", "https://market.monic09.invalid").rstrip("/")
+GOOGLE_SITE_VERIFICATION = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
+# Approved native app release destinations; empty until externally signed/published.
+# Two physically independent app identities and version channels.
+for _native_kind in ("CUSTOMER", "STAFF"):
+    _native_prefix = "MONIC09_" + _native_kind + "_APP_"
+    for _native_field in ("VERSION", "ANDROID_URL", "IOS_URL", "WINDOWS_URL"):
+        globals()[_native_prefix + _native_field] = os.environ.get(
+            _native_prefix + _native_field, ""
+        ).strip()
+
+LOGIN_URL = STAFF_LOGIN_PATH
+LOGIN_REDIRECT_URL = "/workspace/"
+LOGOUT_REDIRECT_URL = STAFF_LOGIN_PATH
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_DOMAIN = None
+SESSION_COOKIE_PATH = "/"
+SESSION_COOKIE_NAME = "sessionid" if DEBUG else "__Host-monic09_session"
+CSRF_COOKIE_DOMAIN = None
+SESSION_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+STAFF_SESSION_SECONDS = int(os.environ.get("STAFF_SESSION_SECONDS", "43200"))  # 12 hours
+MARKET_SESSION_SECONDS = int(os.environ.get("MARKET_SESSION_SECONDS", "7200"))  # 2 hours
+# Opt-in Google Apps Script weekly off-site export (not a Railway scheduled job).
+# Passphrase MUST be escrowed offline; losing Railway's secret or changing the
+# Django signing key without a recovery plan can make archived files unusable.
+MONIC09_GDRIVE_BACKUP_ENABLED = os.environ.get("MONIC09_GDRIVE_BACKUP_ENABLED", "0") == "1"
+MONIC09_GDRIVE_BACKUP_HMAC_KEY = os.environ.get("MONIC09_GDRIVE_BACKUP_HMAC_KEY", "")
+MONIC09_GDRIVE_BACKUP_PASSPHRASE = os.environ.get("MONIC09_GDRIVE_BACKUP_PASSPHRASE", "")
+
+PRIVILEGED_MFA_ENFORCED = os.environ.get("PRIVILEGED_MFA_ENFORCED", "0") == "1"
+MFA_SESSION_SECONDS = int(os.environ.get("MFA_SESSION_SECONDS", str(STAFF_SESSION_SECONDS)))
+SESSION_COOKIE_AGE = max(STAFF_SESSION_SECONDS, MARKET_SESSION_SECONDS)
+# Fixed staff/customer deadlines are enforced separately. Read-only polling must
+# not overwrite session changes made by concurrent requests (e.g. backup readiness).
+SESSION_SAVE_EVERY_REQUEST = False
+SECURE_SSL_REDIRECT = os.environ.get("SECURE_SSL_REDIRECT", "1" if not DEBUG else "0") == "1"
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_HSTS_SECONDS = 31536000 if not DEBUG else 0
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = "DENY"
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+DATA_UPLOAD_MAX_MEMORY_SIZE = 26214400
+LOGGING = {"version": 1, "disable_existing_loggers": False, "handlers": {"console": {"class": "logging.StreamHandler"}},
+           "root": {"handlers": ["console"], "level": "INFO"}}
+
+SECURE_REDIRECT_EXEMPT = [r"^health/$"]
+
+# Staff digest email is OFF until verified SMTP/DNS, recipients and consent are configured.
+EMAIL_AUTOMATIONS_ENABLED = os.environ.get("EMAIL_AUTOMATIONS_ENABLED", "0") == "1"
+EMAIL_DELIVERY_ENABLED = os.environ.get("EMAIL_DELIVERY_ENABLED", "0") == "1"
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "localhost")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") == "1"
+EMAIL_USE_SSL = os.environ.get("EMAIL_USE_SSL", "0") == "1"
+EMAIL_TIMEOUT = 15
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "MO9 Reports <no-reply@monic09.invalid>")
+
+# Staff SMS is INDEPENDENT of existing management-contact SMS.
+SMS_STAFF_NOTICES_ENABLED = os.environ.get("SMS_STAFF_NOTICES_ENABLED", "0") == "1"
+SMS_STAFF_DAILY_MAX_RECIPIENTS = int(os.environ.get("SMS_STAFF_DAILY_MAX_RECIPIENTS", "4"))
+NOTIFICATION_CRITICAL_VARIANCE_GHS = os.environ.get("NOTIFICATION_CRITICAL_VARIANCE_GHS", "500")
+
+# SMS credentials belong in deployment variables, never in database exports or the browser.
+SMS_ENABLED = os.environ.get("SMS_ENABLED","0") == "1"
+SMS_PROVIDER = os.environ.get("SMS_PROVIDER","arkesel")
+SMS_SENDER_ID = os.environ.get("SMS_SENDER_ID","MO9")
+SMS_SANDBOX = os.environ.get("SMS_SANDBOX","1") == "1"
+SMS_PUBLIC_ORIGIN = os.environ.get("SMS_PUBLIC_ORIGIN","").rstrip("/")
+ARKESEL_API_KEY = os.environ.get("ARKESEL_API_KEY","")
+SMS_TIMEOUT_SECONDS = 15
+SMS_MAX_ATTEMPTS = 3
+SMS_ADAPTERS = {"arkesel":"core.sms.providers.Arkesel"}
+
+# Meta WhatsApp Cloud API. Secrets stay in deployment variables.
+WHATSAPP_ENABLED = os.environ.get("WHATSAPP_ENABLED", "0") == "1"
+WHATSAPP_PUBLIC_ORIGIN = os.environ.get("WHATSAPP_PUBLIC_ORIGIN", "").rstrip("/")
+WHATSAPP_WEBHOOK_VERIFY_TOKEN = os.environ.get("WHATSAPP_WEBHOOK_VERIFY_TOKEN", "")
+WHATSAPP_APP_SECRET = os.environ.get("WHATSAPP_APP_SECRET", "")
+WHATSAPP_ACCESS_TOKEN = os.environ.get("WHATSAPP_ACCESS_TOKEN", "")
+WHATSAPP_PHONE_NUMBER_ID = os.environ.get("WHATSAPP_PHONE_NUMBER_ID", "")
+WHATSAPP_BUSINESS_ACCOUNT_ID = os.environ.get("WHATSAPP_BUSINESS_ACCOUNT_ID", "")
+WHATSAPP_GRAPH_VERSION = os.environ.get("WHATSAPP_GRAPH_VERSION", "v25.0")
+WHATSAPP_TIMEOUT_SECONDS = int(os.environ.get("WHATSAPP_TIMEOUT_SECONDS", "20"))
+WHATSAPP_WEBHOOK_MAX_BYTES = int(os.environ.get("WHATSAPP_WEBHOOK_MAX_BYTES", "524288"))
+WHATSAPP_WEBHOOK_RETENTION_DAYS = int(os.environ.get("WHATSAPP_WEBHOOK_RETENTION_DAYS", "30"))
+WHATSAPP_BOT_REPLY_RETENTION_DAYS = int(os.environ.get("WHATSAPP_BOT_REPLY_RETENTION_DAYS", "90"))
+
+
+
+# Public MO9 Market. Secrets remain server-side deployment variables.
+CUSTOMER_OTP_ENABLED = os.environ.get("CUSTOMER_OTP_ENABLED", "0") == "1"
+CUSTOMER_OTP_GLOBAL_HOURLY_LIMIT = int(os.environ.get("CUSTOMER_OTP_GLOBAL_HOURLY_LIMIT", "60"))
+CUSTOMER_OTP_SESSION_HOURLY_LIMIT = int(os.environ.get("CUSTOMER_OTP_SESSION_HOURLY_LIMIT", "6"))
+PAYSTACK_SECRET_KEY = os.environ.get("PAYSTACK_SECRET_KEY", "")
+PAYSTACK_TIMEOUT_SECONDS = int(os.environ.get("PAYSTACK_TIMEOUT_SECONDS", "20"))
+PAYSTACK_POS_MOMO_ENABLED = os.environ.get("PAYSTACK_POS_MOMO_ENABLED", "0") == "1"
+MARKET_IMAGE_MAX_BYTES = int(os.environ.get("MARKET_IMAGE_MAX_BYTES", "26214400"))
+MARKET_RESERVATION_MINUTES = int(os.environ.get("MARKET_RESERVATION_MINUTES", "20"))
+GOOGLE_MAPS_SERVER_KEY = os.environ.get("GOOGLE_MAPS_SERVER_KEY", "")
+GOOGLE_MAPS_BROWSER_KEY = os.environ.get("GOOGLE_MAPS_BROWSER_KEY", "")
+GOOGLE_MAPS_BROWSER_KEY_RESTRICTED = os.environ.get("GOOGLE_MAPS_BROWSER_KEY_RESTRICTED", "0") == "1"
+MAP_LOOKUP_SESSION_MINUTE_LIMIT = int(os.environ.get("MAP_LOOKUP_SESSION_MINUTE_LIMIT", "40"))
+MAP_LOOKUP_GLOBAL_MINUTE_LIMIT = int(os.environ.get("MAP_LOOKUP_GLOBAL_MINUTE_LIMIT", "500"))
+GOOGLE_MAPS_MAP_ID = os.environ.get("GOOGLE_MAPS_MAP_ID", "")
+GOOGLE_MAPS_TIMEOUT_SECONDS = int(os.environ.get("GOOGLE_MAPS_TIMEOUT_SECONDS", "12"))
+
+# Hubtel Online Checkout only. Direct MoMo/transfer APIs are outside our approved scope.
+HUBTEL_API_ID = os.environ.get("HUBTEL_API_ID", "").strip()
+HUBTEL_API_KEY = os.environ.get("HUBTEL_API_KEY", "").strip()
+HUBTEL_COLLECTION_ACCOUNT = os.environ.get("HUBTEL_COLLECTION_ACCOUNT", "").strip()
+HUBTEL_TIMEOUT_SECONDS = int(os.environ.get("HUBTEL_TIMEOUT_SECONDS", "10"))
+HUBTEL_CHECKOUT_ENABLED = os.environ.get("HUBTEL_CHECKOUT_ENABLED", "0") == "1"
+
+# Independent kill switch. Enable only after verified-number configuration and a delivery test.
+WHATSAPP_BOT_ENABLED = os.environ.get("WHATSAPP_BOT_ENABLED", "0") == "1"
+# Staff invitation WhatsApp requires a separate Meta-approved template with one URL placeholder.
+MONIC09_STAFF_INVITE_WHATSAPP_TEMPLATE = os.environ.get("MONIC09_STAFF_INVITE_WHATSAPP_TEMPLATE", "").strip()
+MONIC09_STAFF_INVITE_WHATSAPP_LANGUAGE = os.environ.get("MONIC09_STAFF_INVITE_WHATSAPP_LANGUAGE", "en").strip()
+
+PAYSTACK_CUSTOMER_MOMO_ENABLED = os.environ.get("PAYSTACK_CUSTOMER_MOMO_ENABLED", "0") == "1"
+
+
+# Optional email verification and notifications. Disabled until merchant-domain
+# SMTP credentials and SPF/DKIM/DMARC are validated by the administrator.
+MONIC09_EMAIL_ENABLED = os.environ.get("MONIC09_EMAIL_ENABLED", "0") == "1"
+MONIC09_EMAIL_NOTIFICATIONS_ENABLED = os.environ.get("MONIC09_EMAIL_NOTIFICATIONS_ENABLED", "0") == "1"
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = os.environ.get("MONIC09_SMTP_HOST", "")
+EMAIL_PORT = int(os.environ.get("MONIC09_SMTP_PORT", "587"))
+EMAIL_USE_TLS = True
+EMAIL_USE_SSL = False
+EMAIL_HOST_USER = os.environ.get("MONIC09_SMTP_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("MONIC09_SMTP_PASSWORD", "")
+EMAIL_TIMEOUT = 12
+DEFAULT_FROM_EMAIL = os.environ.get("MONIC09_FROM_EMAIL", "")
+
+
+# Google OIDC is separate from Gmail SMTP. Keep disabled until a Google Cloud
+# Web OAuth client has both canonical MO9 callback URIs allowlisted.
+MONIC09_GOOGLE_OAUTH_ENABLED = os.environ.get("MONIC09_GOOGLE_OAUTH_ENABLED", "0") == "1"
+MONIC09_GOOGLE_CLIENT_ID = os.environ.get("MONIC09_GOOGLE_CLIENT_ID", "").strip()
+MONIC09_GOOGLE_CLIENT_SECRET = os.environ.get("MONIC09_GOOGLE_CLIENT_SECRET", "").strip()
+MONIC09_STAFF_SITE_ORIGIN = os.environ.get(
+    "MONIC09_STAFF_SITE_ORIGIN", "https://staff.monic09.invalid"
+).rstrip("/")
+MONIC09_MARKET_SITE_ORIGIN = os.environ.get(
+    "MONIC09_MARKET_SITE_ORIGIN", "https://market.monic09.invalid"
+).rstrip("/")
+
+
+# Railways Hobby does not permit SMTP. Use Gmail's HTTPS API for the
+# designated business sender, authorised by company management via OAuth.
+# This is independent of public/customer Google sign-in credentials.
+MONIC09_GMAIL_API_ENABLED = os.environ.get("MONIC09_GMAIL_API_ENABLED", "0") == "1"
+MONIC09_GMAIL_CLIENT_ID = os.environ.get("MONIC09_GMAIL_CLIENT_ID", "").strip()
+MONIC09_GMAIL_CLIENT_SECRET = os.environ.get("MONIC09_GMAIL_CLIENT_SECRET", "").strip()
+
+
+# Provider-neutral MO9 transactional email setup:
+# "gmail_api" for authorised company Gmail OAuth over HTTPS,
+# "brevo" for Brevo's larger free email allowance using HTTPS,
+# "smtp" for environments where SMTP is permitted.
+MONIC09_EMAIL_PROVIDER = os.environ.get("MONIC09_EMAIL_PROVIDER", "auto").strip().lower()
+MONIC09_BREVO_API_KEY = os.environ.get("MONIC09_BREVO_API_KEY", "").strip()
+# Conservative MO9-wide daily cap for Brevo HTTPS sending (enforced in database).
+MONIC09_BREVO_DAILY_LIMIT = int(os.environ.get("MONIC09_BREVO_DAILY_LIMIT", "300"))
+# Business senders confirmed as active in Brevo (others use the verified transactional sender).
+MONIC09_BREVO_REGISTERED_SENDERS = os.environ.get("MONIC09_BREVO_REGISTERED_SENDERS", "")
+MONIC09_BREVO_SECURITY_FROM_EMAIL = os.environ.get("MONIC09_BREVO_SECURITY_FROM_EMAIL", "").strip()
+MONIC09_BREVO_TRANSACTION_FROM_EMAIL = os.environ.get("MONIC09_BREVO_TRANSACTION_FROM_EMAIL", "").strip()
+MONIC09_SUPPORT_REPLY_TO_EMAIL = os.environ.get("MONIC09_SUPPORT_REPLY_TO_EMAIL", "").strip()
+# Feature remains private until inbound Worker and HTTPS outbound sender are verified.
+MONIC09_EMAIL_CENTER_ENABLED = os.environ.get("MONIC09_EMAIL_CENTER_ENABLED", "0") == "1"
+MONIC09_EMAIL_INGEST_SECRET = os.environ.get("MONIC09_EMAIL_INGEST_SECRET", "").strip()
+MONIC09_BREVO_WEBHOOK_TOKEN = os.environ.get("MONIC09_BREVO_WEBHOOK_TOKEN", "").strip()
+# Optional scoped Cloudflare READ-ONLY token for manual diagnostics; do not
+# use a Global API key or an edit/write token. Never shown in staff pages.
+MONIC09_CLOUDFLARE_READ_TOKEN = os.environ.get("MONIC09_CLOUDFLARE_READ_TOKEN", "").strip()
+MONIC09_CLOUDFLARE_ZONE_ID = os.environ.get("MONIC09_CLOUDFLARE_ZONE_ID", "").strip()
+
+
+# Optional public-site analytics is loaded only after the visitor opts in.
+MONIC09_GA4_MEASUREMENT_ID = os.environ.get("MONIC09_GA4_MEASUREMENT_ID", "").strip()
+
+# Native account authorization remains OFF until verified app deep links and
+# hardware-backed OS token storage are shipped and reviewed.
+MONIC09_NATIVE_AUTH_ENABLED = os.environ.get("MONIC09_NATIVE_AUTH_ENABLED", "0") == "1"
