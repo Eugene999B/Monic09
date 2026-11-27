@@ -1,12 +1,12 @@
 {% extends "marketplace/base.html" %}{% load static %}{% block after_styles %}<link rel="stylesheet" href="{% static 'marketplace/market-discover.css' %}">{% endblock %}{% block content %}
 <section class="shop-catalog">
-<div class="mo9-shop-mode-banner"><span>{% if online_payments_enabled %}Online shopping{% else %}Personal order service{% endif %}</span><p>{% if online_payments_enabled %}Choose products and available checkout options.{% else %}Select what you love. Send your request. Our team will be in touch — no online payment required.{% endif %}</p><a href="/market/cart/">Your cart →</a></div>
+<div class="mo9-shop-mode-banner"><span>{% if online_payments_enabled %}Online shopping{% else %}Order directly with our team{% endif %}</span><p>{% if online_payments_enabled %}Choose products and available checkout options.{% else %}Select what you love. Send your request. Our team will be in touch — no online payment required.{% endif %}</p><a href="/market/cart/">Your cart →</a></div>
 {% if categories %}<nav class="shop-category-strip" aria-label="Product categories"><a href="/market/{% if q %}?q={{ q|urlencode }}{% endif %}" class="{% if not selected_category %}active{% endif %}">All</a>{% for category in categories %}<a href="{% if q %}/market/?category={{ category|urlencode }}&amp;q={{ q|urlencode }}{% else %}/market/categories/{{ category|slugify }}/{% endif %}" class="{% if selected_category == category %}active{% endif %}">{{ category }}</a>{% endfor %}</nav>{% endif %}
 {% if not q and not selected_category %}
 <section class="market-shop-lead" aria-labelledby="market-shop-title">
   <div class="market-shop-lead-copy">
-    <span class="market-shop-lead-kicker">MO9 MARKET · RETAIL &amp; WHOLESALE</span>
-    <h2 id="market-shop-title">Discover something wonderful.</h2>
+    <span class="market-shop-lead-kicker">THE COLLECTION / 09</span>
+    <h2 id="market-shop-title">Find your everyday favourites.</h2>
     <p>Browse everyday essentials, compare published prices in Ghana cedis, and shop available units or packs.</p>
   </div>
   <div class="market-shop-lead-actions">

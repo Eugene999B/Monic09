@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="{% static 'monic09-atelier-ops.css' %}">
 <link rel="stylesheet" href="{% static 'monic09-atelier-commerce.css' %}">
 <link rel="stylesheet" href="{% static 'monic09-mobile-reachability.css' %}">
-<link rel="stylesheet" href="{% static 'password-visibility.css' %}"><script defer src="{% static 'password-visibility.js' %}"></script><link rel="stylesheet" href="{% static 'mo9-identity.css' %}"></head>
+<link rel="stylesheet" href="{% static 'password-visibility.css' %}"><script defer src="{% static 'password-visibility.js' %}"></script><link rel="stylesheet" href="{% static 'mo9-identity.css' %}"><link rel="stylesheet" href="{% static 'mo9-grove.css' %}"></head>
 <body class="{% block body_class %}{% endblock %}" data-session-zone="staff" data-session-active="true" data-session-logout-url="/logout/" data-session-status-url="/session/state/" data-session-login-url="/login/"><a class="skip" href="#main">Skip to content</a>
 <div class="login-welcome-overlay" id="login-welcome-overlay" aria-hidden="true" data-user-name="{{ request.user.get_full_name|default:request.user.username }}" data-branch-name="{{ current_branch.name|default:'MO9' }}">
   <div class="welcome-orbit" aria-hidden="true"></div>
@@ -21,7 +21,7 @@
 <div class="workspace">
 <button class="nav-backdrop" aria-label="Close navigation" tabindex="-1" hidden></button><aside class="sidebar" id="main-navigation" aria-label="Main navigation"><button type="button" class="nav-close" aria-label="Close menu">×</button>
 <a class="brand" href="/workspace/" aria-label="MONIC 09 Enterprise">{% include "brand.html" %}</a>
-<nav><p class="nav-label">WORKSPACE</p><a href="/search/">{% include "icon.html" with name="search" %} Search <kbd>⌘ K</kbd></a>
+<div class="grove-sidebar-caption"><span>09 / WORKSPACE</span><strong>Business desk</strong></div><nav><p class="nav-label">WORKSPACE</p><a href="/search/">{% include "icon.html" with name="search" %} Search <kbd>⌘ K</kbd></a>
 {% if perms.core.view_reports %}<a href="/workspace/" class="{% if request.path == '/workspace/' %}active{% endif %}">{% include "icon.html" with name="grid" %} Overview</a>{% endif %}
 {% if perms.core.operate_sales %}<p class="nav-label">TRADE & CUSTOMERS</p><a href="/sales/new/" class="{% if request.path == '/sales/new/' %}active{% endif %}">{% include "icon.html" with name="plus" %} New sale <kbd>N</kbd></a>
 <a href="/documents/?kind=sale">{% include "icon.html" with name="records" %} Sales history</a><a href="/parties/">{% include "icon.html" with name="users" %} Customers</a><a href="/debts/">{% include "icon.html" with name="wallet" %} Customer debts</a><a href="/returns/" class="{% if request.path == '/returns/' %}active{% endif %}">{% include "icon.html" with name="undo" %} Customer Returns</a>{% endif %}
@@ -45,7 +45,7 @@
 <a href="/staff/app/" class="{% if request.path == '/staff/app/' %}active{% endif %}">{% include "icon.html" with name="arrow" %} Download staff app</a>
 <a href="/account/">{% include "icon.html" with name="users" %} My account</a>
 <form method="post" action="/logout/" class="sidebar-signout">{% csrf_token %}<button class="button secondary" type="submit">Sign out</button></form>
-</nav><div class="sidebar-bottom"><span class="status-dot"></span> MO9 operating workspace<small>Trade with confidence.</small></div></aside>
+</nav><div class="sidebar-bottom"><span class="status-dot"></span> MONIC 09 <small>Everyday progress.</small></div></aside>
 <div class="body"><header class="topbar"><button class="icon-button mobile-menu" aria-label="Toggle navigation" id="menu-toggle" aria-controls="main-navigation" aria-expanded="false">☰</button>
 {% if branches.count > 1 %}<form method="post" action="/branch/" class="branch-form">{% csrf_token %}<label class="sr-only" for="branch-select">Location</label><select name="branch" id="branch-select">{% for branch in branches %}<option value="{{ branch.pk }}" {% if branch == current_branch %}selected{% endif %}>{{ branch.name }}</option>{% endfor %}</select><button class="text-button" type="submit">Switch</button></form>{% else %}<div class="single-location"><span class="status-dot"></span><strong>{{ current_branch.name }}</strong></div>{% endif %}
 <div class="top-right"><button type="button" class="theme-toggle mode-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button><a class="top-user-card" href="/account/"><span class="user-avatar">{{ request.user.username|first|upper }}</span><span><strong>{{ request.user.get_full_name|default:request.user.username }}</strong><small>My account</small></span></a><form method="post" action="/logout/">{% csrf_token %}<button class="text-button">Sign out</button></form></div></header>

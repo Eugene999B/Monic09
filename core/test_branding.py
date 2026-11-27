@@ -60,50 +60,31 @@ class BrandingConsistencyTests(SimpleTestCase):
             "Legacy or duplicate MO9 logo references remain in: " + ", ".join(offenders),
         )
 
-    def test_owner_uploaded_master_is_the_only_logo_source(self):
+    def test_grove_brand_has_one_generated_source(self):
         from io import BytesIO
         from PIL import Image
         from core.brand_art import official_logo_bytes
         from scripts.prepare_logo import prepare_logo
-
         brand = Path(settings.BASE_DIR) / "static" / "brand"
-        master = brand / "monic09-original-logo.png"
-        self.assertTrue(master.exists(), "Owner-approved original PNG is required")
-        self.assertGreater(master.stat().st_size, 10000)
         prepare_logo()
         generated = Image.open(BytesIO(official_logo_bytes())).convert("RGBA")
-        original = Image.open(master).convert("RGBA")
-        self.assertGreaterEqual(generated.width, original.width)
-        self.assertGreaterEqual(generated.height, original.height)
+        self.assertEqual(generated.size, (1240, 352))
+        self.assertEqual(generated.getpixel((0,0))[3], 0)
         self.assertIsNotNone(generated.getchannel("A").getbbox())
-        self.assertLess(generated.getpixel((0,0))[3], 10)
-        self.assertEqual((brand / "favicon-96.png").exists(), True)
-        self.assertEqual((brand / "favicon-48.png").exists(), True)
-        self.assertEqual((brand / "favicon.ico").exists(), True)
-        self.assertEqual((brand / "apple-touch-icon.png").exists(), True)
-        svg = (brand / "monic09-official-logo.svg").read_text("utf-8")
-        self.assertIn("data:image/png;base64,", svg)
-        self.assertNotIn("data:image/jpeg;base64,", svg)
-        self.assertNotIn("monic09-" + "emblem.png", svg)
+        self.assertIn("data:image/png;base64,", (brand / "monic09-official-logo.svg").read_text("utf-8"))
+        for name in ("favicon-96.png","favicon-48.png","favicon.ico","apple-touch-icon.png"):
+            self.assertTrue((brand / name).exists())
 
-    def test_favicon_is_uncropped_miniature_of_the_official_brand(self):
-        from PIL import Image, ImageChops, ImageOps
-        from scripts.prepare_logo import prepare_logo
-
+    def test_favicon_is_dedicated_readable_mark(self):
+        from PIL import Image, ImageChops
+        from scripts.prepare_logo import prepare_logo, mark
         brand = Path(settings.BASE_DIR) / "static" / "brand"
         prepare_logo()
-        with Image.open(brand / "monic09-logo-transparent.png") as display:
-            display = display.convert("RGBA")
-            complete = display.crop(display.getchannel("A").getbbox() or (0, 0, *display.size))
-        for size in (48, 96, 180):
-            with self.subTest(size=size), Image.open(brand / f"favicon-{size}.png") as actual_image:
-                actual = actual_image.convert("RGBA")
-                self.assertEqual(actual.size, (size, size))
-                safe = max(1, round(size * .92))
-                mark = ImageOps.contain(complete, (safe, safe), Image.Resampling.LANCZOS)
-                expected = Image.new("RGBA", (size, size))
-                expected.alpha_composite(mark, ((size - mark.width) // 2, (size - mark.height) // 2))
-                self.assertIsNone(ImageChops.difference(actual, expected).getbbox())
+        for size in (48,96,180):
+            with self.subTest(size=size), Image.open(brand / f"favicon-{size}.png") as actual:
+                expected = mark().resize((size,size),Image.Resampling.LANCZOS)
+                self.assertEqual(actual.size,(size,size))
+                self.assertEqual(actual.convert("RGBA").tobytes(),expected.tobytes())
 
     def test_favicon_endpoint_delivers_correct_type(self):
         from django.test import Client

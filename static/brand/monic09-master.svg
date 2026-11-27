@@ -1,18 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-label="MONIC 09 Enterprise — MO9">
-<defs>
-<linearGradient id="metal" x1="0" y1="0" x2=".95" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff1dc"/><stop offset=".22" stop-color="#d99e98"/><stop offset=".43" stop-color="#9c5b66"/><stop offset=".51" stop-color="#ffebd4"/><stop offset=".70" stop-color="#d8988c"/><stop offset="1" stop-color="#8d4e61"/></linearGradient>
-<linearGradient id="plum" x2="1" y2="1"><stop stop-color="#51263d"/><stop offset="1" stop-color="#221222"/></linearGradient>
-</defs>
-<rect x="29" y="25" width="942" height="600" rx="91" fill="url(#plum)" stroke="#b77982" stroke-width="3"/>
-<path d="M95 331C111 145 249 83 497 81C749 79 889 150 905 330" fill="none" stroke="url(#metal)" stroke-width="2" opacity=".7"/>
-<path d="M101 389C148 468 292 478 497 478C701 478 850 468 898 389" fill="none" stroke="#b57c81" stroke-width="2" opacity=".65"/>
-<g stroke="url(#metal)" fill="none" stroke-width="37" stroke-linecap="round" stroke-linejoin="round">
-<path d="M162 393V199L257 335L352 199V393"/>
-<ellipse cx="478" cy="296" rx="85" ry="103"/>
-<path d="M742 313C712 346 654 344 626 307C589 258 623 195 677 195C729 195 759 234 754 290C748 356 709 389 656 412"/>
-</g>
-<g stroke="#ffefd7" stroke-width="2" fill="none" opacity=".8"><path d="M162 392V199L257 335L352 199V392"/><ellipse cx="478" cy="296" rx="85" ry="103"/><path d="M742 313C712 346 654 344 626 307C589 258 623 195 677 195C729 195 759 234 754 290C748 356 709 389 656 412"/></g>
-<path d="M816 180Q849 210 816 242Q783 210 816 180Z" fill="url(#metal)"/><path d="M816 159V263M763 211H869" stroke="#e9bcb3" stroke-width="2" opacity=".85"/>
-<text x="500" y="535" fill="#f8e1d1" font-family="DejaVu Serif,serif" font-size="55" letter-spacing="8" text-anchor="middle">MONIC 09</text>
-<text x="500" y="576" fill="#d9a8a7" font-family="DejaVu Sans,sans-serif" font-size="21" letter-spacing="10" text-anchor="middle">ENTERPRISE</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 176" role="img" aria-label="MONIC 09 Enterprise"><rect x="8" y="8" width="160" height="160" rx="38" fill="#07594f"/><path d="M35 112V50L69 86 102 50v62" fill="none" stroke="#fffef5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 122c28 0 40-21 40-41a24 24 0 1 0-24 24c9 0 17-4 23-11" fill="none" stroke="#ffcf54" stroke-width="12" stroke-linecap="round"/><text x="193" y="82" font-family="DejaVu Sans,Arial,sans-serif" font-size="57" font-weight="700" fill="#07594f" letter-spacing="-2">MONIC 09</text><text x="196" y="123" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="600" fill="#47645e" letter-spacing="6">ENTERPRISE</text></svg>

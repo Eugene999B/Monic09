@@ -15,11 +15,11 @@ from .models import Company
 from .services import balance
 
 
-INK = colors.HexColor("#31263F")
-TEAL = colors.HexColor("#542C50")
-MUTED = colors.HexColor("#785E70")
-LINE = colors.HexColor("#E9DCE9")
-SOFT = colors.HexColor("#F9F4F9")
+INK = colors.HexColor("#173C35")
+TEAL = colors.HexColor("#07594F")
+MUTED = colors.HexColor("#47645E")
+LINE = colors.HexColor("#D9E7E0")
+SOFT = colors.HexColor("#F2F7F1")
 
 
 def _text(value):
@@ -122,11 +122,11 @@ def render_receipt_pdf(document, format_name="a4"):
     story = []
 
     logo = _logo(15 * mm if not thermal else 10 * mm, 15 * mm if not thermal else 10 * mm)
-    company_name = Paragraph(f"<b>{_text(company.name)}</b><br/><font color='#785E70'>{_text(_business_contacts(company))}</font>", body)
+    company_name = Paragraph(f"<b>{_text(company.name)}</b><br/><font color='#47645E'>{_text(_business_contacts(company))}</font>", body)
     receipt_title = Paragraph(
-        f"<font color='#924C74'><b>{_text(document.get_kind_display().upper())}</b></font><br/>"
+        f"<font color='#07594F'><b>{_text(document.get_kind_display().upper())}</b></font><br/>"
         f"<b>{_text(document.reference)}</b><br/>"
-        f"<font color='#785E70'>{_text(timezone.localtime(document.created_at).strftime('%d %B %Y, %H:%M'))}</font>",
+        f"<font color='#47645E'>{_text(timezone.localtime(document.created_at).strftime('%d %B %Y, %H:%M'))}</font>",
         right_style if not thermal else center,
     )
     if thermal:
@@ -163,17 +163,17 @@ def render_receipt_pdf(document, format_name="a4"):
     elif document.kind == "inventory_writeoff":
         party_name = "Internal inventory record"
 
-    location_text = f"<b>{_text(document.branch.name)}</b><br/><font color='#785E70'>{_text(_location(document, company))}</font>"
+    location_text = f"<b>{_text(document.branch.name)}</b><br/><font color='#47645E'>{_text(_location(document, company))}</font>"
     party_text = f"<b>{_text(party_name)}</b>"
     if party_phone:
-        party_text += f"<br/><font color='#785E70'>{_text(party_phone)}</font>"
+        party_text += f"<br/><font color='#47645E'>{_text(party_phone)}</font>"
     meta = [
-        [Paragraph("<font color='#785E70'>LOCATION</font>", small), Paragraph(f"<font color='#785E70'>{party_label}</font>", small)],
+        [Paragraph("<font color='#47645E'>LOCATION</font>", small), Paragraph(f"<font color='#47645E'>{party_label}</font>", small)],
         [Paragraph(location_text, body), Paragraph(party_text, body)],
     ]
     if company.receipt_show_staff and not thermal:
         staff = document.created_by.get_full_name() or document.created_by.username
-        meta[0].append(Paragraph("<font color='#785E70'>RECORDED BY</font>", small))
+        meta[0].append(Paragraph("<font color='#47645E'>RECORDED BY</font>", small))
         meta[1].append(Paragraph(f"<b>{_text(staff)}</b>", body))
     meta_cols = 2 if len(meta[0]) == 2 else 3
     meta_table = Table(meta, colWidths=[page_width / meta_cols] * meta_cols)
@@ -187,16 +187,16 @@ def render_receipt_pdf(document, format_name="a4"):
     if company.receipt_show_staff and thermal:
         staff = document.created_by.get_full_name() or document.created_by.username
         story.append(Spacer(1, 1.5 * mm))
-        story.append(Paragraph(f"<font color='#785E70'>Recorded by</font> <b>{_text(staff)}</b>", small))
+        story.append(Paragraph(f"<font color='#47645E'>Recorded by</font> <b>{_text(staff)}</b>", small))
     if document.document_date:
         story.append(Spacer(1, 1.5 * mm))
-        story.append(Paragraph(f"<font color='#785E70'>Business / invoice date</font> <b>{_text(document.document_date.strftime('%d %b %Y'))}</b>", body))
+        story.append(Paragraph(f"<font color='#47645E'>Business / invoice date</font> <b>{_text(document.document_date.strftime('%d %b %Y'))}</b>", body))
     if document.external_reference:
         story.append(Spacer(1, 1.5 * mm))
-        story.append(Paragraph(f"<font color='#785E70'>Supplier reference</font> <b>{_text(document.external_reference)}</b>", body))
+        story.append(Paragraph(f"<font color='#47645E'>Supplier reference</font> <b>{_text(document.external_reference)}</b>", body))
     if document.due_date:
         story.append(Spacer(1, 1.5 * mm))
-        story.append(Paragraph(f"<font color='#785E70'>Due date</font> <b>{_text(document.due_date.strftime('%d %b %Y'))}</b>", body))
+        story.append(Paragraph(f"<font color='#47645E'>Due date</font> <b>{_text(document.due_date.strftime('%d %b %Y'))}</b>", body))
     story.append(Spacer(1, 3 * mm))
 
     line_rows = []
@@ -207,7 +207,7 @@ def render_receipt_pdf(document, format_name="a4"):
             Paragraph("<b>TOTAL</b>", right_style),
         ])
         for line in document.lines.all():
-            item = f"<b>{_text(line.description)}</b><br/><font color='#785E70'>{_text(_mode(line.mode))} @ {line.unit_price}</font>"
+            item = f"<b>{_text(line.description)}</b><br/><font color='#47645E'>{_text(_mode(line.mode))} @ {line.unit_price}</font>"
             qty = f"{line.quantity}" + (f" x {line.factor}" if line.factor > 1 else "")
             line_rows.append([
                 Paragraph(item, small),
@@ -322,7 +322,7 @@ def render_receipt_pdf(document, format_name="a4"):
     footer = (
         f"<b>{_text(company.receipt_footer)}</b><br/>"
         f"{_text(company.name)} - {_text(_business_contacts(company))}<br/>"
-        f"<font color='#785E70'>Original transaction reference: {_text(document.reference)}</font>"
+        f"<font color='#47645E'>Original transaction reference: {_text(document.reference)}</font>"
     )
     story.append(Paragraph(footer, center))
     pdf.build(story)

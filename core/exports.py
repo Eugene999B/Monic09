@@ -285,7 +285,7 @@ def export(
         body_style = ParagraphStyle("Monic09Body", parent=styles["BodyText"], fontName=regular, fontSize=8.3, leading=11.5)
         number_style = ParagraphStyle("Monic09Number", parent=body_style, alignment=2)
         head_style = ParagraphStyle("Monic09Head", parent=body_style, fontName=bold, textColor=colors.white, leading=11)
-        small_style = ParagraphStyle("Monic09Small", parent=body_style, fontSize=8, leading=11, textColor=colors.HexColor("#785E70"))
+        small_style = ParagraphStyle("Monic09Small", parent=body_style, fontSize=8, leading=11, textColor=colors.HexColor("#47645E"))
         title_style = ParagraphStyle("Monic09Title", parent=styles["Heading1"], fontName=bold, fontSize=20, leading=25, textColor=colors.HexColor("#171717"))
 
         def chrome(pdf, document):
@@ -296,7 +296,7 @@ def export(
             pdf.setFillColor(colors.white)
             pdf.roundRect(12 * mm, page_h - 12 * mm, 10 * mm, 10 * mm, 1.5 * mm, fill=1, stroke=0)
             draw_mark(pdf, 13 * mm, page_h - 11 * mm, 8 * mm)
-            pdf.setFillColor(colors.HexColor("#B87333"))
+            pdf.setFillColor(colors.HexColor("#B36A18"))
             pdf.rect(0, page_h - 10 * mm, 3 * mm, 10 * mm, fill=1, stroke=0)
             pdf.setFillColor(colors.white)
             pdf.setFont("Helvetica-Bold", 9)
@@ -312,8 +312,8 @@ def export(
             meta_rows = [[Paragraph(f"<b>{escape(key)}</b>", small_style), Paragraph(escape(value), small_style)] for key, value in metadata]
             meta_table = Table(meta_rows, colWidths=[36 * mm, None])
             meta_table.setStyle(TableStyle([
-                ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#F6F2EA")),
-                ("LINEBELOW", (0, 0), (-1, -1), .25, colors.HexColor("#DDD8D0")),
+                ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#F2F7F1")),
+                ("LINEBELOW", (0, 0), (-1, -1), .25, colors.HexColor("#D9E7E0")),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 4),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 4),
@@ -325,8 +325,8 @@ def export(
             summary_rows = [[Paragraph(escape(key), small_style), Paragraph(f"<b>{escape(display(value))}</b>", body_style)] for key, value in summary]
             summary_table = Table(summary_rows, colWidths=[45 * mm, 45 * mm])
             summary_table.setStyle(TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F6F2EA")),
-                ("BOX", (0, 0), (-1, -1), .4, colors.HexColor("#DDD8D0")),
+                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F2F7F1")),
+                ("BOX", (0, 0), (-1, -1), .4, colors.HexColor("#D9E7E0")),
                 ("LEFTPADDING", (0, 0), (-1, -1), 5),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 5),
                 ("TOPPADDING", (0, 0), (-1, -1), 5),
@@ -366,8 +366,8 @@ def export(
             widths = [available_width * weight / sum(weights) for weight in weights]
             table = Table(cells, repeatRows=1, colWidths=widths, hAlign="LEFT")
             commands = [
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#142B3B")),
-                ("LINEBELOW", (0, 0), (-1, 0), 1.2, colors.HexColor("#B87333")),
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#07594F")),
+                ("LINEBELOW", (0, 0), (-1, 0), 1.2, colors.HexColor("#B36A18")),
                 ("LINEBELOW", (0, 1), (-1, -1), .25, colors.HexColor("#DCE4E8")),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 6),
