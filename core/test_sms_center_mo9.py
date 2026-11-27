@@ -9,11 +9,11 @@ from core.models import Message
 class SmsCenterTests(Fixtures,TestCase):
     def setUp(self):
         self.setup_data()
+        self.user.access.branches.add(self.branch)
         response = self.client.post("/login/", {"username":self.user.username,"password":"test-password-long-enough"})
         self.assertEqual(response.status_code,302)
 
     def test_staff_and_history_surfaces(self):
-        self.user.access.branches.add(self.branch)
         self.user.access.recovery_phone = "+233240000001"
         self.user.access.save(update_fields=["recovery_phone"])
         self.assertContains(self.client.get("/communications/"), "Staff &amp; Customer SMS Center")

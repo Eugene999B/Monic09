@@ -42,3 +42,5 @@ html[data-theme=dark] .mo9-sms-center .comms-hero{background:var(--theme-raised)
 html[data-theme=dark] .public-staff-login,html[data-theme=dark] .public-staff-mobile{color:var(--theme-link)!important}
 @media(max-width:700px){.mo-theme-control{min-height:40px;padding:7px 9px!important}.topbar .mo-theme-control [data-theme-label],.shop-shell-header .mo-theme-control [data-theme-label],.public-mobile-actions .mo-theme-control [data-theme-label]{display:none!important}.mo-auth-theme-bar{top:12px;right:12px}.public-mobile-actions .mo-theme-control{flex-shrink:0}}
 @media print{html[data-theme] body{background:white!important;color:black!important}.mo-theme-control,.mo-auth-theme-bar{display:none!important}}
+
+@media(max-width:700px){html[data-theme] .topbar .top-right{display:flex!important;align-items:center!important;gap:6px!important}html[data-theme] .topbar .mo-theme-control{display:inline-flex!important;flex-shrink:0!important}html[data-theme] .market-auth-header .mo-theme-control,html[data-theme] .shop-shell-header .mo-theme-control{display:inline-flex!important;flex-shrink:0!important}}
