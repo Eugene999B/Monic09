@@ -246,6 +246,9 @@ class CustomerAddress(models.Model):
 
 class OnlineOrder(models.Model):
     STATUSES = [
+        ("request_received", "Request received"),
+        ("request_reviewed", "Under review"),
+        ("request_closed", "Request closed"),
         ("awaiting_payment", "Awaiting payment"),
         ("paid", "Paid"),
         ("confirmed", "Confirmed"),
@@ -318,8 +321,12 @@ class OnlineOrder(models.Model):
         ]
 
     @property
+    def is_order_request(self):
+        return self.delivery_pricing_mode == "manual_request"
+
+    @property
     def customer_reference(self):
-        return self.confirmed_reference or "Awaiting payment"
+        return self.public_reference if self.is_order_request else (self.confirmed_reference or "Awaiting payment")
 
     def __str__(self):
         return self.public_reference

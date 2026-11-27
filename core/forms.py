@@ -376,8 +376,9 @@ class SalesPolicyForm(forms.ModelForm):
 class PaymentPolicyForm(forms.ModelForm):
     class Meta:
         model = Company
-        fields = ["payment_cash", "payment_momo", "payment_bank", "payment_card"]
+        fields = ["online_payments_enabled", "payment_cash", "payment_momo", "payment_bank", "payment_card"]
         labels = {
+            "online_payments_enabled": "Enable online payment and delivery",
             "payment_cash": "Cash",
             "payment_momo": "Mobile Money (MoMo)",
             "payment_bank": "Bank transfer / deposit",
@@ -386,7 +387,7 @@ class PaymentPolicyForm(forms.ModelForm):
 
     def clean(self):
         data = super().clean()
-        if not any(data.get(field) for field in self.Meta.fields):
+        if not any(data.get(field) for field in ("payment_cash", "payment_momo", "payment_bank", "payment_card")):
             raise forms.ValidationError("Keep at least one payment method enabled.")
         return data
 

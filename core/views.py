@@ -584,6 +584,8 @@ def trade_screen(request, branch, kind):
 
     company = s.company_policy()
     payment_methods = s.active_payment_methods(company)
+    if not company.online_payments_enabled and kind == "sale":
+        payment_methods = [(code, "MoMo · manual" if code == "momo" else label) for code, label in payment_methods]
     from marketplace import hubtel as payment_gateway_settings
     payment_gateway = payment_gateway_settings.selected_provider() if kind == "sale" else ""
     paystack_pos = __import__("core.pos_paystack", fromlist=["ready"])
@@ -610,6 +612,7 @@ def trade_screen(request, branch, kind):
         "policy_controls": kind == "sale" and (
             company.allow_discounts or company.allow_price_overrides or company.max_credit_override > 0
         ),
+        "online_payments_enabled": company.online_payments_enabled,
         "pos_momo_gateway": payment_gateway,
         "pos_online_markup_percent": __import__("marketplace.pricing", fromlist=["online_markup_percent"]).online_markup_percent() if kind == "sale" else 0,
         "paystack_pos_momo_ready": kind == "sale" and (
@@ -714,6 +717,14 @@ def complete_trade(request):
                 if not momo_amount.is_finite() or momo_amount < 0:
                     raise ValidationError("Invalid Mobile Money payment amount.")
                 if momo_amount > 0:
+                    if not s.company_policy().online_payments_enabled:
+                        if data.get("manual_momo_confirmed") is not True:
+                            raise ValidationError("Confirm receipt of the manual MoMo payment before posting the sale.")
+                        from . import pos_paystack, pos_hubtel
+                        key = request.headers.get("Idempotency-Key")
+                        if pos_paystack._held(pos_paystack._reference_from_key(key)) or pos_hubtel.held_for(pos_hubtel.reference_from_key(key)):
+                            raise ValidationError("An online payment already exists for this request. Reconcile it before recording a manual payment.")
+                        continue
                     from . import pos_paystack
                     from marketplace.hubtel import selected_provider, ready as gateway_ready
                     selected = selected_provider()
@@ -856,6 +867,8 @@ def pos_paystack_momo_start(request):
             "hubtel" if original_hubtel else selected_provider()
         )
         requested = str(data.get("payment_gateway") or "").lower()
+        if not (original_paystack or original_hubtel) and not s.company_policy().online_payments_enabled:
+            raise ValidationError("Online payments are switched off. Record money received manually.")
         if not (original_paystack or original_hubtel) and requested and requested != chosen:
             raise ValidationError("The payment provider was changed in Settings. Refresh this checkout before proceeding.")
         processor = pos_hubtel if chosen == "hubtel" else pos_paystack
@@ -1992,7 +2005,7 @@ def sales_policy_settings(request, branch):
 def payment_policy_settings(request, branch):
     return _settings_form(
         request, branch, PaymentPolicyForm, "Payment methods",
-        "Choose which channels may be used for new transactions. Historical payments and audit records are never rewritten when a channel is disabled.",
+        "Switch online payments and automated delivery on or off. Manual mode accepts staff-confirmed MoMo and customer order requests without charging customers. Existing payment history and pending reconciliation are preserved.",
         "settings.payment_policy.updated",
     )
 

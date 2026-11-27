@@ -16,7 +16,8 @@ NETWORKS = {"mtn", "atl", "vod"}
 
 
 def ready():
-    return bool(settings.PAYSTACK_SECRET_KEY and settings.PAYSTACK_CUSTOMER_MOMO_ENABLED)
+    from core.services import company_policy
+    return company_policy().online_payments_enabled and bool(settings.PAYSTACK_SECRET_KEY and settings.PAYSTACK_CUSTOMER_MOMO_ENABLED)
 
 
 def initialize(order, phone, network):

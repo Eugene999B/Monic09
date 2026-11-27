@@ -34,6 +34,9 @@ def selected_provider():
 
 
 def ready(provider=None):
+    from core.services import company_policy
+    if not company_policy().online_payments_enabled:
+        return False
     provider = provider or selected_provider()
     if provider == "hubtel":
         return configured() and settings.HUBTEL_CHECKOUT_ENABLED
@@ -70,6 +73,9 @@ def initialize_payment(order, callback_url):
 
 
 def initialize(order):
+    from core.services import company_policy
+    if not company_policy().online_payments_enabled:
+        raise ValidationError("Online payments are disabled.")
     auth = headers()
     if not settings.HUBTEL_CHECKOUT_ENABLED:
         raise ValidationError("Hubtel checkout is awaiting activation. Your order is saved.")

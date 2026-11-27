@@ -113,6 +113,7 @@ def _market_context(request, **extra):
         "market_auth_page": market_auth_page,
         "google_ready": google_oauth_enabled(),
         "company": getattr(request, "company", None) or Company.objects.first() or Company(),
+        "online_payments_enabled": bool((Company.objects.first() or Company()).online_payments_enabled),
         "customer_service_contacts": __import__("core.models", fromlist=["CustomerServiceContact"]).CustomerServiceContact.objects.filter(active=True),
         "google_maps_browser_key": settings.GOOGLE_MAPS_BROWSER_KEY if settings.GOOGLE_MAPS_BROWSER_KEY_RESTRICTED else "",
         "google_maps_map_id": settings.GOOGLE_MAPS_MAP_ID,
@@ -1162,17 +1163,18 @@ def checkout(request, customer):
             "longitude": default_address.longitude,
         })
     company = Company.objects.first() or Company()
-    has_delivery = company.delivery_enabled
+    manual_mode = not company.online_payments_enabled
+    has_delivery = company.delivery_enabled and not manual_mode
     if not has_delivery:
         initial["fulfilment"] = "pickup"
     form = CheckoutForm(request.POST or None, initial=initial, delivery_enabled=has_delivery)
-    payment_ready = hubtel.ready()
+    payment_ready = not manual_mode and hubtel.ready()
     momo_available = hubtel.selected_provider() == "paystack" and paystack_momo.ready()
     payment_form = CheckoutPaymentForm(request.POST or None,
         initial={"momo_phone": customer.phone or ""}, momo_available=momo_available)
-    if request.method == "POST" and not payment_ready:
+    if request.method == "POST" and not manual_mode and not payment_ready:
         form.add_error(None, "Online checkout is awaiting activation. Your cart has been kept.")
-    if request.method == "POST" and payment_ready and form.is_valid() and payment_form.is_valid():
+    if request.method == "POST" and (manual_mode or payment_ready) and form.is_valid() and (manual_mode or payment_form.is_valid()):
         try:
             order = services.create_order(customer, request.session.get("market_cart", {}), form.cleaned_data)
             if order.fulfilment == "delivery":
@@ -1187,6 +1189,9 @@ def checkout(request, customer):
                 )
             request.session["market_cart"] = {}
             request.session.modified = True
+            if order.is_order_request:
+                messages.success(request, "Your order request has been received. No payment was taken; our team will contact you.")
+                return redirect("market_order", pk=order.pk)
             try:
                 if payment_form.cleaned_data["payment_method"] == "momo":
                     # First use: verify control of the number before requesting a
@@ -1214,7 +1219,7 @@ def checkout(request, customer):
             initial_quote = services.delivery_quote(form["latitude"].value(), form["longitude"].value())
         except ValidationError:
             initial_quote = None
-    return render(request, "marketplace/checkout.html", _market_context(
+    return render(request, "marketplace/request_checkout.html" if manual_mode else "marketplace/checkout.html", _market_context(
         request, title="Checkout", form=form, rows=rows, subtotal=subtotal,
         zones=DeliveryZone.objects.filter(active=True), delivery_quote=initial_quote,
         delivery_fee_preview=initial_quote["fee"] if initial_quote else Decimal("0"),
@@ -1229,6 +1234,9 @@ def checkout(request, customer):
 @require_POST
 def order_pay(request, customer, pk):
     order = get_object_or_404(OnlineOrder, pk=pk, customer=customer)
+    if order.is_order_request or not (Company.objects.first() or Company()).online_payments_enabled:
+        messages.info(request, "Online payment is disabled. Contact MONIC 09 Enterprise about your order.")
+        return redirect("market_order", pk=order.pk)
     if order.payment_status == "paid":
         return redirect("market_order", pk=order.pk)
     existing = order.payment_attempts.filter(status__in=paystack_momo.ACTIVE_STATUSES).first()
@@ -1446,6 +1454,8 @@ def customer_order(request, customer, pk):
         ),
         pk=pk, customer=customer,
     )
+    if order.is_order_request:
+        return render(request, "marketplace/request_detail.html", _market_context(request, title=order.public_reference, order=order))
     returnable = []
     if order.payment_status == "paid" and order.status in {"delivered", "picked_up"}:
         for line in order.lines.all():
@@ -1474,7 +1484,7 @@ def customer_order(request, customer, pk):
 def customer_order_cancel(request, customer, pk):
     with transaction.atomic():
         order = get_object_or_404(OnlineOrder.objects.select_for_update(), pk=pk, customer=customer)
-        if order.status != "awaiting_payment" or order.payment_status == "paid":
+        if order.status not in {"awaiting_payment", "request_received", "request_reviewed"} or order.payment_status == "paid":
             messages.error(request, "This order can no longer be cancelled from your account.")
             return redirect("market_order", pk=order.pk)
         if order.payment_attempts.filter(status__in=["initializing", "submission_unknown", "pending", "attention"]).exists():
@@ -2300,7 +2310,7 @@ def staff_orders(request, branch):
         rows = rows.filter(status=status)
     counts = {
         code: OnlineOrder.objects.filter(branch=branch, status=code).count()
-        for code in ["paid", "confirmed", "preparing", "ready_pickup", "out_for_delivery"]
+        for code in ["request_received", "request_reviewed", "request_closed", "paid", "confirmed", "preparing", "ready_pickup", "out_for_delivery"]
     }
     return render(request, "marketplace/staff_orders.html", {
         "title": "Online Orders",
@@ -2321,6 +2331,16 @@ def staff_order(request, branch, pk):
         ),
         pk=pk,
     )
+    if order.is_order_request:
+        if request.method == "POST":
+            from .manual_orders import review_request
+            try:
+                review_request(request.user, order, request.POST.get("action"), request.POST.get("note", ""))
+                messages.success(request, "Order request updated.")
+            except ValidationError as exc:
+                messages.error(request, problem(exc))
+            return redirect("staff_online_order", pk=order.pk)
+        return render(request, "marketplace/staff_request_detail.html", {"title": "Order request", "order": order})
     if request.method == "POST" and request.POST.get("form_type") == "payment_check":
         attempts = order.payment_attempts.all()
         reference = request.POST.get("payment_reference", "").strip()

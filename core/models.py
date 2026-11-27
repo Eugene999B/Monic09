@@ -75,6 +75,7 @@ class Company(models.Model):
     # Payment channels can be switched off for new postings without rewriting historical ledgers.
     payment_cash = models.BooleanField(default=True)
     payment_momo = models.BooleanField(default=True)
+    online_payments_enabled = models.BooleanField(default=False, help_text="Enable provider-backed payments and online delivery. Off: manually record payments and receive order requests.")
     payment_bank = models.BooleanField(default=True)
     payment_card = models.BooleanField(default=True)
 

@@ -95,6 +95,9 @@
   const paystackMomoStatus = document.querySelector("#paystack-momo-status");
   const completeButton = document.querySelector("#complete");
   const completeSaleHint = document.querySelector("#complete-sale-hint");
+  const onlinePaymentsEnabled = root.dataset.onlinePaymentsEnabled === "true";
+  const manualMomoConfirmation = document.querySelector("#manual-momo-confirmed");
+  const manualMomoReference = document.querySelector("#manual-momo-reference");
   const paystackMomoReady = root.dataset.paystackPosMomoReady === "true";
   const momoGateway = root.dataset.momoGateway === "hubtel" ? "hubtel" : "paystack";
   const paymentDialog = document.querySelector("#sale-payment-dialog");
@@ -999,7 +1002,7 @@
   }
 
   function directMomoSelected() {
-    return !purchase && selectedPaymentMethod === "momo"
+    return onlinePaymentsEnabled && !purchase && selectedPaymentMethod === "momo"
       && ((paymentPlan?.value || "full") === "full"
           || (momoGateway === "paystack" && paymentPlan?.value === "part"));
   }
@@ -1019,6 +1022,8 @@
       }
     }
     paystackMomoPanel?.classList.toggle("hidden", !active);
+    const manualPanel = document.querySelector("#manual-momo-panel");
+    if (manualPanel) manualPanel.classList.toggle("hidden", onlinePaymentsEnabled || purchase || !["momo", "split"].includes(selectedPaymentMethod) || paymentPlan?.value === "credit");
     if (active) {
       if (paystackMomoPhone && !paystackMomoPhone.value) {
         paystackMomoPhone.value = selectedCustomer?.phone || customerPhone?.value || "";
@@ -1326,8 +1331,10 @@
       due_date: dueDate?.value || "",
       ...(purchase ? {external_reference: purchaseReference?.value.trim() || "", document_date: purchaseDocumentDate?.value || "", note: purchaseNote?.value.trim() || ""} : {}),
       override_reason: document.querySelector("#override-reason")?.value || "",
+      manual_momo_confirmed: !onlinePaymentsEnabled && Boolean(manualMomoConfirmation?.checked),
       payments: paymentMethods.map(method => ({
         method,
+        ...(method === "momo" && !onlinePaymentsEnabled ? {reference: manualMomoReference?.value.trim() || ""} : {}),
         amount: document.querySelector("#pay-" + method)?.value || "0"
       }))
     };
@@ -1649,6 +1656,8 @@
     if (dueDate) dueDate.value = "";
     selectedPaymentMethod = paymentMethods.includes("cash") ? "cash" : (paymentMethods[0] || "");
     zeroPaymentInputs();
+    if (manualMomoConfirmation) manualMomoConfirmation.checked = false;
+    if (manualMomoReference) manualMomoReference.value = "";
     if (singlePaymentValue) singlePaymentValue.value = "0";
     const reason = document.querySelector("#override-reason");
     if (reason) reason.value = "";
@@ -1697,7 +1706,11 @@
 
       if (!purchase) {
         const momoAmount = cents(document.querySelector("#pay-momo")?.value || "0");
-        if (momoAmount > 0) {
+        if (momoAmount > 0 && !onlinePaymentsEnabled && !pendingBody.manual_momo_confirmed) {
+          pendingBody = null;
+          throw new Error("Confirm that the money has actually been received before recording manual MoMo.");
+        }
+        if (momoAmount > 0 && onlinePaymentsEnabled) {
           if (!paystackMomoReady) {
             throw new Error("Mobile Money payments through " + (momoGateway === "hubtel" ? "Hubtel" : "Paystack") + " are awaiting activation.");
           }

@@ -30,7 +30,10 @@ def parse_rate(value):
 
 def online_markup_percent():
     """Database is authoritative: changes affect all web workers immediately."""
+    from core.services import company_policy
     from .models import PaymentConfiguration
+    if not company_policy().online_payments_enabled:
+        return Decimal("0")
     return PaymentConfiguration.objects.filter(pk=1).values_list(
         "online_price_markup_percent", flat=True
     ).first() or Decimal("0")

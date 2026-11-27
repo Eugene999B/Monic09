@@ -705,12 +705,12 @@ def clear_customer_session(request):
 
 
 def _reference():
-    return "KFD-ORD-" + secrets.token_hex(6).upper()
+    return "MO9-ORD-" + secrets.token_hex(6).upper()
 
 
 def _confirmed_reference():
     for _ in range(8):
-        reference = f"KFD-{timezone.localdate():%Y%m%d}-{secrets.token_hex(4).upper()}"
+        reference = f"MO9-{timezone.localdate():%Y%m%d}-{secrets.token_hex(4).upper()}"
         if not OnlineOrder.objects.filter(confirmed_reference=reference).exists():
             return reference
     raise RuntimeError("Could not allocate a unique MO9 order ID.")
@@ -746,6 +746,9 @@ def create_order(customer, cart, cleaned):
     rows = cart_rows(cart)
     if not rows:
         raise ValidationError("Your cart is empty.")
+    manual = not core_services.company_policy().online_payments_enabled
+    if manual:
+        cleaned = dict(cleaned, fulfilment="pickup", delivery_zone=None, region="", town="", address_line="", landmark="", ghana_post_gps="", latitude=None, longitude=None)
     zone = cleaned.get("delivery_zone") if cleaned.get("fulfilment") == "delivery" else None
     quote = (
         delivery_quote(cleaned.get("latitude"), cleaned.get("longitude"))
@@ -760,6 +763,7 @@ def create_order(customer, cart, cleaned):
     subtotal = sum((row["total"] for row in rows), Decimal("0"))
     order = OnlineOrder.objects.create(
         public_reference=_reference(),
+        status="request_received" if manual else "awaiting_payment",
         customer=customer,
         branch=branch,
         delivery_zone=zone,
@@ -779,7 +783,7 @@ def create_order(customer, cart, cleaned):
         delivery_fee=delivery_fee,
         delivery_distance_km=quote["distance_km"],
         delivery_distance_source=quote["distance_source"],
-        delivery_pricing_mode=quote["mode"],
+        delivery_pricing_mode="manual_request" if manual else quote["mode"],
         delivery_origin_latitude=quote["origin_latitude"],
         delivery_origin_longitude=quote["origin_longitude"],
         delivery_route_polyline=quote["polyline"],
@@ -801,13 +805,14 @@ def create_order(customer, cart, cleaned):
             quantity=row["quantity"], factor=listing.factor, unit_price=row["price"],
             unit_cost=product.cost, total=row["total"],
         )
-        StockReservation.objects.create(
-            order=order, branch=branch, product=product, units=row["units"],
-            expires_at=expiry,
-        )
+        if not manual:
+            StockReservation.objects.create(
+                order=order, branch=branch, product=product, units=row["units"],
+                expires_at=expiry,
+            )
     OrderEvent.objects.create(
-        order=order, status="awaiting_payment", title="Order created",
-        note=f"Stock held for {settings.MARKET_RESERVATION_MINUTES} minutes while payment is completed.",
+        order=order, status=order.status, title="Order request received" if manual else "Order created",
+        note="No payment collected; staff will contact the customer. Stock is not reserved." if manual else f"Stock held for {settings.MARKET_RESERVATION_MINUTES} minutes while payment is completed.",
     )
     if customer.email != order.email:
         customer.email = order.email
@@ -823,7 +828,8 @@ def create_order(customer, cart, cleaned):
         from core.notification_engine import queue_customer_order_email
         queue_customer_order_email(order, "awaiting_payment")
 
-    transaction.on_commit(_queue_order_confirmation, robust=True)
+    if not manual:
+        transaction.on_commit(_queue_order_confirmation, robust=True)
     return order
 
 
@@ -870,6 +876,8 @@ def _paystack_headers():
 
 
 def initialize_paystack(order, callback_url):
+    if not core_services.company_policy().online_payments_enabled:
+        raise ValidationError("Online payments are disabled.")
     headers = _paystack_headers()  # Fail before creating an attempt when unconfigured.
     with transaction.atomic():
         order = OnlineOrder.objects.select_for_update().get(pk=order.pk)

@@ -50,7 +50,7 @@ def configured():
 
 
 def ready():
-    return configured() and settings.PAYSTACK_POS_MOMO_ENABLED
+    return services.company_policy().online_payments_enabled and configured() and settings.PAYSTACK_POS_MOMO_ENABLED
 
 
 def _headers():
@@ -72,7 +72,7 @@ def _reference_from_key(value):
         key = uuid.UUID(str(value))
     except (ValueError, TypeError, AttributeError) as exc:
         raise ValidationError("A valid sale request key is required.") from exc
-    return "KFD-POS-" + key.hex[:20]
+    return "MO9-POS-" + key.hex[:20]
 
 
 def _held(reference, *, lock=False):
@@ -386,7 +386,7 @@ def start(user, branch, sale_payload, request_key, phone, provider, email):
 
 
 def verify(reference):
-    if not re.fullmatch(r"KFD-POS-[0-9a-f]{20}", str(reference or "")):
+    if not re.fullmatch(r"MO9-POS-[0-9a-f]{20}", str(reference or "")):
         raise ValidationError("Invalid Paystack POS reference.")
     try:
         response = requests.get(

@@ -16,7 +16,7 @@ def shell(request):
         if current:
             online_order_attention = OnlineOrder.objects.filter(
                 branch=current,
-                status__in=["paid", "confirmed", "preparing", "ready_pickup", "out_for_delivery"],
+                status__in=["request_received", "request_reviewed", "paid", "confirmed", "preparing", "ready_pickup", "out_for_delivery"],
             ).count()
         market_unread = ConversationMessage.objects.filter(
             read_by_staff=False
