@@ -10,6 +10,9 @@ class SmsCenterTests(Fixtures,TestCase):
     def setUp(self):
         self.setup_data()
         self.authenticate_client()
+        session = self.client.session
+        session['staff_session_expires_at'] = timezone.now().timestamp() + 3600
+        session.save()
 
     def test_staff_and_history_surfaces(self):
         self.user.access.branches.add(self.branch)
