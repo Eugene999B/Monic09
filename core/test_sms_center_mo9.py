@@ -18,7 +18,11 @@ class SmsCenterTests(Fixtures,TestCase):
         self.user.access.save(update_fields=["recovery_phone"])
         self.assertContains(self.client.get("/communications/"), "Staff &amp; Customer SMS Center")
         self.assertContains(self.client.get("/communications/"), "staff_ids")
-        response=self.client.post("/communications/",{"action":"send_compose","key":str(uuid.uuid4()),"target":"staff","channel":"sms","body":"Meeting reminder","staff_ids":[self.user.access.pk],"confirm_staff":"yes"})
+        payload={"action":"preview_compose","key":str(uuid.uuid4()),"target":"staff","channel":"sms","body":"Meeting reminder","staff_ids":[self.user.access.pk],"confirm_staff":"yes"}
+        preview=self.client.post("/communications/",payload)
+        self.assertEqual(preview.status_code,200,preview.content)
+        payload.update(action="send_compose", review_token=preview.json()["token"], review_confirm="yes")
+        response=self.client.post("/communications/",payload)
         self.assertEqual(response.status_code,302)
         item=Message.objects.get(branch=self.branch,recipient="+233240000001")
         self.client.post("/communications/",{"action":"delete","id":item.pk})

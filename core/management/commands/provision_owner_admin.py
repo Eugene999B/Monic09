@@ -14,15 +14,17 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--confirm-owner-admin", action="store_true")
+        parser.add_argument("--account", choices=["owner", "second"], default="owner")
 
     @transaction.atomic
     def handle(self, *args, **options):
         if not options["confirm_owner_admin"]:
             raise CommandError("This command requires --confirm-owner-admin.")
 
-        name = os.environ.get("MONIC09_OWNER_ADMIN_NAME", "").strip()
-        phone_raw = os.environ.get("MONIC09_OWNER_ADMIN_PHONE", "").strip()
-        password = os.environ.get("MONIC09_OWNER_ADMIN_INITIAL_PASSWORD", "")
+        prefix = "MONIC09_OWNER_ADMIN" if options["account"] == "owner" else "MONIC09_SECOND_ADMIN"
+        name = os.environ.get(prefix + "_NAME", "").strip()
+        phone_raw = os.environ.get(prefix + "_PHONE", "").strip()
+        password = os.environ.get(prefix + "_INITIAL_PASSWORD", "")
         if not phone_raw:
             self.stdout.write("Owner admin phone is not configured; nothing to provision.")
             return
@@ -44,6 +46,8 @@ class Command(BaseCommand):
         if created:
             if not password:
                 raise CommandError("Set MONIC09_OWNER_ADMIN_INITIAL_PASSWORD for first-time provisioning.")
+            from django.contrib.auth.password_validation import validate_password
+            validate_password(password, user=User(username=username, first_name=first_name, last_name=last_name))
             user = User.objects.create_user(
                 username=username,
                 password=password,

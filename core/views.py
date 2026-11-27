@@ -2031,6 +2031,8 @@ def receipt_policy_settings(request, branch):
 @protected("operate_sales|send_messages")
 def communications(request, branch):
     from urllib.parse import quote
+    from django.core import signing
+    from .sms.service import estimate, validate_config
     from django.conf import settings
     from .sms.service import create_draft, create_direct_draft, normalize_phone, send_message_now, send_messages_now
 
@@ -2101,7 +2103,7 @@ def communications(request, branch):
                     source_key=f"{code}:{doc.pk}:{s.balance(doc) if code == 'debt' else 'once'}:{timezone.localdate()}"
                 )
                 messages.success(request, "Transaction message prepared.")
-            elif action == "send_compose":
+            elif action in ("send_compose", "preview_compose"):
                 channel = request.POST.get("channel", "sms").strip().lower()
                 target = request.POST.get("target", "one").strip().lower()
                 body = request.POST.get("body", "").strip()
@@ -2137,6 +2139,8 @@ def communications(request, branch):
                             raise ValidationError("One selected customer is invalid.")
                     if not ids:
                         raise ValidationError("Select at least one customer.")
+                    if len(set(ids)) > 200:
+                        raise ValidationError("Select up to 200 customers.")
                     selected = list(customers.filter(pk__in=ids)[:201])
                 elif target == "all":
                     if request.POST.get("confirm_all") != "yes":
@@ -2188,6 +2192,22 @@ def communications(request, branch):
                 if not recipients:
                     raise ValidationError("No valid Ghana phone numbers were found.")
 
+                encoding, segments = estimate(body) if channel == "sms" else ("whatsapp", 1)
+                reviewed = {"actor": request.user.pk, "branch": branch.pk, "channel": channel, "body": body, "key": str(key), "recipients": [[party.pk if party else None, phone, label] for party, phone, label in recipients]}
+                if action == "preview_compose":
+                    if channel == "sms":
+                        s.permit(request.user, branch, "send_messages")
+                    return JsonResponse({"count": len(recipients), "segments": segments, "credits": segments * len(recipients), "recipients": [{"name": label, "phone": phone} for _, phone, label in recipients], "token": signing.dumps(reviewed, salt="mo9-comms-review-v1")})
+                token = request.POST.get("review_token", "")
+                if token:
+                    try:
+                        confirmed = signing.loads(token, salt="mo9-comms-review-v1", max_age=600)
+                    except signing.BadSignature:
+                        raise ValidationError("Review expired. Review the message again.")
+                    if confirmed != reviewed or request.POST.get("review_confirm") != "yes":
+                        raise ValidationError("Recipients or message changed. Review again.")
+                elif target == "staff":
+                    raise ValidationError("Review staff messages before sending.")
                 prepared = []
                 for index, (party, phone, label) in enumerate(recipients):
                     item = create_direct_draft(
@@ -2207,6 +2227,11 @@ def communications(request, branch):
                     prepared.append(item)
 
                 if channel == "sms":
+                    try:
+                        validate_config(settings.SMS_PROVIDER)
+                    except ValidationError:
+                        messages.warning(request, "SMS provider is not configured. Messages saved as drafts; nothing was sent.")
+                        return redirect("/communications/?view=history")
                     sent = send_messages_now(
                         request.user,
                         branch,
@@ -2245,8 +2270,10 @@ def communications(request, branch):
                         redirect_suffix = f"?wa_batch={key}"
             else:
                 raise ValidationError("Unknown message action.")
-            return redirect("/communications/" + redirect_suffix)
+            return redirect("/communications/" + (redirect_suffix or "?view=history"))
         except (ValidationError, ValueError) as exc:
+            if request.POST.get("action") == "preview_compose":
+                return JsonResponse({"error": problem(exc)}, status=400)
             messages.error(request, problem(exc))
 
     communication_policy = CommunicationSettings.objects.first() or CommunicationSettings.objects.create()
@@ -2299,7 +2326,13 @@ def communications(request, branch):
         .exclude(phone="")
         .order_by("name", "pk")
     )
+    try:
+        validate_config(settings.SMS_PROVIDER)
+        sms_ready = True
+    except ValidationError:
+        sms_ready = False
     return render(request, "communications.html", {
+        "sms_ready": sms_ready,
         "title": "SMS Center",
         "staff_directory": staff_directory,
         "can_manage_sms": can_manage,

@@ -27,6 +27,9 @@ class Command(BaseCommand):
             if os.environ.get("MONIC09_OWNER_ADMIN_PHONE", "").strip():
                 call_command("provision_owner_admin", confirm_owner_admin=True)
 
+            if os.environ.get("MONIC09_SECOND_ADMIN_PHONE", "").strip():
+                call_command("provision_owner_admin", confirm_owner_admin=True, account="second")
+
             rotation_password = os.environ.get("MONIC09_ADMIN_ROTATION_PASSWORD", "")
             if rotation_password:
                 admin = User.objects.filter(username__iexact="ADMIN").first()
