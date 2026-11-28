@@ -993,7 +993,11 @@ def document(request, pk):
         s.permit(request.user, branch, permission)
     from .sale_history import decorate_sales
     decorate_sales(branch, [doc])
+    from .document_verification import document_url, qr_data
+    verify_url = document_url(doc)
     return render(request, "document.html", {
+        "verification_url": verify_url,
+        "verification_qr": qr_data(verify_url),
         "title": doc.reference,
         "doc": doc,
         "outstanding": s.balance(doc) if doc.kind in ("sale", "purchase", "creditor_charge") else None,

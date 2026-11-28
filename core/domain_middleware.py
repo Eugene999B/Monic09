@@ -52,7 +52,7 @@ class OfficialDomainMiddleware:
             "/apps/", "/apps/releases.json",
             "/about/", "/wholesale/", "/faq/", "/delivery/", "/returns-policy/",
             "/terms/", "/privacy/", "/contact/", "/robots.txt", "/sitemap.xml",
-        } or path.startswith("/verify/worker/"):
+        } or path.startswith(("/verify/worker/", "/verify/document/", "/verify/file/")):
             target = ROOT
         else:
             target = STAFF

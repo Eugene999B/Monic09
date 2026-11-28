@@ -15,13 +15,15 @@ from . import native_apps, pwa, mobile_staff_api
 from marketplace import mobile_identity
 from . import count_views
 from . import admin_views
-from . import export_views
+from . import export_views, document_verification
 from . import maintenance_views
 from . import google_drive_backup
 from . import google_oauth
 from . import accounting_views, approval_views, creditor_views, payroll_views, whatsapp_views, workforce_views
 from .sms.views import callback, delivery_callback as v_sms_delivery_callback
 urlpatterns = [
+    path("verify/document/<uuid:pk>/<str:signature>/", document_verification.verify_document, name="verify_document"),
+    path("verify/file/<uuid:token>/", document_verification.verify_file, name="verify_business_file"),
     # Recovered release routes lost during Oct 10 payroll/consent promotion.
     # Modules and their existing access-control decorators are preserved.
     path("staff/mobile/v1/bootstrap/", mobile_staff_api.bootstrap, name="staff_mobile_bootstrap"),

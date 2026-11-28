@@ -1114,3 +1114,12 @@ from .email_models import (EmailMailbox, EmailMailboxMember, EmailConversation, 
 
 # MO9 mobile app update and announcement management.
 from .mobile_release_models import MobileReleasePolicy, MobileNotice  # noqa: E402, F401
+
+
+class IssuedBusinessFile(models.Model):
+    """Verification fingerprint without storing private export contents."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    document = models.ForeignKey(Document, null=True, blank=True, on_delete=models.PROTECT)
+    format = models.CharField(max_length=12)
+    sha256 = models.CharField(max_length=64)
+    issued_at = models.DateTimeField(auto_now_add=True)
