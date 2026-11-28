@@ -8,7 +8,7 @@
 <a class="button secondary" href="{% url 'document_pdf' doc.pk 'a4' %}" target="_blank" rel="noopener">A4 PDF / print</a>
 <a class="button secondary" href="{% url 'document_pdf' doc.pk 'thermal80' %}" target="_blank" rel="noopener">Thermal 80mm PDF</a>
 <a class="button secondary" href="{% url 'document_pdf' doc.pk 'thermal58' %}" target="_blank" rel="noopener">Thermal 58mm PDF</a>
-<button class="text-button" type="button" data-print-mode="a4">Quick browser print</button>
+<button class="text-button" type="button" data-print-mode="a4">Print</button>
 </div>
 {% endblock %}
 {% block content %}
@@ -73,6 +73,6 @@
 </div>
 
 {% if doc.note %}<p class="receipt-note"><strong>Note</strong><span>{{ doc.note }}</span></p>{% endif %}
-<footer class="receipt-footer"><strong>{{ company.receipt_footer }}</strong><small>{{ company.name }}{% if company.phone %} · {{ company.phone }}{% endif %}{% if company.secondary_phone %} · {{ company.secondary_phone }}{% endif %}</small><small>Reprints preserve the original transaction reference.</small></footer>
+<div class="mo9-receipt-verification"><img src="{{ verification_qr }}" width="112" height="112" alt="Scan to verify document"><div><strong>Verify document</strong><small>Scan the QR code or <a href="{{ verification_url }}" target="_blank" rel="noopener noreferrer">open verification</a>.</small></div></div><footer class="receipt-footer"><strong>{{ company.receipt_footer }}</strong><small>{{ company.name }}{% if company.phone %} · {{ company.phone }}{% endif %}{% if company.secondary_phone %} · {{ company.secondary_phone }}{% endif %}</small><small>Reprints preserve the original transaction reference.</small></footer>
 </article>
 {% endblock %}

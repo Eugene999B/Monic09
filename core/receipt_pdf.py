@@ -10,16 +10,17 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-from .brand_art import official_logo_bytes
+from .brand_art import official_logo_bytes, print_fonts
+from .document_verification import new_file_url, qr_png, register_file
 from .models import Company
 from .services import balance
 
 
-INK = colors.HexColor("#173C35")
-TEAL = colors.HexColor("#07594F")
-MUTED = colors.HexColor("#47645E")
-LINE = colors.HexColor("#D9E7E0")
-SOFT = colors.HexColor("#F2F7F1")
+INK = colors.HexColor("#182B46")
+TEAL = colors.HexColor("#203B61")
+MUTED = colors.HexColor("#526076")
+LINE = colors.HexColor("#D7DFEA")
+SOFT = colors.HexColor("#EDF1F8")
 
 
 def _text(value):
@@ -59,11 +60,12 @@ def _logo(max_width, max_height):
 
 def _styles(thermal=False, narrow=False):
     base = getSampleStyleSheet()
-    body_size = 7.0 if thermal else 8.5
+    regular, bold = print_fonts()
+    body_size = 7.0 if thermal else 9.0
     if narrow:
         body_size = 6.3
     body = ParagraphStyle(
-        "ReceiptBody", parent=base["BodyText"], fontName="Helvetica",
+        "ReceiptBody", parent=base["BodyText"], fontName=regular,
         fontSize=body_size, leading=body_size * 1.35, textColor=INK,
     )
     small = ParagraphStyle(
@@ -83,7 +85,7 @@ def _thermal_height(document, width):
     lines = max(1, document.lines.count())
     payments = max(1, document.payments.count())
     width_factor = 1.28 if width <= 58 * mm else 1.0
-    estimated_mm = 112 + lines * 13 * width_factor + payments * 8 + (16 if document.note else 0)
+    estimated_mm = 162 + lines * 13 * width_factor + payments * 8 + (16 if document.note else 0)
     return max(160 * mm, min(900 * mm, estimated_mm * mm))
 
 
@@ -112,6 +114,7 @@ def render_receipt_pdf(document, format_name="a4"):
     else:
         raise ValueError("Unsupported receipt PDF format.")
 
+    token, verify_url = new_file_url()
     output = io.BytesIO()
     pdf = SimpleDocTemplate(
         output, pagesize=page_size, leftMargin=left, rightMargin=right,
@@ -121,12 +124,12 @@ def render_receipt_pdf(document, format_name="a4"):
     body, small, right_style, center = _styles(thermal, narrow)
     story = []
 
-    logo = _logo(15 * mm if not thermal else 10 * mm, 15 * mm if not thermal else 10 * mm)
-    company_name = Paragraph(f"<b>{_text(company.name)}</b><br/><font color='#47645E'>{_text(_business_contacts(company))}</font>", body)
+    logo = _logo(43 * mm if not thermal else 39 * mm, 15 * mm if not thermal else 13 * mm)
+    company_name = Paragraph(f"<b>{_text(company.name)}</b><br/><font color='#526076'>{_text(_business_contacts(company))}</font>", body)
     receipt_title = Paragraph(
-        f"<font color='#07594F'><b>{_text(document.get_kind_display().upper())}</b></font><br/>"
+        f"<font color='#203B61'><b>{_text(document.get_kind_display().upper())}</b></font><br/>"
         f"<b>{_text(document.reference)}</b><br/>"
-        f"<font color='#47645E'>{_text(timezone.localtime(document.created_at).strftime('%d %B %Y, %H:%M'))}</font>",
+        f"<font color='#526076'>{_text(timezone.localtime(document.created_at).strftime('%d %B %Y, %H:%M'))}</font>",
         right_style if not thermal else center,
     )
     if thermal:
@@ -141,7 +144,7 @@ def render_receipt_pdf(document, format_name="a4"):
         ]))
     else:
         brand = [logo, company_name] if logo else [company_name]
-        brand_table = Table([brand], colWidths=([18 * mm, page_width * .42] if logo else [page_width * .48]))
+        brand_table = Table([brand], colWidths=([45 * mm, page_width * .30] if logo else [page_width * .48]))
         brand_table.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
         header = Table([[brand_table, receipt_title]], colWidths=[page_width * .62, page_width * .38])
         header.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("ALIGN", (1, 0), (1, 0), "RIGHT")]))
@@ -163,17 +166,17 @@ def render_receipt_pdf(document, format_name="a4"):
     elif document.kind == "inventory_writeoff":
         party_name = "Internal inventory record"
 
-    location_text = f"<b>{_text(document.branch.name)}</b><br/><font color='#47645E'>{_text(_location(document, company))}</font>"
+    location_text = f"<b>{_text(document.branch.name)}</b><br/><font color='#526076'>{_text(_location(document, company))}</font>"
     party_text = f"<b>{_text(party_name)}</b>"
     if party_phone:
-        party_text += f"<br/><font color='#47645E'>{_text(party_phone)}</font>"
+        party_text += f"<br/><font color='#526076'>{_text(party_phone)}</font>"
     meta = [
-        [Paragraph("<font color='#47645E'>LOCATION</font>", small), Paragraph(f"<font color='#47645E'>{party_label}</font>", small)],
+        [Paragraph("<font color='#526076'>LOCATION</font>", small), Paragraph(f"<font color='#526076'>{party_label}</font>", small)],
         [Paragraph(location_text, body), Paragraph(party_text, body)],
     ]
     if company.receipt_show_staff and not thermal:
         staff = document.created_by.get_full_name() or document.created_by.username
-        meta[0].append(Paragraph("<font color='#47645E'>RECORDED BY</font>", small))
+        meta[0].append(Paragraph("<font color='#526076'>RECORDED BY</font>", small))
         meta[1].append(Paragraph(f"<b>{_text(staff)}</b>", body))
     meta_cols = 2 if len(meta[0]) == 2 else 3
     meta_table = Table(meta, colWidths=[page_width / meta_cols] * meta_cols)
@@ -187,16 +190,16 @@ def render_receipt_pdf(document, format_name="a4"):
     if company.receipt_show_staff and thermal:
         staff = document.created_by.get_full_name() or document.created_by.username
         story.append(Spacer(1, 1.5 * mm))
-        story.append(Paragraph(f"<font color='#47645E'>Recorded by</font> <b>{_text(staff)}</b>", small))
+        story.append(Paragraph(f"<font color='#526076'>Recorded by</font> <b>{_text(staff)}</b>", small))
     if document.document_date:
         story.append(Spacer(1, 1.5 * mm))
-        story.append(Paragraph(f"<font color='#47645E'>Business / invoice date</font> <b>{_text(document.document_date.strftime('%d %b %Y'))}</b>", body))
+        story.append(Paragraph(f"<font color='#526076'>Business / invoice date</font> <b>{_text(document.document_date.strftime('%d %b %Y'))}</b>", body))
     if document.external_reference:
         story.append(Spacer(1, 1.5 * mm))
-        story.append(Paragraph(f"<font color='#47645E'>Supplier reference</font> <b>{_text(document.external_reference)}</b>", body))
+        story.append(Paragraph(f"<font color='#526076'>Supplier reference</font> <b>{_text(document.external_reference)}</b>", body))
     if document.due_date:
         story.append(Spacer(1, 1.5 * mm))
-        story.append(Paragraph(f"<font color='#47645E'>Due date</font> <b>{_text(document.due_date.strftime('%d %b %Y'))}</b>", body))
+        story.append(Paragraph(f"<font color='#526076'>Due date</font> <b>{_text(document.due_date.strftime('%d %b %Y'))}</b>", body))
     story.append(Spacer(1, 3 * mm))
 
     line_rows = []
@@ -207,7 +210,7 @@ def render_receipt_pdf(document, format_name="a4"):
             Paragraph("<b>TOTAL</b>", right_style),
         ])
         for line in document.lines.all():
-            item = f"<b>{_text(line.description)}</b><br/><font color='#47645E'>{_text(_mode(line.mode))} @ {line.unit_price}</font>"
+            item = f"<b>{_text(line.description)}</b><br/><font color='#526076'>{_text(_mode(line.mode))} @ {line.unit_price}</font>"
             qty = f"{line.quantity}" + (f" x {line.factor}" if line.factor > 1 else "")
             line_rows.append([
                 Paragraph(item, small),
@@ -239,6 +242,7 @@ def render_receipt_pdf(document, format_name="a4"):
     line_table = Table(line_rows, colWidths=widths, repeatRows=1)
     line_table.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), SOFT),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#F7F9FC")]),
         ("TEXTCOLOR", (0, 0), (-1, 0), INK),
         ("LINEBELOW", (0, 0), (-1, 0), .8, INK),
         ("LINEBELOW", (0, 1), (-1, -1), .25, LINE),
@@ -305,6 +309,8 @@ def render_receipt_pdf(document, format_name="a4"):
     total_rows = [[Paragraph(_text(label), small), Paragraph(f"<b>{_text(value)}</b>", right_style)] for label, value in totals]
     totals_table = Table(total_rows, colWidths=[page_width * .6, page_width * .4])
     totals_table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), SOFT),
+        ("LINEABOVE", (0, 0), (-1, 0), 1, TEAL),
         ("LINEBELOW", (0, 0), (-1, -1), .25, LINE),
         ("LEFTPADDING", (0, 0), (-1, -1), 0),
         ("RIGHTPADDING", (0, 0), (-1, -1), 0),
@@ -322,12 +328,19 @@ def render_receipt_pdf(document, format_name="a4"):
     footer = (
         f"<b>{_text(company.receipt_footer)}</b><br/>"
         f"{_text(company.name)} - {_text(_business_contacts(company))}<br/>"
-        f"<font color='#47645E'>Original transaction reference: {_text(document.reference)}</font>"
+        f"<font color='#526076'>Original transaction reference: {_text(document.reference)}</font>"
     )
     story.append(Paragraph(footer, center))
+    from reportlab.platypus import KeepTogether
+    qr_size = 29 * mm if thermal else 32 * mm
+    qr = Image(io.BytesIO(qr_png(verify_url)), width=qr_size, height=qr_size)
+    qr.hAlign = "CENTER"
+    story.append(KeepTogether([Spacer(1, 3 * mm), qr, Paragraph("<b>Scan to verify this document</b>", center)]))
     pdf.build(story)
+    register_file(token, output.getvalue(), "pdf", document)
 
     response = HttpResponse(output.getvalue(), content_type="application/pdf")
     response["Content-Disposition"] = f'inline; filename="{document.reference}-{format_name}.pdf"'
     response["Cache-Control"] = "private, no-store"
+    response["X-Document-Verification"] = verify_url
     return response
