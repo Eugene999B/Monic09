@@ -5,9 +5,9 @@
 {% block content %}
 <section class="executive-hero">
   <div class="executive-hero-copy">
-    <div class="mo9-dashboard-mode">{% if company.online_payments_enabled %}ONLINE COMMERCE{% else %}MANUAL BUSINESS MODE{% endif %}</div>
+    <div class="mo9-dashboard-mode">{% if company.online_payments_enabled %}ONLINE COMMERCE{% else %}BUSINESS WORKSPACE{% endif %}</div>
     <p class="eyebrow">TODAY</p>
-    <h2>Good day, {{ request.user.first_name|default:request.user.username }}.</h2>
+    <h2>Welcome, {{ request.user.first_name|default:request.user.username }}.</h2>
     <p>{{ today|date:"l, j F Y" }} · {{ current_branch.name }}</p>
     
   </div>
@@ -17,14 +17,14 @@
 {% if perms.core.operate_sales or perms.core.manage_company %}<div class="mo9-dashboard-actions">{% if perms.core.operate_sales %}<a href="/sales/new/"><span>01 / SALES</span><strong>New sale</strong><small>Open counter →</small></a>{% endif %}<a href="/online-orders/"><span>02 / ORDERS</span><strong>Order desk <b>{{ online_order_attention }}</b></strong><small>Review orders →</small></a>{% if perms.core.operate_inventory %}<a href="/inventory/"><span>03 / STOCK</span><strong>Inventory</strong><small>Check stock →</small></a>{% endif %}</div>{% endif %}
 <div class="executive-kpis" aria-label="Today's operating performance">
   <article class="primary"><small>Net sales today</small><strong><span>{{ company.currency }}</span> {{ revenue|floatformat:2 }}</strong><p>{{ sales_count }} sale{{ sales_count|pluralize }} · gross {{ gross_sales|floatformat:2 }} · returns {{ returns_value|floatformat:2 }}</p></article>
-  <article class="success"><small>Customer money received</small><strong><span>{{ company.currency }}</span> {{ customer_inflow|floatformat:2 }}</strong><p>Sales + debt collections received today</p></article>
+  <article class="success"><small>Customer money received</small><strong><span>{{ company.currency }}</span> {{ customer_inflow|floatformat:2 }}</strong><p>Sales and collections</p></article>
   <article class="{% if debt_overview.overdue %}danger{% endif %}"><small>Customer receivables</small><strong><span>{{ company.currency }}</span> {{ debt|floatformat:2 }}</strong><p>{{ debt_overview.customers_owing }} account{{ debt_overview.customers_owing|pluralize }} · {{ company.currency }} {{ debt_overview.overdue|floatformat:2 }} overdue</p></article>
   <article class="{% if creditor_overview.overdue %}warning{% endif %}"><small>Supplier payables</small><strong><span>{{ company.currency }}</span> {{ payables|floatformat:2 }}</strong><p>{{ creditor_overview.creditors_owing }} creditor{{ creditor_overview.creditors_owing|pluralize }} · {{ company.currency }} {{ creditor_overview.overdue|floatformat:2 }} overdue</p></article>
   <article><small>Inventory at cost</small><strong><span>{{ company.currency }}</span> {{ inventory_value|floatformat:2 }}</strong><p>{{ low_count }} item{{ low_count|pluralize }} need stock attention · {{ stock_health }}% healthy</p></article>
-  <article><small>Expenses today</small><strong><span>{{ company.currency }}</span> {{ expenses|floatformat:2 }}</strong><p>Accounting expenses after approved reversals</p></article>
+  <article><small>Expenses today</small><strong><span>{{ company.currency }}</span> {{ expenses|floatformat:2 }}</strong><p>After approved reversals</p></article>
 </div>
 
-<section class="panel"><div class="section-heading"><div><p class="eyebrow">TRADING DIRECTION</p><h2>Seven days in context</h2><p class="muted">Net sales after returns, compared with the preceding seven days.</p></div></div><div class="metric-grid"><article class="metric-card"><small>Last seven days</small><strong>{{ company.currency }} {{ week_total|floatformat:2 }}</strong></article><article class="metric-card"><small>Previous seven days</small><strong>{{ company.currency }} {{ previous_week_total|floatformat:2 }}</strong></article><article class="metric-card"><small>Change</small><strong>{{ company.currency }} {{ week_change|floatformat:2 }}</strong><small>{% if week_change_percent != None %}{{ week_change_percent|floatformat:1 }}%{% else %}No prior sales baseline{% endif %}</small></article></div></section>
+<section class="panel"><div class="section-heading"><div><p class="eyebrow">TRADING DIRECTION</p><h2>Sales trend</h2><p class="muted">Net sales after returns.</p></div></div><div class="metric-grid"><article class="metric-card"><small>Last seven days</small><strong>{{ company.currency }} {{ week_total|floatformat:2 }}</strong></article><article class="metric-card"><small>Previous seven days</small><strong>{{ company.currency }} {{ previous_week_total|floatformat:2 }}</strong></article><article class="metric-card"><small>Change</small><strong>{{ company.currency }} {{ week_change|floatformat:2 }}</strong><small>{% if week_change_percent != None %}{{ week_change_percent|floatformat:1 }}%{% else %}No prior sales baseline{% endif %}</small></article></div></section>
 
 <div class="executive-quick-actions">
   {% if perms.core.operate_sales %}<a href="/sales/new/"><span>＋</span><div><strong>New sale</strong><small>Sell & issue receipt</small></div></a>{% endif %}
@@ -34,7 +34,7 @@
 </div>
 
 {% if needs_setup %}
-<section class="panel setup-panel"><div class="section-heading"><div><p class="eyebrow">GET YOUR BRANCH READY</p><h2>Complete the operating foundation.</h2></div><span class="pill">{{ setup_complete }} of 3 ready</span></div>
+<section class="panel setup-panel"><div class="section-heading"><div><p class="eyebrow">GET YOUR BRANCH READY</p><h2>Get started</h2></div><span class="pill">{{ setup_complete }} of 3 ready</span></div>
 <div class="setup-steps">
   <div class="setup-step"><span class="step-number">{% if has_products %}✓{% else %}1{% endif %}</span><div><strong>Build your product catalog</strong><p>Set SKUs, pack sizes and selling prices.</p>{% if perms.core.add_product %}<a class="text-link" href="/products/new/">Add a product →</a>{% endif %}</div></div>
   <div class="setup-step"><span class="step-number">{% if has_stock %}✓{% else %}2{% endif %}</span><div><strong>Record stock on hand</strong><p>Purchase or receive opening balances.</p>{% if perms.core.operate_inventory %}<a class="text-link" href="/purchasing/">Receive stock →</a>{% endif %}</div></div>

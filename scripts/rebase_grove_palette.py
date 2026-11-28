@@ -19,7 +19,7 @@ def rebase(match):
     return "#"+"".join(f"{round(c*255):02x}" for c in rgb)+alpha
 def apply_palette():
     for path in (ROOT/"static").rglob("*.css"):
-        if path.name=="mo9-simple.css":
+        if path.name in {"mo9-simple.css", "mo9-workspace-refresh.css", "mo9-theme.css", "mo9-verify.css"}:
             continue
         original=path.read_text(encoding="utf-8")
         updated=PATTERN.sub(rebase,original)

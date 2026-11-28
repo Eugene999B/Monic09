@@ -1,0 +1,28 @@
+/* Quiet, compact business UI. No changes to operational permissions. */
+html[data-theme] body[data-session-zone=staff]{font:400 14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif!important}
+html[data-theme=light] body[data-session-zone=staff]{background:#edf1f8!important}
+html[data-theme=light] body[data-session-zone=staff] .sidebar{background:#e3eaf5!important;border-color:#ced9e9!important}
+html[data-theme] body[data-session-zone=staff] .sidebar nav a{font-size:13px!important;font-weight:600!important;border-radius:8px!important;min-height:37px;line-height:1.25}
+html[data-theme] body[data-session-zone=staff] .page-heading{padding:14px 0!important;background:transparent!important;border:0!important;margin-bottom:16px!important}
+html[data-theme] body[data-session-zone=staff] .page-heading h1{font:750 clamp(24px,2.7vw,35px)/1.15 system-ui,sans-serif!important;letter-spacing:-.045em!important}
+html[data-theme] body[data-session-zone=staff] :is(.panel h2,.section-heading h2){font:700 clamp(17px,2vw,22px)/1.25 system-ui,sans-serif!important;letter-spacing:-.025em!important}
+html[data-theme] body[data-session-zone=staff] :is(.panel,.metric-card,.settings-card){border-radius:13px!important;border-color:var(--theme-line)!important}
+html[data-theme=light] body[data-session-zone=staff] .executive-hero{background:#dce7fb!important;border-color:#cbd8ed!important}
+html[data-theme] body[data-session-zone=staff] .executive-hero h2{font:750 clamp(25px,3vw,38px)/1.15 system-ui,sans-serif!important;letter-spacing:-.045em!important}
+html[data-theme] body[data-session-zone=staff] .mo9-dashboard-actions a{border:1px solid var(--theme-line);background:var(--theme-surface)!important;color:var(--theme-text)!important}
+html[data-theme] body[data-session-zone=staff] .mo9-dashboard-actions a strong{color:var(--theme-text)!important}
+html[data-theme] body[data-session-zone=staff] .mo9-dashboard-actions a small{color:var(--theme-muted)!important}
+html[data-theme] body.simple-staff-login .simple-login-card{border-radius:16px!important;padding:clamp(22px,5vw,36px)!important}
+html[data-theme=light] body.simple-staff-login{background:#e4ebf8!important}
+html[data-theme] body.simple-staff-login .simple-login-card h1{font:750 30px/1.15 system-ui,sans-serif!important;letter-spacing:-.04em!important}
+.mo9-export-intro{padding:24px;border-radius:15px;background:var(--theme-raised);color:var(--theme-text);margin-bottom:15px}.mo9-export-intro h2{font:750 clamp(22px,3vw,30px)/1.2 system-ui,sans-serif;letter-spacing:-.035em;margin:4px 0}.mo9-export-intro p{margin:5px 0 0;color:var(--theme-muted)}
+.mo9-export-builder{padding:22px!important}.mo9-export-formats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}.mo9-export-formats button{display:grid;text-align:left;gap:7px;padding:18px;background:var(--theme-surface);border:1px solid var(--theme-line);border-radius:12px;color:var(--theme-text);cursor:pointer;min-width:0}.mo9-export-formats button:hover{border-color:var(--theme-link)}.mo9-export-formats button span{font-size:12px;font-weight:800;color:var(--theme-link);background:var(--theme-raised);padding:7px 10px;border-radius:7px;justify-self:start}.mo9-export-formats button strong{font-size:15px}.mo9-export-formats button small{color:var(--theme-muted)}
+html[data-theme] .document-receipt{background:#fff!important;color:#182b46!important;border:1px solid #d7dfea!important;border-radius:10px!important;max-width:960px;margin:20px auto!important;padding:clamp(14px,3vw,36px)!important}
+html[data-theme] .document-receipt :is(h2,h3,strong,td,th,p,span,small){color:#182b46!important}
+html[data-theme] .document-receipt :is(.receipt-meta,.receipt-business-bar){background:#edf1f8!important;border-color:#d7dfea!important;border-radius:8px;padding:12px!important}
+html[data-theme] .document-receipt .receipt-table th{background:#203b61!important;color:#fff!important}
+html[data-theme] .document-receipt .receipt-table td{background:#fff!important;color:#182b46!important}
+html[data-theme] .document-receipt .receipt-totals .grand-total{background:#edf1f8!important;border-radius:8px;padding:10px!important}
+.mo9-receipt-verification{display:flex;align-items:center;gap:16px;justify-content:center;border-top:1px solid #d7dfea;padding:16px 0;margin-top:20px;color:#182b46;background:#fff}.mo9-receipt-verification img{width:112px;height:112px;object-fit:contain}.mo9-receipt-verification div{display:grid;gap:5px;max-width:240px}.mo9-receipt-verification a{color:#264ab8!important}
+@media(max-width:800px){.mo9-export-formats{grid-template-columns:repeat(2,minmax(0,1fr))}.mo9-export-formats button{padding:13px}.mo9-export-builder{padding:15px!important}.mo9-export-intro{padding:17px}.mo9-receipt-verification{gap:8px}.mo9-receipt-verification img{width:96px;height:96px}}
+@media print{.document-receipt{border:0!important;box-shadow:none!important;margin:0!important}.mo9-receipt-verification{break-inside:avoid}.mo9-receipt-verification img{width:28mm;height:28mm}}

@@ -24,7 +24,7 @@
   </div>
   {% if doc.due_date %}<p><strong>Payment due:</strong> {{ doc.due_date|date:"d M Y" }}{% if outstanding %} · Remaining balance is tracked in Customer Debts.{% endif %}</p>{% endif %}
   {% if doc.paystack_verified_reference %}<a class="sale-details-link" href="{% url 'pos_momo_payment' doc.paystack_verified_reference %}">View verified Paystack transaction and approval history →</a>{% elif doc.online_order_pk %}<a class="sale-details-link" href="/online-orders/{{ doc.online_order_pk }}/">View original online order and payment attempts →</a>{% endif %}
-  <p class="hint">This is a posted sale receipt. Pending or declined Mobile Money prompts are listed separately in <a href="{% url 'pos_momo_payments' %}">payment requests</a>, and do not count as completed sales.</p>
+  <p class="hint">Pending or declined Mobile Money requests appear in <a href="{% url 'pos_momo_payments' %}">payment requests</a>.</p>
 </section>
 <section class="panel"><h2>Receipt delivery</h2>{% include "_receipt_channels.html" with row=doc %}</section>{% endif %}
 <article class="panel receipt document-receipt">
