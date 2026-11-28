@@ -13,7 +13,7 @@ class SmsCenterTests(Fixtures,TestCase):
         response = self.client.post("/login/", {"username":self.user.username,"password":"test-password-long-enough"})
         self.assertEqual(response.status_code,302)
 
-    def test_manual_review_returns_json_and_saves_draft(self):
+    def test_manual_review_returns_json_and_blocks_unconfigured_sms(self):
         payload={"action":"preview_compose","key":str(uuid.uuid4()),"target":"manual","channel":"sms","body":"Isolated verification","phone":"0240000002"}
         preview=self.client.post("/communications/",payload,HTTP_ACCEPT="application/json")
         self.assertEqual(preview.status_code,200,preview.content)
@@ -22,9 +22,11 @@ class SmsCenterTests(Fixtures,TestCase):
         self.assertFalse(Message.objects.filter(recipient="+233240000002").exists())
         payload.update(action="send_compose",review_token=preview.json()["token"],review_confirm="yes")
         response=self.client.post("/communications/",payload)
-        self.assertEqual(response.status_code,302,response.content)
-        self.assertEqual(Message.objects.get(recipient="+233240000002").status,"draft")
+        self.assertEqual(response.status_code,200,response.content)
+        self.assertContains(response,"SMS is disabled")
+        self.assertFalse(Message.objects.filter(recipient="+233240000002").exists())
 
+    @override_settings(SMS_ENABLED=True)
     def test_staff_and_history_surfaces(self):
         self.user.access.recovery_phone = "+233240000001"
         self.user.access.save(update_fields=["recovery_phone"])
@@ -34,7 +36,9 @@ class SmsCenterTests(Fixtures,TestCase):
         preview=self.client.post("/communications/",payload)
         self.assertEqual(preview.status_code,200,preview.content)
         payload.update(action="send_compose", review_token=preview.json()["token"], review_confirm="yes")
-        response=self.client.post("/communications/",payload)
+        from unittest.mock import patch
+        with patch("core.sms.service.validate_config"), patch("core.sms.service.send_messages_now", side_effect=lambda user,branch,ids: list(Message.objects.filter(pk__in=ids))):
+            response=self.client.post("/communications/",payload)
         self.assertEqual(response.status_code,302)
         item=Message.objects.get(branch=self.branch,recipient="+233240000001")
         self.client.post("/communications/",{"action":"delete","id":item.pk})

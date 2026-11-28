@@ -2038,6 +2038,11 @@ def communications(request, branch):
 
     from .whatsapp_delivery import configuration_error, queue_whatsapp
     whatsapp_cloud_ready = not configuration_error()
+    sms_config_error = ""
+    try:
+        validate_config(settings.SMS_PROVIDER)
+    except ValidationError as exc:
+        sms_config_error = problem(exc)
     redirect_suffix = ""
     can_manage = request.user.is_superuser or request.user.has_perm("core.manage_company")
     staff_directory = Access.objects.filter(user__is_active=True, branches=branch).exclude(recovery_phone="").select_related("user").order_by("user__username").distinct() if can_manage else Access.objects.none()
@@ -2197,7 +2202,7 @@ def communications(request, branch):
                 if action == "preview_compose":
                     if channel == "sms":
                         s.permit(request.user, branch, "send_messages")
-                    return JsonResponse({"count": len(recipients), "segments": segments, "credits": segments * len(recipients), "recipients": [{"name": label, "phone": phone} for _, phone, label in recipients], "token": signing.dumps(reviewed, salt="mo9-comms-review-v1")})
+                    return JsonResponse({"count": len(recipients), "segments": segments, "credits": segments * len(recipients), "recipients": [{"name": label, "phone": phone} for _, phone, label in recipients], "sms_ready": not sms_config_error, "sms_config_error": sms_config_error, "token": signing.dumps(reviewed, salt="mo9-comms-review-v1")})
                 token = request.POST.get("review_token", "")
                 if token:
                     try:
@@ -2208,6 +2213,9 @@ def communications(request, branch):
                         raise ValidationError("Recipients or message changed. Review again.")
                 elif target == "staff":
                     raise ValidationError("Review staff messages before sending.")
+                if channel == "sms":
+                    s.permit(request.user, branch, "send_messages")
+                    validate_config(settings.SMS_PROVIDER)
                 prepared = []
                 for index, (party, phone, label) in enumerate(recipients):
                     item = create_direct_draft(
@@ -2227,17 +2235,15 @@ def communications(request, branch):
                     prepared.append(item)
 
                 if channel == "sms":
-                    try:
-                        validate_config(settings.SMS_PROVIDER)
-                    except ValidationError:
-                        messages.warning(request, "SMS provider is not configured. Messages saved as drafts; nothing was sent.")
-                        return redirect("/communications/?view=history")
                     sent = send_messages_now(
                         request.user,
                         branch,
                         [item.pk for item in prepared],
                     )
-                    accepted = sum(1 for item in sent if item.status in {"accepted", "delivered", "simulated"})
+                    accepted = sum(1 for item in sent if item.status in {"accepted", "delivered"})
+                    simulated = sum(1 for item in sent if item.status == "simulated")
+                    if simulated:
+                        messages.info(request, f"{simulated} SMS test submission(s) simulated. No live SMS sent.")
                     failed = sum(1 for item in sent if item.status in {"failed", "undelivered", "expired"})
                     unknown = sum(1 for item in sent if item.status == "unknown")
                     if accepted:
@@ -2326,13 +2332,9 @@ def communications(request, branch):
         .exclude(phone="")
         .order_by("name", "pk")
     )
-    try:
-        validate_config(settings.SMS_PROVIDER)
-        sms_ready = True
-    except ValidationError:
-        sms_ready = False
     return render(request, "communications.html", {
-        "sms_ready": sms_ready,
+        "sms_ready": not sms_config_error,
+        "sms_config_error": sms_config_error,
         "title": "SMS Center",
         "staff_directory": staff_directory,
         "can_manage_sms": can_manage,

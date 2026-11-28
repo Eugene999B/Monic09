@@ -2,7 +2,8 @@
 {% block head %}<script defer src="{% static 'communications.js' %}"></script>{% endblock %}
 {% block content %}
 <div class="mo9-sms-center sms-studio">
-<header class="sms-studio-hero"><div><p class="eyebrow">COMMUNICATIONS / {{ current_branch.name }}</p><h2>Staff &amp; Customer SMS Center</h2><p>Send a message in three simple steps.</p></div><span class="sms-provider-state">{% if sms_ready %}{% if sms_sandbox %}Test mode{% else %}Provider connected{% endif %}{% else %}SMS offline · drafts only{% endif %}</span></header>
+<header class="sms-studio-hero"><div><p class="eyebrow">COMMUNICATIONS / {{ current_branch.name }}</p><h2>Staff &amp; Customer SMS Center</h2><p>Send a message in three simple steps.</p></div><span class="sms-provider-state">{% if sms_ready %}{% if sms_sandbox %}Test mode{% else %}Provider connected{% endif %}{% else %}SMS unavailable{% endif %}</span></header>
+{% if not sms_ready %}<p class="notice warning" role="status">{{ sms_config_error }} SMS sending is unavailable until configuration is corrected.</p>{% endif %}
 <nav class="sms-studio-tabs" aria-label="Communication views"><button type="button" data-sms-view="compose" aria-pressed="true">Compose message</button><button type="button" data-sms-view="history" aria-pressed="false">Delivery history</button><button type="button" data-sms-view="tools" aria-pressed="false">Automation &amp; tools</button></nav>
 {% if whatsapp_launch %}<div class="panel"><strong>WhatsApp chat prepared</strong> <a class="button" href="{{ whatsapp_launch.whatsapp_url }}" target="_blank" rel="noopener">Open WhatsApp</a></div>{% endif %}
 {% if whatsapp_batch %}<div class="panel"><strong>{{ whatsapp_batch|length }} chats prepared.</strong> Open each from delivery history.</div>{% endif %}
