@@ -13,6 +13,18 @@ class SmsCenterTests(Fixtures,TestCase):
         response = self.client.post("/login/", {"username":self.user.username,"password":"test-password-long-enough"})
         self.assertEqual(response.status_code,302)
 
+    def test_manual_review_returns_json_and_saves_draft(self):
+        payload={"action":"preview_compose","key":str(uuid.uuid4()),"target":"manual","channel":"sms","body":"Isolated verification","phone":"0240000002"}
+        preview=self.client.post("/communications/",payload,HTTP_ACCEPT="application/json")
+        self.assertEqual(preview.status_code,200,preview.content)
+        self.assertEqual(preview.json()["count"],1)
+        self.assertEqual(preview.json()["segments"],1)
+        self.assertFalse(Message.objects.filter(recipient="+233240000002").exists())
+        payload.update(action="send_compose",review_token=preview.json()["token"],review_confirm="yes")
+        response=self.client.post("/communications/",payload)
+        self.assertEqual(response.status_code,302,response.content)
+        self.assertEqual(Message.objects.get(recipient="+233240000002").status,"draft")
+
     def test_staff_and_history_surfaces(self):
         self.user.access.recovery_phone = "+233240000001"
         self.user.access.save(update_fields=["recovery_phone"])

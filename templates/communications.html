@@ -9,7 +9,7 @@
 <section class="sms-studio-grid" data-sms-view-panel="compose">
 <div class="panel sms-studio-card">
 <ol class="sms-steps" aria-label="Message steps"><li data-sms-step-indicator="1" aria-current="step"><span>1</span> Recipients</li><li data-sms-step-indicator="2"><span>2</span> Message</li><li data-sms-step-indicator="3"><span>3</span> Review</li></ol>
-<form method="post" id="comms-compose" data-sms-ready="{{ sms_ready|yesno:'true,false' }}" data-sms-sandbox="{{ sms_sandbox|yesno:'true,false' }}" data-whatsapp-cloud="{{ whatsapp_cloud_ready|yesno:'true,false' }}">
+<form method="post" action="{% url 'communications' %}" id="comms-compose" data-sms-ready="{{ sms_ready|yesno:'true,false' }}" data-sms-sandbox="{{ sms_sandbox|yesno:'true,false' }}" data-whatsapp-cloud="{{ whatsapp_cloud_ready|yesno:'true,false' }}">
 {% csrf_token %}<input type="hidden" name="action" value="send_compose"><input type="hidden" name="key" value="{{ key }}"><input type="hidden" name="target" value="selected"><input type="hidden" name="channel" value="sms"><input type="hidden" name="review_token" value="">
 <p class="notice error" id="sms-form-error" role="alert" hidden></p>
 <section data-sms-step="1"><h3>Who are you messaging?</h3><p class="muted">Select an audience from this business location.</p><div class="sms-option-grid" role="group" aria-label="Recipient type"><button type="button" data-target="selected" aria-pressed="true">Customers</button>{% if can_manage_sms %}<button type="button" data-target="staff" aria-pressed="false">Staff</button>{% endif %}<button type="button" data-target="manual" aria-pressed="false">Enter a number</button></div>
