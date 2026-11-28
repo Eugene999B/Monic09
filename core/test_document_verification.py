@@ -45,3 +45,13 @@ class VerificationTests(TestCase):
                 self.assertIn("Document verification",book.sheetnames)
             if fmt=="csv":
                 self.assertIn(str(issued.pk),response["Content-Disposition"])
+
+    def test_thermal_paper_width_and_single_page(self):
+        import re
+        for fmt, width in (("thermal80",80),("thermal58",58)):
+            result=render_receipt_pdf(self.doc,fmt)
+            match=re.search(rb"/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]",result.content)
+            self.assertIsNotNone(match)
+            self.assertAlmostEqual(float(match.group(1))*25.4/72,width,places=2)
+            self.assertEqual(len(re.findall(rb"/Type\s*/Page\b",result.content)),1)
+            self.assertLess(float(match.group(2))*25.4/72,220)

@@ -91,6 +91,9 @@ def _thermal_height(document, width):
 
 def render_receipt_pdf(document, format_name="a4"):
     company = Company.objects.first() or Company()
+    if format_name in {"thermal80", "thermal58"}:
+        from .thermal_receipt import render_thermal_receipt
+        return render_thermal_receipt(document, company, format_name)
     thermal = format_name in {"thermal80", "thermal58"}
     narrow = format_name == "thermal58"
 
