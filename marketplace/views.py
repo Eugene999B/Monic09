@@ -286,6 +286,9 @@ def market(request, category_slug=None):
                          if slugify(name) == category_slug), None)
         if category is None:
             raise Http404("This catalogue category is not available.")
+    kind = request.GET.get("kind", "")
+    if kind not in ("retail", "wholesale"):
+        kind = ""
     sort = request.GET.get("sort", "featured")
     in_stock = request.GET.get("stock") == "available"
     featured_only = request.GET.get("featured") == "1"
@@ -356,6 +359,8 @@ def market(request, category_slug=None):
             )
     if category:
         rows = rows.filter(product__category=category)
+    if kind:
+        rows = rows.filter(price_source__startswith=kind + "_")
     if featured_only:
         rows = rows.filter(featured=True)
     if price_min is not None:
@@ -399,10 +404,15 @@ def market(request, category_slug=None):
         Product.objects.filter(market_listing__enabled=True, active=True)
         .exclude(category="").values_list("category", flat=True).distinct().order_by("category")
     )
+    from urllib.parse import urlencode
+    filters = {"q": query, "category": category, "kind": kind, "sort": sort, "stock": "available" if in_stock else "", "featured": "1" if featured_only else "", "min_price": price_min_raw, "max_price": price_max_raw}
+    pagination_query = urlencode({k: val for k, val in filters.items() if val})
+    category_query = urlencode({k: val for k, val in filters.items() if val and k != "category"})
     return render(request, "marketplace/market.html", _market_context(
         request, title="MO9 Market", listings=listings, q=query,
         selected_category=category, categories=categories,
-        selected_sort=sort, in_stock=in_stock, featured_only=featured_only,
+        selected_sort=sort, selected_kind=kind, in_stock=in_stock, featured_only=featured_only,
+        pagination_query=pagination_query, category_query=category_query,
         price_min=price_min_raw, price_max=price_max_raw,
         visible_price_low=price_range["low"],
         visible_price_high=price_range["high"],

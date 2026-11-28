@@ -1,27 +1,48 @@
-{% extends "marketplace/base.html" %}{% load static %}{% block after_styles %}<link rel="stylesheet" href="{% static 'marketplace/market-discover.css' %}">{% endblock %}{% block content %}
-<section class="shop-catalog">
-<div class="mo9-shop-mode-banner"><span>{% if online_payments_enabled %}Online shopping{% else %}Order directly with our team{% endif %}</span><p>{% if online_payments_enabled %}Choose products and available checkout options.{% else %}Send your order request. We will contact you to confirm it.{% endif %}</p><a href="/market/cart/">Your cart →</a></div>
-{% if categories %}<nav class="shop-category-strip" aria-label="Product categories"><a href="/market/{% if q %}?q={{ q|urlencode }}{% endif %}" class="{% if not selected_category %}active{% endif %}">All</a>{% for category in categories %}<a href="{% if q %}/market/?category={{ category|urlencode }}&amp;q={{ q|urlencode }}{% else %}/market/categories/{{ category|slugify }}/{% endif %}" class="{% if selected_category == category %}active{% endif %}">{{ category }}</a>{% endfor %}</nav>{% endif %}
-
-
-<header class="shop-catalog-head">
-<div><p>SHOP</p><h1>{% if selected_category %}{{ selected_category }}{% elif q %}Search results{% else %}All products{% endif %}</h1><span>{{ listings|length }} item{{ listings|length|pluralize }}{% if q %} for “{{ q }}”{% endif %}</span></div>
-<form method="get" class="shop-catalog-filters">{% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}{% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
-<label class="shop-sort"><span>Sort products</span><select name="sort" onchange="this.form.submit()"><option value="featured" {% if selected_sort == 'featured' %}selected{% endif %}>Recommended</option><option value="price_low" {% if selected_sort == 'price_low' %}selected{% endif %}>Price: low to high</option><option value="price_high" {% if selected_sort == 'price_high' %}selected{% endif %}>Price: high to low</option><option value="name" {% if selected_sort == 'name' %}selected{% endif %}>Product name</option></select></label>
-</form>
-</header>
-
-{% if q or selected_category or in_stock or featured_only or price_min or price_max %}<div class="shop-active-filter"><span>Showing a filtered view</span><a href="/market/">Clear all ×</a></div>{% endif %}
-
-{% if listings %}
-<div id="market-products" class="market-grid commerce-product-grid shop-product-grid">{% for listing in listings %}{% include "marketplace/product_card.html" %}{% endfor %}</div>
-{% if page_obj.paginator.num_pages > 1 %}
-<nav class="shop-pagination" aria-label="Product pages">
-  {% if page_obj.has_previous %}<a href="?q={{ q|urlencode }}&category={{ selected_category|urlencode }}&sort={{ selected_sort }}{% if in_stock %}&stock=available{% endif %}{% if featured_only %}&featured=1{% endif %}{% if price_min %}&min_price={{ price_min }}{% endif %}{% if price_max %}&max_price={{ price_max }}{% endif %}&page={{ page_obj.previous_page_number }}">← Previous</a>{% else %}<span></span>{% endif %}
-  <p><strong>Page {{ page_obj.number }}</strong> of {{ page_obj.paginator.num_pages }}<small>{{ page_obj.paginator.count }} products in this view</small></p>
-  {% if page_obj.has_next %}<a href="?q={{ q|urlencode }}&category={{ selected_category|urlencode }}&sort={{ selected_sort }}{% if in_stock %}&stock=available{% endif %}{% if featured_only %}&featured=1{% endif %}{% if price_min %}&min_price={{ price_min }}{% endif %}{% if price_max %}&max_price={{ price_max }}{% endif %}&page={{ page_obj.next_page_number }}">Next →</a>{% else %}<span></span>{% endif %}
-</nav>
+{% extends "marketplace/base.html" %}{% load static %}{% block content %}
+<section class="mo-store-catalog" aria-label="Product catalogue">
+{% if not q and not selected_category and not selected_kind and not in_stock and not featured_only and not price_min and not price_max %}
+<div class="mo-store-hero">
+  <div class="mo-store-hero-copy">
+    <span class="mo-store-kicker">MONIC 09 / RETAIL &amp; WHOLESALE</span>
+    <h1>Everyday shopping.<br><em>Business buying.</em></h1>
+    <p>Find the products you need, whether you're shopping for yourself or sourcing stock for your business.</p>
+    <div class="mo-store-actions"><a class="mo-store-primary" href="#market-products">Browse products <span aria-hidden="true">↗</span></a><a class="mo-store-secondary" href="/wholesale/">Bulk order enquiry <span aria-hidden="true">→</span></a></div>
+    <div class="mo-store-note"><span aria-hidden="true">✓</span>{% if online_payments_enabled %}Choose from available payment options at checkout.{% else %}Order requests are confirmed by our team. No online payment required.{% endif %}</div>
+  </div>
+  <div class="mo-store-hero-art" aria-hidden="true">
+    <img src="{% static 'marketplace/mo9-market-hero.svg' %}" alt="" width="600" height="420">
+    <div class="mo-store-art-caption"><span>MONIC 09 MARKET</span><strong>Shop your way.</strong></div>
+  </div>
+</div>
+<div class="mo-store-benefits">
+  <a href="/market/?kind=retail"><span class="mo-store-benefit-icon retail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><div><strong>Retail shopping</strong><small>Browse individually priced items</small></div><span aria-hidden="true">→</span></a>
+  <a href="/market/?kind=wholesale"><span class="mo-store-benefit-icon bulk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v8l9 5 9-5V8M12 13v8M8 5l9 5"/></svg></span><div><strong>Wholesale supply</strong><small>Explore wholesale-priced listings</small></div><span aria-hidden="true">→</span></a>
+  <a href="/contact/"><span class="mo-store-benefit-icon help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 4H4v12h5l3 4 3-4h5z"/><path d="M8 10h8"/></svg></span><div><strong>Talk to our team</strong><small>Get help with your next order</small></div><span aria-hidden="true">→</span></a>
+</div>
 {% endif %}
-{% else %}<div class="market-empty commerce-empty shop-empty"><b>⌕</b><h2>No products found</h2><p>Try another search or category.</p><a class="market-button ghost" href="/market/">View all products</a></div>{% endif %}
-
+<header class="mo-store-catalog-head" id="market-products">
+  <div><span class="mo-store-kicker">THE CATALOGUE</span><{% if not q and not selected_category and not selected_kind and not in_stock and not featured_only and not price_min and not price_max %}h2{% else %}h1{% endif %}>{% if selected_category %}{{ selected_category }}{% elif q %}Search results{% elif selected_kind == 'retail' %}Retail products{% elif selected_kind == 'wholesale' %}Wholesale products{% else %}All products{% endif %}</{% if not q and not selected_category and not selected_kind and not in_stock and not featured_only and not price_min and not price_max %}h2{% else %}h1{% endif %}><p>{{ page_obj.paginator.count }} product{{ page_obj.paginator.count|pluralize }}{% if q %} matching “{{ q }}”{% endif %}</p></div>
+  <a class="mo-store-secondary mo-store-cart-link" href="/market/cart/">Your cart{% if market_cart_count %} · {{ market_cart_count }}{% endif %} <span aria-hidden="true">→</span></a>
+</header>
+{% if categories %}<nav class="mo-store-categories" aria-label="Product categories"><a href="/market/?{{ category_query }}" {% if not selected_category %}aria-current="page"{% endif %}>All categories</a>{% for item in categories %}<a href="/market/?{{ category_query }}&amp;category={{ item|urlencode }}" {% if selected_category == item %}aria-current="page"{% endif %}>{{ item }}</a>{% endfor %}</nav>{% endif %}
+<div class="mo-store-layout">
+  <aside class="mo-store-filter">
+    <div class="mo-store-filter-heading"><h3>Refine products</h3><a href="/market/#market-products">Clear</a></div>
+    <form method="get" action="/market/#market-products">
+      <label for="mo-filter-search">Search</label><input id="mo-filter-search" name="q" type="search" value="{{ q }}" placeholder="Name or SKU">
+      <label for="mo-filter-kind">Buying type</label><select id="mo-filter-kind" name="kind"><option value="">All products</option><option value="retail"{% if selected_kind == 'retail' %} selected{% endif %}>Retail</option><option value="wholesale"{% if selected_kind == 'wholesale' %} selected{% endif %}>Wholesale</option></select>
+      <label for="mo-filter-cat">Category</label><select id="mo-filter-cat" name="category"><option value="">All categories</option>{% for item in categories %}<option value="{{ item }}"{% if selected_category == item %} selected{% endif %}>{{ item }}</option>{% endfor %}</select>
+      <fieldset><legend>Price range (GHS)</legend><div class="mo-store-price-range"><label>Min<input name="min_price" type="number" min="0" step="0.01" value="{{ price_min }}" placeholder="0"></label><label>Max<input name="max_price" type="number" min="0" step="0.01" value="{{ price_max }}" placeholder="Any"></label></div></fieldset>
+      <label class="mo-store-check"><input type="checkbox" name="stock" value="available"{% if in_stock %} checked{% endif %}> In stock only</label>
+      <label class="mo-store-check"><input type="checkbox" name="featured" value="1"{% if featured_only %} checked{% endif %}> Featured products</label>
+      <label for="mo-filter-sort">Sort by</label><select id="mo-filter-sort" name="sort"><option value="featured"{% if selected_sort == 'featured' %} selected{% endif %}>Recommended</option><option value="price_low"{% if selected_sort == 'price_low' %} selected{% endif %}>Price: low to high</option><option value="price_high"{% if selected_sort == 'price_high' %} selected{% endif %}>Price: high to low</option><option value="name"{% if selected_sort == 'name' %} selected{% endif %}>Product name</option></select>
+      <button class="mo-store-primary" type="submit">Apply filters <span aria-hidden="true">→</span></button>
+    </form>
+  </aside>
+  <div class="mo-store-results">
+    {% if listings %}<div class="market-grid commerce-product-grid mo-store-grid">{% for listing in listings %}{% include "marketplace/product_card.html" %}{% endfor %}</div>
+    {% if page_obj.paginator.num_pages > 1 %}<nav class="shop-pagination mo-store-pagination" aria-label="Product pages">{% if page_obj.has_previous %}<a href="?{{ pagination_query }}&amp;page={{ page_obj.previous_page_number }}#market-products">← Previous</a>{% else %}<span></span>{% endif %}<p>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</p>{% if page_obj.has_next %}<a href="?{{ pagination_query }}&amp;page={{ page_obj.next_page_number }}#market-products">Next →</a>{% else %}<span></span>{% endif %}</nav>{% endif %}
+    {% else %}<div class="mo-store-empty"><div class="mo-store-empty-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="15" width="30" height="27" rx="5"/><path d="M17 18V13a7 7 0 0 1 14 0v5M18 30h12"/></svg></div><span class="mo-store-kicker">{% if total_catalog %}NO MATCHES{% else %}OUR ONLINE COLLECTION{% endif %}</span><h3>{% if total_catalog %}No products found{% else %}Our catalogue is being prepared.{% endif %}</h3><p>{% if total_catalog %}Try a different search or clear the filters to discover more products.{% else %}We're getting our products ready for online browsing. In the meantime, our team can help with availability and bulk enquiries.{% endif %}</p><div class="mo-store-actions">{% if total_catalog %}<a class="mo-store-primary" href="/market/#market-products">View all products</a>{% else %}<a class="mo-store-primary" href="/contact/">Contact our team</a><a class="mo-store-secondary" href="/wholesale/">Wholesale enquiries</a>{% endif %}</div></div>{% endif %}
+  </div>
+</div>
 </section>{% endblock %}
