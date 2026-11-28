@@ -68,3 +68,16 @@ class SenderIdentityTests(TestCase):
         for value in ("", "-----------", "MONIC/09", "TOO-LONG-123", "MONIC\n09"):
             with self.subTest(value=value), override_settings(SMS_SENDER_ID=value), self.assertRaises(ValidationError):
                 Arkesel().validate()
+
+    @override_settings(ARKESEL_API_KEY="isolated-test-key", SMS_SENDER_ID="MONIC 09")
+    def test_status_lookup_uses_current_sender_without_sending(self):
+        from unittest.mock import patch, Mock
+        from core.sms.providers import Arkesel
+        response = Mock(status_code=200)
+        response.json.return_value={"data":{"status":"pending"}}
+        with patch("core.sms.providers.requests.get", return_value=response) as get, patch("core.sms.providers.requests.post") as post:
+            result=Arkesel().sender_status()
+            self.assertEqual(result["status"],"pending")
+            self.assertEqual(result["sender"],"MONIC 09")
+            self.assertTrue(get.call_args.args[0].endswith("/MONIC%2009/status"))
+            post.assert_not_called()

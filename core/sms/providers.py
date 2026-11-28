@@ -1,5 +1,7 @@
 """SMS provider adapters with direct submission and delivery-report lookup."""
 import json
+import logging
+from urllib.parse import quote
 import re
 from dataclasses import dataclass
 
@@ -90,6 +92,36 @@ class Arkesel:
             "User-Agent": "MO9-IMPEX/1.0",
         }
 
+    def sender_status(self):
+        """Read-only, authenticated sender lookup; never expose key or raw response."""
+        self.validate()
+        sender = settings.SMS_SENDER_ID
+        response = requests.get("https://sms.arkesel.com/api/v3/sender-ids/" + quote(sender, safe="") + "/status", headers=self._headers(), timeout=10, allow_redirects=False)
+        try:
+            data = response.json()
+        except ValueError:
+            data = {}
+        known = {"approved", "pending", "recheck", "rejected", "not_registered", "not_found", "registered", "active", "inactive", "unregistered"}
+        values = []
+        def collect(obj, depth=0):
+            if not isinstance(obj, dict) or depth > 3:
+                return
+            for key in ("status", "registration_status", "sender_id_status", "approval_status", "registrationStatus"):
+                value = str(obj.get(key, "")).lower().replace(" ", "_")
+                if value in known:
+                    values.append(value)
+            for key in ("data", "registration", "sender_id", "senderId"):
+                collect(obj.get(key), depth+1)
+        collect(data)
+        code = "unreported"
+        if isinstance(data, dict):
+            for node in (data, data.get("error"), data.get("data")):
+                if isinstance(node, dict):
+                    candidate = str(node.get("code", node.get("error_code", "")))
+                    if re.fullmatch(r"SENDER_ID_[A-Z_]{1,60}", candidate):
+                        code = candidate
+        return {"sender": sender, "http_status": response.status_code, "status": ",".join(dict.fromkeys(values)) or "unreported", "code": code}
+
     def submit_many(self, recipients, body, sender, callback_url, sandbox):
         self.validate()
         recipients = list(dict.fromkeys(str(value).strip() for value in recipients if str(value).strip()))
@@ -121,6 +153,7 @@ class Arkesel:
             ]
 
         http_status = response.status_code
+        logging.getLogger(__name__).warning("Arkesel submission: sender=%r HTTP=%s recipients=%s sandbox=%s", sender, http_status, len(recipients), sandbox)
         if 300 <= http_status < 400:
             detail = "Arkesel returned an unexpected redirect. The SMS was not submitted."
             return [

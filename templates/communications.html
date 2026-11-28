@@ -2,7 +2,7 @@
 {% block head %}<script defer src="{% static 'communications.js' %}"></script>{% endblock %}
 {% block content %}
 <div class="mo9-sms-center sms-studio">
-<header class="sms-studio-hero"><div><p class="eyebrow">COMMUNICATIONS / {{ current_branch.name }}</p><h2>Staff &amp; Customer SMS Center</h2><p>Send a message in three simple steps.</p></div><span class="sms-provider-state">{% if sms_ready %}{% if sms_sandbox %}Test mode{% else %}Provider connected{% endif %}{% else %}SMS unavailable{% endif %}</span></header>
+<header class="sms-studio-hero"><div><p class="eyebrow">COMMUNICATIONS / {{ current_branch.name }}</p><h2>Staff &amp; Customer SMS Center</h2><p>Send a message in three simple steps.</p><p>Configured SMS sender: <strong>{{ sms_sender_id|default:"Not set" }}</strong></p></div><span class="sms-provider-state">{% if sms_ready %}{% if sms_sandbox %}Test mode{% else %}Provider connected{% endif %}{% else %}SMS unavailable{% endif %}</span></header>
 {% if not sms_ready %}<p class="notice warning" role="status">{{ sms_config_error }} SMS sending is unavailable until configuration is corrected.</p>{% endif %}
 <nav class="sms-studio-tabs" aria-label="Communication views"><button type="button" data-sms-view="compose" aria-pressed="true">Compose message</button><button type="button" data-sms-view="history" aria-pressed="false">Delivery history</button><button type="button" data-sms-view="tools" aria-pressed="false">Automation &amp; tools</button></nav>
 {% if whatsapp_launch %}<div class="panel"><strong>WhatsApp chat prepared</strong> <a class="button" href="{{ whatsapp_launch.whatsapp_url }}" target="_blank" rel="noopener">Open WhatsApp</a></div>{% endif %}
@@ -43,7 +43,7 @@
           <small>{{ row.recipient }}</small>
         </td>
         <td><span class="message-body-preview">{{ row.body }}</span></td>
-        <td><span class="pill">{{ row.channel|upper }}</span><small data-sms-status="{{ row.pk }}">{{ row.status_label }}</small><small class="comms-status-error{% if not row.last_error %} hidden{% endif %}" data-sms-error="{{ row.pk }}">{{ row.last_error }}</small></td>
+        <td><span class="pill">{{ row.channel|upper }}</span><small data-sms-status="{{ row.pk }}">{{ row.status_label }}</small>{% if row.sender %}<small>Sender: {{ row.sender }}</small>{% endif %}<small class="comms-status-error{% if not row.last_error %} hidden{% endif %}" data-sms-error="{{ row.pk }}">{{ row.last_error }}</small></td>
         <td>{{ row.created_at|date:"d M, H:i" }}</td>
         <td class="comms-row-action">
           {% if archived_history %}<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ row.pk }}"><button class="button secondary" name="action" value="restore">Restore</button></form>{% else %}

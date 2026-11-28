@@ -59,3 +59,14 @@ class Command(BaseCommand):
         finally:
             with connection.cursor() as cursor:
                 cursor.execute("SELECT pg_advisory_unlock(734001620)")
+
+        # Read-only provider verification, outside the migration lock. Never block
+        # a healthy business deployment on an external SMS status endpoint.
+        from django.conf import settings
+        if settings.SMS_ENABLED and settings.SMS_PROVIDER == "arkesel":
+            try:
+                from core.sms.providers import Arkesel
+                result = Arkesel().sender_status()
+                self.stdout.write("SMS sender diagnostic: sender={sender!r} HTTP={http_status} status={status} code={code}".format(**result))
+            except Exception as exc:
+                self.stderr.write("SMS sender diagnostic unavailable: " + type(exc).__name__)

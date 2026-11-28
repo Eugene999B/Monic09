@@ -283,6 +283,13 @@ def _prepare_direct_attempt(user, message, retry=False):
         raise ValidationError("This message reached its attempt limit.")
 
     message.provider = provider
+    # A confirmed manual retry of a definitively rejected message uses the
+    # current configured sender. Preserve the previous identity in the audit trail.
+    if retry and message.status == "failed" and message.sender and message.sender != settings.SMS_SENDER_ID:
+        latest = SmsAttempt.objects.filter(message=message).order_by("-number").first()
+        if latest and latest.error_code == "provider_rejected" and not latest.provider_id:
+            audit(user, message.branch, "sms.retry_sender_updated", message.pk, {"previous_sender": message.sender, "new_sender": settings.SMS_SENDER_ID, "previous_attempt": str(latest.pk)})
+            message.sender = settings.SMS_SENDER_ID
     message.sender = message.sender or settings.SMS_SENDER_ID
     if not retry:
         # Online-order lifecycle notices are transactional receipts/status updates that the
@@ -335,6 +342,7 @@ def _finalize_direct_result(message_id, attempt_id, result, actor):
         audit(actor, message.branch, "sms." + message.status, message.pk, {
             "attempt": str(attempt.pk),
             "provider": message.provider,
+            "sender": message.sender,
             "provider_id": attempt.provider_id,
             "http_status": attempt.http_status,
             "error_code": attempt.error_code,

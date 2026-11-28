@@ -2335,6 +2335,7 @@ def communications(request, branch):
     return render(request, "communications.html", {
         "sms_ready": not sms_config_error,
         "sms_config_error": sms_config_error,
+        "sms_sender_id": settings.SMS_SENDER_ID,
         "title": "SMS Center",
         "staff_directory": staff_directory,
         "can_manage_sms": can_manage,
