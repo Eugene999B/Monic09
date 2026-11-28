@@ -48,3 +48,23 @@ class SmsCenterTests(Fixtures,TestCase):
         self.client.post("/communications/",{"action":"restore","id":item.pk})
         item.refresh_from_db()
         self.assertIsNone(item.archived_at)
+
+
+class SenderIdentityTests(TestCase):
+    @override_settings(ARKESEL_API_KEY="isolated-test-key", SMS_SENDER_ID="MONIC-09")
+    def test_hyphenated_sender_id_is_preserved_in_provider_request(self):
+        from unittest.mock import patch, Mock
+        from core.sms.providers import Arkesel
+        response=Mock(status_code=200)
+        response.json.return_value={"status":"success","data":[{"id":"test-message","recipient":"233240000009"}]}
+        with patch("core.sms.providers.requests.post",return_value=response) as post:
+            Arkesel().submit_many(["+233240000009"],"Test","MONIC-09","",False)
+            self.assertEqual(post.call_args.kwargs["json"]["sender"],"MONIC-09")
+
+    @override_settings(ARKESEL_API_KEY="isolated-test-key")
+    def test_invalid_sender_ids_rejected(self):
+        from django.core.exceptions import ValidationError
+        from core.sms.providers import Arkesel
+        for value in ("", "-----------", "MONIC/09", "TOO-LONG-123", "MONIC\n09"):
+            with self.subTest(value=value), override_settings(SMS_SENDER_ID=value), self.assertRaises(ValidationError):
+                Arkesel().validate()

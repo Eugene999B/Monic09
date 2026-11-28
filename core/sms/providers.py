@@ -79,8 +79,8 @@ class Arkesel:
     def validate(self):
         if not settings.ARKESEL_API_KEY:
             raise ValidationError("Arkesel API key is not configured.")
-        if not re.fullmatch(r"[A-Za-z0-9 ]{1,11}", settings.SMS_SENDER_ID):
-            raise ValidationError("Configure an approved sender ID of 1–11 letters, digits or spaces.")
+        if not re.fullmatch(r"[A-Za-z0-9 -]{1,11}", settings.SMS_SENDER_ID) or not re.search(r"[A-Za-z0-9]", settings.SMS_SENDER_ID):
+            raise ValidationError("Configure the exact approved sender ID (1–11 characters: letters, digits, spaces or hyphens).")
 
     def _headers(self):
         return {
