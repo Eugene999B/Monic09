@@ -20,7 +20,7 @@
 <td>{{ row.product.name }}<small>{{ row.product.sku }}</small></td>
 <td>{{ row.quantity }}</td><td>{{ company.currency }} {{ row.value }}</td>
 <td>{{ row.reason }}{% if row.resolution_note %}<small>Resolution: {{ row.resolution_note }}</small>{% endif %}</td>
-<td><span class="pill">{{ row.get_status_display }}</span><small>Requested by {{ row.requested_by }}</small>{% if row.reviewed_by %}<small>Reviewed by {{ row.reviewed_by }}</small>{% endif %}{% if row.loss_document %}<small><a href="{% url 'document' row.loss_document.pk %}">{{ row.loss_document.reference }}</a></small>{% endif %}</td>
+<td><span class="pill">{{ row.get_status_display|mo9_translate }}</span><small>Requested by {{ row.requested_by }}</small>{% if row.reviewed_by %}<small>Reviewed by {{ row.reviewed_by }}</small>{% endif %}{% if row.loss_document %}<small><a href="{% url 'document' row.loss_document.pk %}">{{ row.loss_document.reference }}</a></small>{% endif %}</td>
 <td>
 {% if row.status == "requested" and perms.core.approve_operations %}
 {% if row.requested_by_id != request.user.pk %}

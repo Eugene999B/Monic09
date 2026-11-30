@@ -15,8 +15,8 @@
 <section class="hero-panel verification-hero">
   <div>
     <p class="eyebrow">INVENTORY VERIFICATION</p>
-    <h2>{{ count.scope|default:"All active products" }}</h2>
-    <p>{{ count.created_by }} · {{ count.created_at|date:"d M Y, H:i" }} · <span class="pill">{{ count.status|title }}</span></p>
+    <h2>{% if count.scope %}{{ count.scope }}{% else %}{% mo9_text "All active products" %}{% endif %}</h2>
+    <p>{{ count.created_by }} · {{ count.created_at|date:"d M Y, H:i" }} · <span class="pill">{{ count.status|title|mo9_translate }}</span></p>
   </div>
   {% if count.status != "draft" %}
   <div class="verification-exposure">
@@ -66,7 +66,7 @@
       <div><small>Physical</small><strong>{{ line.counted|default_if_none:"—" }}</strong></div>
       <div><small>System</small><strong>{{ line.expected }}</strong></div>
       <div><small>Variance</small><strong>{% if line.variance > 0 %}+{% endif %}{{ line.variance|default_if_none:"—" }}</strong></div>
-      <div class="count-result-state"><span class="pill">{{ line.result_label }}</span>{% if line.variance %}<small>{{ company.currency }} {{ line.variance_value|floatformat:2 }} exposure</small>{% endif %}</div>
+      <div class="count-result-state"><span class="pill">{{ line.result_label|mo9_translate }}</span>{% if line.variance %}<small>{{ company.currency }} {{ line.variance_value|floatformat:2 }} exposure</small>{% endif %}</div>
     </article>
     {% endfor %}
   </div>

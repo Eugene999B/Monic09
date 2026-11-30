@@ -44,3 +44,12 @@ class LanguageTests(TestCase):
         with override("tw"):
             self.assertEqual(mo9_date(date(2026,11,30)), "Dwoada, 30 Obubuo 2026")
         self.assertEqual(lookup("Command centre","tw"),"Adwuma sohwɛ beae")
+
+    def test_reported_screen_fragments_are_translated(self):
+        phrases=("The people behind your supply.","No matching contacts.","Damage / quality reason","Submit for approval","Quarantine register","No damaged stock has been quarantined.","Count blind","Start an inventory verification","No matching products.","No matching transactions within your permissions.","Name or phone number")
+        for source in phrases:
+            for code in ("tw","fr"):
+                with self.subTest(source=source,code=code):
+                    self.assertNotEqual(lookup(source,code),source)
+                    rendered=Template(instrument("<p>"+source+"</p>")).render(Context({"mo9_language":code}))
+                    self.assertNotIn(source,rendered)

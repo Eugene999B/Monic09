@@ -811,3 +811,217 @@ Overdue supplier accounts	Adetɔnfo akawnt a bere atwam	Comptes fournisseurs éc
 Stock items requiring attention	Nneɛma a ɛhia sɛ yɛhwɛ	Articles nécessitant une intervention
 Includes recorded inflows and closing-eligible outflows. Expenses funded elsewhere remain in Accounting without reducing today’s settlement.	Sika a aba ne nea afi mu a ɛfata da no akontaabu ka ho. Ka a wɔde sika fi baabi foforo tua no da so wɔ akontaabu mu; ɛntew ɛnnɛ sikatua so.	Inclut les entrées enregistrées et les sorties admissibles à la clôture. Les dépenses financées ailleurs restent en comptabilité sans réduire le règlement du jour.
 Equal weighting of stock above reorder level, receivables not overdue, payables not overdue, and approval backlog (15 points deducted per item). This prioritises review; it is not a financial forecast.	Wɔma nneɛma dodow a ɛboro dodow a ɛsɛ sɛ yɛtɔ bi ka ho, aka a bere ntwam ne mpene a ɛretwɛn mu biara mu duru pɛ (wɔtew pɔente 15 fi mpene biara ho). Ɛkyerɛ nea ɛsɛ sɛ yɛhwɛ kan; ɛnyɛ sika ho nkɔmhyɛ.	Pondération égale du stock au-dessus du seuil, des créances et dettes non échues et des approbations en attente (15 points déduits par élément). Cela aide à prioriser les contrôles ; ce n’est pas une prévision financière.
+Download suppliers	Twe adetɔnfo ho nsɛm	Télécharger les fournisseurs
+Download customers	Twe adetɔfo ho nsɛm	Télécharger les clients
+＋ New contact	＋ Fa onipa foforo ka ho	＋ Nouveau contact
+MO9 / RELATIONSHIPS	MO9 / NKITAHODI	MO9 / RELATIONS
+The people behind your supply.	Wɔn a wɔde nneɛma ma wo.	Vos fournisseurs.
+Know the people behind every order.	Hu wɔn a wɔtɔ nneɛma wɔ wo hɔ.	Connaissez vos clients.
+Keep supplier contact details, credit exposure and account records close together.	Sie adetɔnfo nkitahodi ho nsɛm, aka a wode wɔn ne wɔn akontaabu wɔ baabi koro.	Regroupez les coordonnées, dettes et relevés de vos fournisseurs.
+Find contact details, account balances and customer records without losing the trading context.	Hwɛ adetɔfo nkitahodi ho nsɛm, aka ne wɔn adetɔ kyerɛwtohɔ.	Consultez les coordonnées, soldes et dossiers de vos clients.
+Contact type	Onipa no su	Type de contact
+Contacts shown	Nnipa a wɔda adi	Contacts affichés
+Matching records in this view	Kyerɛwtohɔ a ɛne nea woapaw hyia	Enregistrements correspondants
+Find contact	Hwehwɛ onipa	Rechercher un contact
+Name or phone number	Din anaa telefon nɔma	Nom ou numéro de téléphone
+Contacts	Nkitahodi ho nsɛm	Contacts
+Phone	Telefon nɔma	Téléphone
+No matching contacts. Add a name and phone number to get started.	Yɛanhu onipa biara. Fa din ne telefon nɔma ka ho na fi ase.	Aucun contact trouvé. Ajoutez un nom et un numéro de téléphone pour commencer.
+No matching contacts.	Yɛanhu onipa biara.	Aucun contact trouvé.
+No matching products.	Yɛanhu ade biara.	Aucun produit trouvé.
+No matching transactions within your permissions.	Yɛanhu adetɔ anaa sikatua biara a wowɔ hokwan sɛ wohwɛ.	Aucune transaction correspondante dans vos autorisations.
+Product, SKU, barcode, contact, phone or receipt…	Ade, SKU, barcode, din, telefon anaa risit…	Produit, SKU, code-barres, contact, téléphone ou reçu…
+⇩ Download quarantine	⇩ Twe nneɛma a wɔayi ato nkyɛn ho nsɛm	⇩ Télécharger le registre de quarantaine
+DAMAGED STOCK CONTROL	NNEƐMA A ASƐE SOHWƐ	GESTION DU STOCK ENDOMMAGÉ
+Keep damaged or doubtful goods out of sellable stock.	Yi nneɛma a asɛe anaa yennim sɛ ɛyɛ papa no fi nea wobetumi atɔn mu.	Écartez les marchandises endommagées ou douteuses du stock vendable.
+Quarantine is a controlled stock movement: request, independent approval, then either release back to stock or write off with accounting evidence.	Sɛ wuyi nneɛma to nkyɛn a, di kan bisa hokwan. Ɔhwɛfo foforo pene so ansa na wɔasan de aka stock ho anaa wɔayi afi akontaabu mu a adanse wɔ hɔ.	La quarantaine suit une procédure contrôlée : demande, approbation indépendante, puis remise en stock ou sortie avec justificatif comptable.
+Non-sellable stock	Nneɛma a wontumi ntɔn	Stock non vendable
+＋ Request damaged stock quarantine	＋ Bisa hokwan sɛ wuyi nneɛma a asɛe to nkyɛn	＋ Demander la mise en quarantaine
+Base-unit quantity	Nneɛma ankorankoro dodow	Quantité en unités de base
+Damage / quality reason	Nea nti a ade no asɛe anaa ɛnyɛ papa	Motif de dommage / qualité
+Submitting does not move stock. A different authorized colleague must approve before the quantity leaves sellable stock.	Sɛ womane abisade no a, ɛnsesa stock. Ɛsɛ sɛ adwumayɛfo foforo a ɔwɔ hokwan pene so ansa na wɔayi nneɛma no afi nea wobetumi atɔn mu.	L’envoi ne modifie pas le stock. Un autre collègue autorisé doit approuver avant le retrait du stock vendable.
+Submit for approval	Mane ma wɔmpene so	Soumettre pour approbation
+Quarantine register	Nneɛma a wɔayi ato nkyɛn kyerɛwtohɔ	Registre de quarantaine
+Held stock is excluded from sellable inventory. Write-offs create a separate inventory-loss document; releases restore the original quantity to sellable stock.	Nneɛma a wɔayi ato nkyɛn no nka nea wobetumi atɔn ho. Sɛ wɔyi fi akontaabu mu a, wɔyɛ adehwere krataa foforo; sɛ wɔsan de ba a, wɔde dodow no ka nea wobetumi atɔn ho.	Le stock retenu est exclu du stock vendable. Une sortie pour perte crée un document distinct ; une libération rétablit la quantité initiale dans le stock vendable.
+Value	Bo	Valeur
+Reason	Nea enti	Motif
+Control	Sohwɛ	Contrôle
+Resolution:	Nea wɔyɛe:	Résolution :
+Requested by	Nea obisae	Demandé par
+Reviewed by	Nea ɔhwɛɛ mu	Examiné par
+Approve hold	Pene nneɛma a wobeyi ato nkyɛn so	Approuver la mise en quarantaine
+Reject	Po	Rejeter
+Awaiting a different authorized colleague.	Ɛretwɛn adwumayɛfo foforo a ɔwɔ hokwan.	En attente d’un autre collègue autorisé.
+Resolution note	Nea wɔyɛ de siesiee asɛm no	Note de résolution
+Release to stock	San fa ka nneɛma a wobetumi atɔn ho	Remettre en stock
+Write off damaged stock	Yi nneɛma a asɛe fi akontaabu mu	Sortir le stock endommagé pour perte
+A different authorized colleague must resolve this item.	Adwumayɛfo foforo a ɔwɔ hokwan na ɛsɛ sɛ osiesie ade yi ho asɛm.	Un autre collègue autorisé doit résoudre ce cas.
+No action required.	Ɛho nhia sɛ woyɛ biribi.	Aucune action requise.
+No damaged stock has been quarantined.	Wɔnyii nneɛma a asɛe biara ntoo nkyɛn ɛ.	Aucun stock endommagé mis en quarantaine.
+INVENTORY VERIFICATION	NNEƐMA A ƐWƆ HƆ MU NHWEHWƐMU	VÉRIFICATION DU STOCK
+Verify what is physically on the shelf against what MO9 believes exists.	Kan nneɛma a ɛwɔ hɔ ankasa na fa toto dodow a MO9 akyerɛw ho.	Comparez le stock physique aux quantités enregistrées dans MO9.
+This is not normal stock receiving and it is not a transfer tool. Use it for periodic cycle counts, suspected discrepancies, shrinkage checks and management assurance. The counter works blind; system quantities are revealed only after submission.	Ɛnyɛ nneɛma foforo gye anaa nneɛma a wɔde kɔ beae foforo. Fa kan nneɛma bere ne bere mu na hu nsonsonoe anaa nneɛma a ayera. Nea ɔrekan no nhu dodow a MO9 akyerɛw kosi sɛ ɔbɛmane nea wakan no.	Ce n’est ni une réception ni un transfert. Utilisez cette fonction pour les comptages périodiques et la recherche d’écarts ou de pertes. Les quantités enregistrées ne sont révélées qu’après soumission.
+Blind count · controlled variance	Kan nneɛma a wunhu dodow a wɔakyerɛw · sohwɛ nsonsonoe	Comptage à l’aveugle · écarts contrôlés
+Count blind	Kan nea ɛwɔ hɔ a wunhu dodow a wɔakyerɛw	Compter à l’aveugle
+Staff sees products, not system quantities.	Adwumayɛfo hu nneɛma no, nanso onhu dodow a MO9 akyerɛw.	Le personnel voit les produits, pas les quantités du système.
+Explain exceptions	Kyerɛ nea ɛde nsonsonoe no bae	Expliquer les écarts
+Variance lines need shelf evidence / notes.	Ɛsɛ sɛ wode adanse anaa nsɛm kyerɛ nsonsonoe biara.	Les écarts exigent des justificatifs ou des notes.
+Approve variances	Pene nsonsonoe so	Approuver les écarts
+Only approved differences update inventory.	Nsonsonoe a wɔapene so nko ara na ɛsesa stock.	Seuls les écarts approuvés modifient le stock.
+Start an inventory verification	Fi nneɛma kan ase	Démarrer une vérification du stock
+Choose the whole catalogue or a product category. Use quieter periods so stock is not moving while the count is open.	Paw nneɛma nyinaa anaa nkyekyɛmu baako. Kan bere a nneɛma nkɔ na ɛmmra pii.	Choisissez tout le catalogue ou une catégorie. Comptez pendant une période calme, sans mouvements de stock.
+Scope	Nea wopɛ sɛ wokan	Périmètre
+All active products	Nneɛma a yɛtɔn nyinaa	Tous les produits actifs
+Start blind count	Fi nneɛma kan a wunhu dodow a wɔakyerɛw ase	Démarrer le comptage à l’aveugle
+Verification register	Nneɛma kan kyerɛwtohɔ	Registre des vérifications
+Drafts, submitted reviews and completed inventory adjustments remain traceable.	Nneɛma kan a wɔannya mmane, nea wɔamane ne nsiesie a wɔawie nyinaa wɔ kyerɛwtohɔ mu.	Les brouillons, vérifications soumises et ajustements terminés restent traçables.
+Started	Bere a efii ase	Démarré
+Counter	Nea ɔkan nneɛma	Compteur
+Reviewer	Nea ɔhwɛ mu	Réviseur
+Open verification	Bue nneɛma kan ho nsɛm	Ouvrir la vérification
+No inventory verifications yet.	Wɔnkan nneɛma biara ɛ.	Aucune vérification du stock pour le moment.
+All verifications	Nneɛma kan kyerɛwtohɔ nyinaa	Toutes les vérifications
+Variance exposure	Nsonsonoe no bo	Valeur des écarts
+Matches system	Ɛne dodow a wɔakyerɛw hyia	Correspond au système
+No adjustment needed	Nsiesie biara ho nhia	Aucun ajustement nécessaire
+Differences	Nsonsonoe	Écarts
+Absolute variance	Nsonsonoe dodow nyinaa	Écart absolu
+Value exposure	Nsonsonoe no bo	Valeur exposée
+At current cost	Ade no tɔ bo seesei	Au coût actuel
+Blind count.	Kan nea ɛwɔ hɔ a wunhu dodow a wɔakyerɛw.	Comptage à l’aveugle.
+Enter only what you physically counted. MO9 keeps the system quantity hidden until you submit the full sheet.	Kyerɛw dodow a woakan ankasa nko ara. MO9 remma wunhu dodow a wɔakyerɛw kosi sɛ wobɛmane nea woakan nyinaa.	Saisissez uniquement la quantité réellement comptée. MO9 masque la quantité enregistrée jusqu’à l’envoi de la feuille complète.
+Physical count	Dodow a woakan ankasa	Comptage physique
+Overall verification note	Nneɛma kan nyinaa ho nsɛm	Note générale de vérification
+Optional — use this for anything important about the whole count.	Ɛnyɛ nhyɛ — kyerɛw nneɛma kan no ho asɛm a ɛho hia.	Facultatif — indiquez tout élément important sur l’ensemble du comptage.
+Example: counted after closing; sealed cartons verified.	Nhwɛso: yɛkan bere a yɛtoo gua mu; yɛhwɛɛ nnaka a wɔato mu.	Exemple : comptage après fermeture ; cartons scellés vérifiés.
+Post immediately under owner authority instead of waiting for independent approval	Fa adwuma wura hokwan kyerɛw no ntɛm a worentwɛn obi foforo mpene	Valider immédiatement sous l’autorité du propriétaire, sans attendre une approbation indépendante
+Save progress	Sie nea woayɛ	Enregistrer la progression
+Submit & compare with system	Mane na fa toto MO9 dodow ho	Soumettre et comparer au système
+Count result	Nea nneɛma kan no de bae	Résultat du comptage
+MO9 compared the submitted physical quantity with the locked system snapshot.	MO9 de dodow a woakan toto dodow a wɔasie bere a wofii ase no ho.	MO9 a comparé le comptage physique à l’état enregistré et verrouillé.
+Physical	Nea ɛwɔ hɔ ankasa	Physique
+System	Nea MO9 akyerɛw	Système
+Variance	Nsonsonoe	Écart
+Verification note	Nneɛma kan ho nsɛm	Note de vérification
+Review differences before inventory changes	Hwɛ nsonsonoe mu ansa na woasiesie stock	Examiner les écarts avant modification du stock
+Products that match need no action. Approval posts only the differences. MO9 blocks posting if stock moved after the snapshot and requires a fresh count instead.	Nneɛma a dodow no hyia no nhia nsiesie. Mpene sesa nsonsonoe nko ara. Sɛ stock sesae wɔ nneɛma kan no akyi a, MO9 begyae nsiesie no na ɛhwehwɛ sɛ wosan kan.	Les produits concordants ne nécessitent aucune action. L’approbation ne valide que les écarts. Si le stock a bougé depuis l’état enregistré, MO9 exige un nouveau comptage.
+Review note	Nhwehwɛmu ho nsɛm	Note de contrôle
+Recount / evidence reviewed…	Nea wɔasan akan / adanse a wɔahwɛ…	Recomptage / justificatifs examinés…
+Approve differences & update stock	Pene nsonsonoe so na sesa stock	Approuver les écarts et actualiser le stock
+Reject verification	Po nneɛma kan no	Rejeter la vérification
+Cancel draft verification	Gyae nneɛma kan a wonwiee no	Annuler le brouillon de vérification
+Draft	Nea wonwiee	Brouillon
+Submitted	Wɔamane	Soumis
+Cancelled	Wɔagyae	Annulé
+Held	Wɔayi ato nkyɛn	Retenu
+Released	Wɔasan de aka ho	Libéré
+Written off	Wɔayi afi akontaabu mu	Sorti pour perte
+Requested	Wɔabisa	Demandé
+Approve	Pene so	Approuver
+Waiting	Ɛretwɛn	En attente
+When	Bere	Quand
+Action	Nea ɛsɛ sɛ woyɛ	Action
+Original	Nea edi kan	Original
+Role	Dwuma	Rôle
+Worker	Adwumayɛfo	Employé
+Employee ID	Adwumayɛfo nɔma	Matricule
+Department	Dwumadibea	Service
+Employment	Adwuma	Emploi
+Year	Afe	Année
+Month	Ɔsram	Mois
+January	Ɔpɛpɔn	Janvier
+February	Ɔgyefoɔ	Février
+March	Ɔbɛnem	Mars
+April	Oforisuo	Avril
+May	Kɔtɔnimma	Mai
+June	Ayɛwohomumu	Juin
+July	Kitawonsa	Juillet
+August	Ɔsanaa	Août
+September	Ɛbɔ	Septembre
+October	Ahinime	Octobre
+November	Obubuo	Novembre
+December	Ɔpɛnimma	Décembre
+Balance change	Ka a aka nsakrae	Variation du solde
+Running balance	Ka a aka seesei	Solde cumulé
+No account activity.	Akawnt no mu dwumadi biara nni hɔ.	Aucune activité sur le compte.
+Download records	Twe kyerɛwtohɔ	Télécharger les enregistrements
+Sale total	Adetɔn sika nyinaa	Total de la vente
+Paid at posting	Sika a wɔatua bere a wɔkyerɛwee	Payé à la validation
+Balance at posting	Ka a ɛkae bere a wɔkyerɛwee	Solde à la validation
+View details / receipt →	Hwɛ nsɛm nyinaa / risit →	Voir les détails / le reçu →
+Search by receipt or customer	Fa risit anaa adetɔfo din hwehwɛ	Rechercher par reçu ou client
+Search records	Hwehwɛ kyerɛwtohɔ	Rechercher les enregistrements
+No transactions match your search. Check the receipt reference or customer name.	Yɛanhu adetɔ anaa sikatua a ɛne wo nhwehwɛmu hyia. Hwɛ risit nɔma anaa adetɔfo din.	Aucune transaction ne correspond. Vérifiez la référence du reçu ou le nom du client.
+CONTROL CENTRE	SOHWƐ BEAE	CENTRE DE CONTRÔLE
+One place for every decision that needs authority.	Baabi koro ma gyinaesi biara a ehia hokwan.	Toutes les décisions nécessitant une autorisation au même endroit.
+Open source	Bue kyerɛwtohɔ no	Ouvrir la source
+Risk	Asiane	Risque
+Waiting for authorized review.	Ɛretwɛn obi a ɔwɔ hokwan nhwehwɛmu.	En attente d’un examen autorisé.
+No approvals are waiting.	Biribiara nretwɛn mpene.	Aucune approbation en attente.
+Request a financial correction	Bisa sika akontaabu nsiesie	Demander une correction financière
+Original document	Krataa a edi kan	Document original
+Sale void refund channel	Sikatua kwan a wɔde san sika ma wɔ adetɔn a wɔagyae mu	Canal de remboursement d’une vente annulée
+Reason and supporting reference	Nea enti ne adanse nɔma	Motif et référence justificative
+Request correction	Bisa nsiesie	Demander une correction
+Correction review	Nsiesie mu nhwehwɛmu	Examen de correction
+Correction record	Nsiesie kyerɛwtohɔ	Enregistrement de correction
+No correction requests.	Nsiesie abisade biara nni hɔ.	Aucune demande de correction.
+⇩ Download operations	⇩ Twe dwumadi ho nsɛm	⇩ Télécharger les opérations
+⇩ Download movements	⇩ Twe nneɛma a aba ne nea afi hɔ ho nsɛm	⇩ Télécharger les mouvements
+Physical stock counts	Nneɛma a ɛwɔ hɔ ankasa kan	Comptages physiques
+＋ Request an adjustment or transfer	＋ Bisa nsiesie anaa nneɛma a wɔde kɔ beae foforo	＋ Demander un ajustement ou transfert
+Operation	Dwumadi	Opération
+Stock adjustment / count correction	Nneɛma dodow nsiesie	Ajustement de stock / correction de comptage
+Branch transfer	Nneɛma a wɔde kɔ adwumayɛ beae foforo	Transfert entre sites
+Adjustments may be negative. For a count correction, enter counted minus system quantity.	Nsiesie dodow betumi ayɛ nea ɛwɔ zero ase. Sɛ woresiesie nneɛma kan a, yi MO9 dodow fi nea woakan mu.	Un ajustement peut être négatif. Pour corriger un comptage, saisissez la quantité comptée moins la quantité système.
+Transfer destination	Beae a wɔde nneɛma no rekɔ	Destination du transfert
+Not applicable for adjustment	Ɛmfa nsiesie ho	Sans objet pour un ajustement
+A different authorized colleague must approve. Transfer approval does not move stock.	Ɛsɛ sɛ adwumayɛfo foforo a ɔwɔ hokwan pene so. Mpene nko ara ntu stock.	Un autre collègue autorisé doit approuver. L’approbation d’un transfert ne déplace pas le stock.
+Requests and transfers	Abisade ne nneɛma a wɔde kɔ beae foforo	Demandes et transferts
+Route	Kwan	Itinéraire
+Loss evidence:	Adehwere ho adanse:	Justificatif de perte :
+Dispatch	Mane nneɛma no	Expédier
+Sellable units received	Nneɛma a wobetumi atɔn a yɛagye	Unités vendables reçues
+Receipt / discrepancy note	Nea yɛagye / nsonsonoe ho nsɛm	Note de réception / écart
+Enter only sellable units. Explain shortages or damage in at least 10 characters.	Kyerɛw nneɛma a wobetumi atɔn nko ara. Fa nkyerɛwde 10 anaa nea ɛboro saa kyerɛ nea ayera anaa asɛe.	Saisissez uniquement les unités vendables. Expliquez les manquants ou dommages en au moins 10 caractères.
+Record receipt	Kyerɛw nneɛma a woagye	Enregistrer la réception
+Confirm remainder arrived	Si so dua sɛ nea aka no aba	Confirmer l’arrivée du reliquat
+Confirm missing / damaged loss	Si nea ayera anaa asɛe so dua	Confirmer la perte / le dommage
+Awaiting review by a different colleague.	Ɛretwɛn adwumayɛfo foforo nhwehwɛmu.	En attente de l’examen d’un autre collègue.
+No stock operations.	Nneɛma ho dwumadi biara nni hɔ.	Aucune opération de stock.
+Movement ledger	Nneɛma a aba ne nea afi hɔ kyerɛwtohɔ	Registre des mouvements
+Source / reason	Fibea / nea enti	Source / motif
+Every stock movement will appear here.	Nneɛma a aba ne nea afi hɔ nyinaa bɛda adi ha.	Tous les mouvements de stock apparaîtront ici.
+＋ Add staff member	＋ Fa adwumayɛfo ka ho	＋ Ajouter un membre du personnel
+ACCESS DIRECTORY	HOKWAN HO KYERƐWTOHƆ	RÉPERTOIRE DES ACCÈS
+Staff accounts	Adwumayɛfo akawnt	Comptes du personnel
+Roles determine what each person can see and do.	Dwuma a obi wɔ kyerɛ nea obetumi ahu ne nea obetumi ayɛ.	Les rôles déterminent ce que chacun peut voir et faire.
+Staff member	Adwumayɛfo	Membre du personnel
+Recovery phone	Telefon a wɔde san nya akawnt	Téléphone de récupération
+Protected administrator account	Sohwɛfo akawnt a wɔabɔ ho ban	Compte administrateur protégé
+Manage →	Hwɛ so →	Gérer →
+Recipient opted in	Nea ɔbɛgye nkra no apene so	Destinataire consentant
+Renew invitation	San frɛ no	Renouveler l’invitation
+No staff accounts.	Adwumayɛfo akawnt biara nni hɔ.	Aucun compte du personnel.
+Export staff directory	Fa adwumayɛfo din fi mu	Exporter le répertoire du personnel
+＋ Create custom role	＋ Yɛ dwuma foforo	＋ Créer un rôle personnalisé
+PERMISSION CONTROL	HOKWAN SOHWƐ	GESTION DES AUTORISATIONS
+Roles should match real jobs.	Ɛsɛ sɛ hokwan ne adwuma a obi yɛ hyia.	Les rôles doivent correspondre aux fonctions réelles.
+No MO9 permissions	MO9 hokwan biara nni hɔ	Aucune autorisation MO9
+Edit role →	Siesie dwuma no →	Modifier le rôle →
+＋ Add worker	＋ Fa adwumayɛfo ka ho	＋ Ajouter un employé
+PEOPLE OPERATIONS	ADWUMAYƐFO HO NSƐM	GESTION DU PERSONNEL
+One trusted record for every worker.	Kyerɛwtohɔ baako a wotumi de wo ho to so ma adwumayɛfo biara.	Un dossier fiable pour chaque employé.
+Management access only	Sohwɛfo nko ara na ɔwɔ hokwan	Accès réservé à la direction
+Currently active workers	Adwumayɛfo a wɔreyɛ adwuma seesei	Employés actuellement actifs
+Documents due	Nkrataa a ɛsɛ sɛ wɔyɛ foforo	Documents à renouveler
+Expiring within 30 days	Nea ne bere bɛba awiei nna 30 mu	Expirant sous 30 jours
+All statuses	Tebea nyinaa	Tous les statuts
+All departments	Dwumadibea nyinaa	Tous les services
+All types	Su nyinaa	Tous les types
+Joined from	Bere a ofii adwuma ase fi	Date d’entrée du
+Joined to	Bere a ofii adwuma ase kosi	Date d’entrée au
+Joined	Bere a ofii ase	Entrée
+Open profile ↗	Bue ne ho nsɛm ↗	Ouvrir le profil ↗
+No worker profiles match.	Yɛanhu adwumayɛfo a ɔne nhwehwɛmu hyia.	Aucun profil d’employé correspondant.
+Add the first worker or change the filters.	Fa adwumayɛfo a odi kan ka ho anaa sesa nea woapaw.	Ajoutez le premier employé ou modifiez les filtres.

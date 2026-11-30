@@ -15,7 +15,7 @@ TAG = re.compile(r"<!--[\s\S]*?-->|<(?:[^<>\"']|\"[^\"]*\"|'[^']*')*>")
 MARK = re.compile(r"(\x01\d+\x02)")
 ATTR = re.compile(r"""(\b(?:placeholder|aria-label|title)\s*=\s*)(["'])(.*?)\2""", re.S)
 
-def instrument(source):
+def instrument(source, missing=None):
     # Protect Django tokens so quoted arguments cannot break HTML tokenization.
     tokens = []
     def save(match):
@@ -23,8 +23,10 @@ def instrument(source):
         return "\x01"+str(len(tokens)-1)+"\x02"
     masked = TOKEN.sub(save, source)
     def tag_for(raw):
-        normalized = html.unescape(raw.strip())
+        normalized = " ".join(html.unescape(raw.strip()).split())
         if normalized not in CATALOG:
+            if missing is not None and re.search(r"[A-Za-z]{2,}", normalized):
+                missing.add(normalized)
             return raw
         lead = raw[:len(raw)-len(raw.lstrip())]
         trail = raw[len(raw.rstrip()):]
@@ -45,8 +47,10 @@ def instrument(source):
                 protected.append(name)
             if not protected and not closing:
                 def attribute(a):
-                    value = html.unescape(a.group(3))
+                    value = " ".join(html.unescape(a.group(3)).split())
                     if value not in CATALOG:
+                        if missing is not None and re.search(r"[A-Za-z]{2,}", value) and not MARK.search(value):
+                            missing.add(value)
                         return a.group(0)
                     # Django tag quoting is independent of the surrounding HTML.
                     return a.group(1)+a.group(2)+"{% mo9_text "+json.dumps(value,ensure_ascii=False)+" %}"+a.group(2)
