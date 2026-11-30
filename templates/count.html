@@ -22,7 +22,7 @@
   <div class="verification-exposure">
     <small>Variance exposure</small>
     <strong>{{ company.currency }} {{ variance_value|floatformat:2 }}</strong>
-    <span>{{ exception_count }} product{{ exception_count|pluralize }} need{{ exception_count|pluralize:"s," }} attention</span>
+    <span>{% mo9_text "Stock items requiring attention" %}: {{ exception_count }}</span>
   </div>
   {% endif %}
 </section>
@@ -30,7 +30,7 @@
 {% if count.status != "draft" %}
 <div class="verification-summary result-summary">
   <article class="count-result-good"><small>Matches system</small><strong>{{ matched_count }}</strong><span>No adjustment needed</span></article>
-  <article class="count-result-warn"><small>Differences</small><strong>{{ exception_count }}</strong><span>{{ shortage_count }} short · {{ excess_count }} over</span></article>
+  <article class="count-result-warn"><small>Differences</small><strong>{{ exception_count }}</strong><span>{% mo9_text "Shortage" %}: {{ shortage_count }} · {% mo9_text "Excess" %}: {{ excess_count }}</span></article>
   <article><small>Absolute variance</small><strong>{{ variance_units }}</strong><span>Base units</span></article>
   <article><small>Value exposure</small><strong>{{ company.currency }} {{ variance_value|floatformat:2 }}</strong><span>At current cost</span></article>
 </div>
@@ -66,7 +66,7 @@
       <div><small>Physical</small><strong>{{ line.counted|default_if_none:"—" }}</strong></div>
       <div><small>System</small><strong>{{ line.expected }}</strong></div>
       <div><small>Variance</small><strong>{% if line.variance > 0 %}+{% endif %}{{ line.variance|default_if_none:"—" }}</strong></div>
-      <div class="count-result-state"><span class="pill">{{ line.result_label|mo9_translate }}</span>{% if line.variance %}<small>{{ company.currency }} {{ line.variance_value|floatformat:2 }} exposure</small>{% endif %}</div>
+      <div class="count-result-state"><span class="pill">{{ line.result_label|mo9_translate }}</span>{% if line.variance %}<small>{% mo9_text "Variance exposure" %}: {{ company.currency }} {{ line.variance_value|floatformat:2 }}</small>{% endif %}</div>
     </article>
     {% endfor %}
   </div>

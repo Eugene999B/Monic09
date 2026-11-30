@@ -1025,3 +1025,106 @@ Joined	Bere a ofii ase	Entrée
 Open profile ↗	Bue ne ho nsɛm ↗	Ouvrir le profil ↗
 No worker profiles match.	Yɛanhu adwumayɛfo a ɔne nhwehwɛmu hyia.	Aucun profil d’employé correspondant.
 Add the first worker or change the filters.	Fa adwumayɛfo a odi kan ka ho anaa sesa nea woapaw.	Ajoutez le premier employé ou modifiez les filtres.
+CUSTOMER RETURNS	NNEƐMA A ADETƆFO ASAN DE ABA	RETOURS CLIENTS
+Handle the whole return correctly—not just one item.	Hwɛ nneɛma a wɔasan de aba nyinaa ho dwuma yiye, ɛnyɛ ade baako pɛ.	Traitez correctement l’ensemble du retour, pas seulement un article.
+Your account has direct-return authority.	Wo akawnt wɔ hokwan sɛ wugye nneɛma a wɔasan de aba ntɛm.	Votre compte est autorisé à valider directement les retours.
+1. Find the original sale	1. Hwehwɛ adetɔn a edi kan	1. Rechercher la vente d’origine
+Search by MO9 receipt/reference, customer name or phone number.	Fa MO9 risit nɔma, adetɔfo din anaa telefon nɔma hwehwɛ.	Recherchez par reçu ou référence MO9, nom ou téléphone du client.
+Search sales	Hwehwɛ adetɔn	Rechercher les ventes
+No sale matches that search.	Yɛanhu adetɔn biara a ɛne nhwehwɛmu no hyia.	Aucune vente ne correspond à cette recherche.
+ORIGINAL SALE	ADETƆN A EDI KAN	VENTE D’ORIGINE
+Eligible	Nea ɛfata	Admissible
+Return qty	Nneɛma a wɔasan de aba dodow	Qté retournée
+Stock outcome	Nea ɛbɛba stock no so	Sort du stock
+Sellable — return to stock	Wobetumi atɔn — san fa ka stock ho	Vendable — remettre en stock
+Damaged / doubtful — quarantine	Asɛe anaa yennim sɛ ɛyɛ papa — yi to nkyɛn	Endommagé / douteux — quarantaine
+Eligible value	Bo a ɛfata	Montant admissible
+This sale has no returnable lines.	Ade biara nni adetɔn yi mu a wobetumi asan de aba.	Cette vente ne contient aucun article retournable.
+2. Explain and settle the return	2. Kyerɛ nea enti na siesie nea wɔasan de aba no	2. Justifier et régler le retour
+MO9 first reduces any outstanding customer debt. Only the remaining value is refunded through the channel below.	MO9 di kan tew aka a adetɔfo de no so. Sika a ɛka nko ara na wɔsan de ma wɔ ɔkwan a ɛwɔ ase ha no so.	MO9 réduit d’abord la dette du client. Seul le montant restant est remboursé via le canal ci-dessous.
+Return reason	Nea enti a wɔasan de ade no aba	Motif du retour
+Refund channel	Sikatua kwan a wɔfa so san sika ma	Canal de remboursement
+Used only if money must actually be refunded after debt reduction.	Fa di dwuma bere a ɛsɛ sɛ wosan sika ma ankasa wɔ aka a wɔatew so akyi nko ara.	Utilisé uniquement si un remboursement effectif reste dû après réduction de la dette.
+Direct-return authority:	Hokwan a wode gye nneɛma a wɔasan de aba ntɛm:	Autorisation de retour direct :
+submitting posts the return immediately, updates stock/quarantine, customer debt and any refund.	sɛ womane a, ɛkyerɛw nea wɔasan de aba no ntɛm, sesa stock, nea wɔayi ato nkyɛn, adetɔfo aka ne sika a wɔasan de ama.	la soumission valide le retour immédiatement et actualise le stock, la quarantaine, la dette du client et tout remboursement.
+Approval controlled:	Ɛhia mpene:	Soumis à approbation :
+submitting reserves the selected quantities only. No stock, debt or cash changes until an authorized reviewer approves it in the Approval Center.	sɛ womane a, ɛkora dodow a woapaw nko ara. Stock, aka ne sika nsesa kosi sɛ obi a ɔwɔ hokwan bepene so.	la soumission réserve seulement les quantités sélectionnées. Aucun changement de stock, dette ou trésorerie avant approbation par un réviseur autorisé.
+Return history	Nneɛma a wɔasan de aba kyerɛwtohɔ	Historique des retours
+Pending requests and posted returns remain linked to the original receipt.	Abisade a ɛretwɛn ne nea wɔakyerɛw no da so wɔ risit a edi kan no ho.	Les demandes en attente et retours validés restent liés au reçu original.
+Items	Nneɛma	Articles
+Result	Nea efii mu bae	Résultat
+Direct authority	Hokwan tẽẽ	Autorisation directe
+Waiting approval	Ɛretwɛn mpene	En attente d’approbation
+No customer return activity yet.	Adetɔfo nneɛma a wɔasan de aba kyerɛwtohɔ nni hɔ ɛ.	Aucun retour client pour le moment.
+SUPPLIER RETURNS	NNEƐMA A YƐASAN DE AMA ADETƆNFO	RETOURS FOURNISSEURS
+Return goods to suppliers without corrupting purchasing history.	San fa nneɛma ma adetɔnfo a wonsɛe adetɔ kyerɛwtohɔ dedaw.	Retournez les marchandises sans altérer l’historique des achats.
+Search by purchase reference, supplier invoice/reference, supplier name or phone. Select several purchase lines at once; MO9 reduces supplier debt first and records any supplier refund only after the controlled return posts.	Fa adetɔ nɔma, adetɔnfo ka krataa, din anaa telefon hwehwɛ. Paw nneɛma pii prɛko; MO9 di kan tew aka a yɛde adetɔnfo so na ɛkyerɛw sika a wɔasan de ama bere a wɔakyerɛw nea yɛasan de ama no akyi.	Recherchez par référence d’achat, facture fournisseur, nom ou téléphone. Sélectionnez plusieurs lignes ; MO9 réduit d’abord la dette fournisseur et enregistre le remboursement seulement après validation du retour.
+1. Find purchase items	1. Hwehwɛ nneɛma a woatɔ	1. Rechercher les articles achetés
+The original purchase remains immutable; the supplier return becomes its own linked accounting and stock record.	Adetɔ a edi kan no nsesa; nea yɛasan de ama no nya ne ho akontaabu ne stock kyerɛwtohɔ a ɛne nea edi kan no wɔ abusuabɔ.	L’achat original reste inchangé ; le retour crée un enregistrement comptable et de stock distinct et lié.
+Search purchases	Hwehwɛ adetɔ	Rechercher les achats
+2. Select items to return	2. Paw nneɛma a wobɛsan de ama	2. Sélectionner les articles à retourner
+Eligible quantity excludes quantities already returned or reserved in pending requests.	Dodow a ɛfata no nka nea yɛasan de ama anaa nea wɔakora ama abisade a ɛretwɛn ho.	La quantité admissible exclut les articles déjà retournés ou réservés par des demandes en attente.
+Purchased	Yɛatɔ	Acheté
+Reserved/returned	Wɔakora / wɔasan de ama	Réservé / retourné
+No purchase lines match this search.	Yɛanhu nneɛma a yɛatɔ a ɛne nhwehwɛmu no hyia.	Aucune ligne d’achat ne correspond.
+Supplier refund channel	Sikatua kwan a adetɔnfo fa so san sika ma	Canal de remboursement fournisseur
+Only used for value the supplier owes MO9 after reducing unpaid supplier debt.	Fa di dwuma ma sika a adetɔnfo de MO9 wɔ aka a yɛde no a wɔatew so akyi nko ara.	Utilisé uniquement pour le montant dû par le fournisseur à MO9 après réduction de sa dette impayée.
+Supplier return register	Nneɛma a yɛasan de ama adetɔnfo kyerɛwtohɔ	Registre des retours fournisseurs
+Every request preserves who requested it, who reviewed it and the final posted document.	Abisade biara sie nea obisae, nea ɔhwɛɛ mu ne krataa a etwa to.	Chaque demande conserve le demandeur, le réviseur et le document final validé.
+Supplier / purchase	Adetɔnfo / adetɔ	Fournisseur / achat
+Authority	Hokwan	Autorisation
+No supplier returns yet.	Nneɛma a yɛasan de ama adetɔnfo kyerɛwtohɔ nni hɔ ɛ.	Aucun retour fournisseur pour le moment.
+⇩ Download closings	⇩ Twe da no akontaabu	⇩ Télécharger les clôtures
+DAILY CONTROL	DA BIARA SOHWƐ	CONTRÔLE QUOTIDIEN
+Understand the day before you close it.	Hu da no dwumadi mu ansa na woato gua mu.	Comprenez les opérations du jour avant la clôture.
+Business date	Adwuma da	Date d’activité
+Load day	Bue da no nsɛm	Charger la journée
+Net sales after returns	Adetɔn sika a aka wɔ nea wɔasan de aba akyi	Ventes nettes après retours
+Credit created	Aka foforo	Crédit créé
+Debt collected	Aka a yɛagye	Créances encaissées
+Purchases received	Nneɛma a yɛatɔ a yɛagye	Achats réceptionnés
+Inventory losses	Nneɛma a ayera anaa asɛe	Pertes de stock
+Where today's money moved	Baabi a ɛnnɛ sika kɔe	Mouvements d’argent du jour
+Positive values are money into MO9; negative values are money out. Credit itself is not a payment channel.	Dodow a ɛboro zero yɛ sika a aba MO9 mu; nea ɛwɔ zero ase yɛ sika a afi mu. Aka ankasa nyɛ sikatua kwan.	Les valeurs positives sont des entrées d’argent ; les négatives, des sorties. Le crédit n’est pas un canal de paiement.
+Net payment movement	Sika a aba a wɔayi nea afi mu	Mouvement net des paiements
+Count independently. Do not copy the expected values without checking the real cash, MoMo, bank and card evidence.	Kan sika no ankasa. Nkɔfa dodow a MO9 hwɛ kwan no bere a wonhwɛɛ sika, MoMo, sikakorabea ne kaad adanse mu.	Comptez indépendamment. Ne recopiez pas les montants attendus sans vérifier les espèces, MoMo, banque et justificatifs de carte.
+Cash adjustments	Sika a ɛwɔ nsam nsiesie	Ajustements de caisse
+Optional · opening float, other cash in / out	Ɛnyɛ nhyɛ · sika a wode fi ase, sika foforo a aba / afi mu	Facultatif · fonds de caisse initial, autres entrées / sorties
+Opening cash float	Sika a ɛwɔ adaka mu bere a wufi ase	Fonds de caisse initial
+Cash already in the drawer before today's trading.	Sika a na ɛwɔ adaka mu ansa na ɛnnɛ gua fii ase.	Espèces déjà présentes avant l’activité du jour.
+Other cash in	Sika foforo a aba	Autres entrées de caisse
+Cash added outside recorded sales/collections.	Sika a wɔde aka ho a emfi adetɔn anaa aka a wɔagye mu.	Espèces ajoutées hors ventes et recouvrements enregistrés.
+Other cash out	Sika foforo a afi mu	Autres sorties de caisse
+Cash removed outside recorded expenses/payments.	Sika a wɔayi a ɛmfa ka a wɔabɔ anaa sikatua a wɔakyerɛw ho.	Espèces retirées hors dépenses et paiements enregistrés.
+Opening float + net recorded cash + other cash in − other cash out.	Sika a wode fi ase + sika a aba a wɔayi nea afi mu + sika foforo a aba − sika foforo a afi mu.	Fonds initial + flux net enregistré + autres entrées − autres sorties.
+Cash denomination counter	Sika nkrataa ne dwetɛ dodow kan	Comptage par coupure
+Optional · notes and coins	Ɛnyɛ nhyɛ · sika nkrataa ne dwetɛ	Facultatif · billets et pièces
+Enter the number of each note or coin. Apply the total only when your count is complete. You can still enter the cash total manually.	Kyerɛw sika krataa anaa dwetɛ su biara dodow. Fa ne nyinaa di dwuma bere a woakan awie nko ara. Wubetumi de wo nsa akyerɛw sika dodow nyinaa.	Saisissez le nombre de billets ou pièces de chaque valeur. Appliquez le total seulement après le comptage. Vous pouvez aussi saisir le montant manuellement.
+The original record is preserved. A different authorized reviewer must approve. Payment reversals use the original channels; a sale void returns remaining items through the chosen refund channel.	Wɔsie kyerɛwtohɔ a edi kan. Ɔhwɛfo foforo a ɔwɔ hokwan na ɛsɛ sɛ ɔpene so. Sikatua a wɔsan akyi fa akwan a edi kan so; adetɔn a wɔagyae no san de nneɛma a aka ba na wɔfa ɔkwan a wɔapaw so san sika ma.	L’enregistrement original est conservé. Un autre réviseur autorisé doit approuver. Les annulations de paiements utilisent les canaux d’origine ; une vente annulée restitue les articles restants et rembourse via le canal choisi.
+MO9 / BUSINESS TRANSACTIONS	MO9 / ADETƆ NE SIKATUA	MO9 / TRANSACTIONS COMMERCIALES
+MoMo payment requests	MoMo sikatua abisade	Demandes de paiement MoMo
+MoMo payment history	MoMo sikatua kyerɛwtohɔ	Historique des paiements MoMo
+Statutory rules	Mmara a aban ahyehyɛ	Règles légales
+CONTROLLED PAYROLL	ADWUMAYƐFO AKATUA SOHWƐ	PAIE CONTRÔLÉE
+Calculate, review, approve and reconcile salaries.	Bu akatua, hwɛ mu, pene so na fa toto sikatua ho.	Calculez, contrôlez, approuvez et rapprochez les salaires.
+Payroll workers	Adwumayɛfo a wɔwɔ akatua nhyehyɛe mu	Employés sur la paie
+Active / on-leave profiles	Wɔn a wɔreyɛ adwuma / wɔagye ahome	Profils actifs / en congé
+Latest gross	Akatua nyinaa a etwa to	Dernier brut
+Latest net	Akatua a aka a etwa to	Dernier net
+After employee deductions	Bere a wɔatew adwumayɛfo sika so akyi	Après retenues salariales
+Latest payroll balance	Akatua a ɛkae a etwa to	Dernier solde de paie
+Open a payroll month	Bue ɔsram akatua	Ouvrir un mois de paie
+Existing months reopen safely; locked months are never recalculated.	Wobetumi asan abue ɔsram a ɛwɔ hɔ; wɔnsan mmu ɔsram a wɔato mu no akatua bio.	Les mois existants peuvent être rouverts ; les mois verrouillés ne sont jamais recalculés.
+Open payroll	Bue akatua	Ouvrir la paie
+CURRENT STATUTORY VERSION	MMARA A ƐREYƐ ADWUMA SEESEI	VERSION LÉGALE ACTUELLE
+Employee SSNIT	Adwumayɛfo SSNIT	SSNIT salarié
+Employer pension	Adwumawura pɛnhyen sika	Retraite employeur
+Max insurable	Sika a wɔde bu insurance a ɛdɔɔso koraa	Plafond assurable
+Non-resident rate	Nea ɔnte ɔman no mu ɔha mu nkyɛmu	Taux non-résident
+Payroll periods	Akatua bere	Périodes de paie
+Review history and payment progress	Hwɛ kyerɛwtohɔ ne sɛnea sikatua rekɔ	Consulter l’historique et l’avancement des paiements
+Matching	Ɛhyia	Concordant
+Shortage	Nea ayera	Manquant
+Excess	Nea ɛboro so	Excédent
+Reason required	Ɛsɛ sɛ wokyerɛ nea enti	Motif obligatoire
+Main branch	Adwumayɛ beae titiriw	Site principal

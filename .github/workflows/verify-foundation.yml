@@ -46,6 +46,12 @@ jobs:
       - run: python scripts/identity_audit.py
       - run: python -m compileall -q config core marketplace scripts native/scripts
       - run: python manage.py check
+      - name: Audit missing translation candidates
+        run: python scripts/audit_languages.py > /tmp/mo9-language-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: language-coverage-audit
+          path: /tmp/mo9-language-audit.json
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py migrate --noinput
       - run: python scripts/prepare_logo.py

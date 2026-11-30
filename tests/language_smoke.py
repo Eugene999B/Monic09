@@ -27,6 +27,12 @@ with sync_playwright() as p:
             box=page.locator(".topbar [data-language-switch]").bounding_box()
             assert box and box["height"]<=45,(width,box)
             if width<761: assert box["width"]<=70,(width,box)
+            if code != "en":
+                for path, english in (("/parties/?kind=supplier","The people behind your supply."),("/stock-counts/","Start an inventory verification"),("/search/","No matching products.")):
+                    response=page.goto(BASE+path)
+                    assert response and response.ok,(path,response.status if response else None)
+                    expect(page.locator("html")).to_have_attribute("lang",code)
+                    assert english not in page.locator("main").inner_text(),(path,english,code)
             page.goto(BASE+"/inventory/")
             expect(page.locator("html")).to_have_attribute("lang",code)
             page.goto(BASE+"/workspace/")
