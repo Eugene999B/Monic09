@@ -30,7 +30,7 @@
 <article class="panel receipt document-receipt">
 <header class="receipt-header">
 <div class="brand receipt-brand">{% include "brand.html" %}</div>
-<div class="receipt-title-block"><p class="receipt-kind">{{ doc.get_kind_display }}</p><h2>{{ doc.reference }}</h2><span>{{ doc.created_at|date:"d F Y, H:i" }}</span></div>
+<div class="receipt-title-block"><p class="receipt-kind">{{ doc.get_kind_display|mo9_translate }}</p><h2>{{ doc.reference }}</h2><span>{{ doc.created_at|date:"d F Y, H:i" }}</span></div>
 </header>
 
 <div class="receipt-business-bar">

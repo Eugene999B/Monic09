@@ -14,6 +14,7 @@ from .brand_art import official_logo_bytes, print_fonts
 from .document_verification import new_file_url, qr_png, register_file
 from .models import Company
 from .services import balance
+from .language_catalog import tr
 
 
 INK = colors.HexColor("#182B46")
@@ -130,7 +131,7 @@ def render_receipt_pdf(document, format_name="a4"):
     logo = _logo(43 * mm if not thermal else 39 * mm, 15 * mm if not thermal else 13 * mm)
     company_name = Paragraph(f"<b>{_text(company.name)}</b><br/><font color='#526076'>{_text(_business_contacts(company))}</font>", body)
     receipt_title = Paragraph(
-        f"<font color='#203B61'><b>{_text(document.get_kind_display().upper())}</b></font><br/>"
+        f"<font color='#203B61'><b>{_text(tr(document.get_kind_display()).upper())}</b></font><br/>"
         f"<b>{_text(document.reference)}</b><br/>"
         f"<font color='#526076'>{_text(timezone.localtime(document.created_at).strftime('%d %B %Y, %H:%M'))}</font>",
         right_style if not thermal else center,
@@ -208,9 +209,9 @@ def render_receipt_pdf(document, format_name="a4"):
     line_rows = []
     if thermal:
         line_rows.append([
-            Paragraph("<b>ITEM</b>", small),
-            Paragraph("<b>QTY</b>", small),
-            Paragraph("<b>TOTAL</b>", right_style),
+            Paragraph("<b>"+_text(tr("Item")).upper()+"</b>", small),
+            Paragraph("<b>"+_text(tr("Qty")).upper()+"</b>", small),
+            Paragraph("<b>"+_text(tr("TOTAL"))+"</b>", right_style),
         ])
         for line in document.lines.all():
             item = f"<b>{_text(line.description)}</b><br/><font color='#526076'>{_text(_mode(line.mode))} @ {line.unit_price}</font>"
@@ -225,8 +226,8 @@ def render_receipt_pdf(document, format_name="a4"):
         widths = [page_width * .58, page_width * .16, page_width * .26]
     else:
         line_rows.append([
-            Paragraph("<b>ITEM</b>", small), Paragraph("<b>MODE</b>", small),
-            Paragraph("<b>QTY</b>", small), Paragraph("<b>PRICE</b>", right_style),
+            Paragraph("<b>ITEM</b>", small), Paragraph("<b>"+_text(tr("Mode")).upper()+"</b>", small),
+            Paragraph("<b>QTY</b>", small), Paragraph("<b>"+_text(tr("Price")).upper()+"</b>", right_style),
             Paragraph("<b>TOTAL</b>", right_style),
         ])
         for line in document.lines.all():
@@ -309,7 +310,7 @@ def render_receipt_pdf(document, format_name="a4"):
             label += f" - {payment.reference}"
         totals.append([label, _money(company, payment.amount)])
 
-    total_rows = [[Paragraph(_text(label), small), Paragraph(f"<b>{_text(value)}</b>", right_style)] for label, value in totals]
+    total_rows = [[Paragraph(_text(tr(label)), small), Paragraph(f"<b>{_text(value)}</b>", right_style)] for label, value in totals]
     totals_table = Table(total_rows, colWidths=[page_width * .6, page_width * .4])
     totals_table.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), SOFT),
@@ -338,7 +339,7 @@ def render_receipt_pdf(document, format_name="a4"):
     qr_size = 29 * mm if thermal else 32 * mm
     qr = Image(io.BytesIO(qr_png(verify_url)), width=qr_size, height=qr_size)
     qr.hAlign = "CENTER"
-    story.append(KeepTogether([Spacer(1, 3 * mm), qr, Paragraph("<b>Scan to verify this document</b>", center)]))
+    story.append(KeepTogether([Spacer(1, 3 * mm), qr, Paragraph("<b>"+_text(tr("Scan to verify this document"))+"</b>", center)]))
     pdf.build(story)
     register_file(token, output.getvalue(), "pdf", document)
 

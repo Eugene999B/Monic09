@@ -12,3 +12,8 @@ def lookup(source, code):
     if code not in ("tw", "fr"):
         return original
     return CATALOG.get(original, {}).get(code, original)
+
+
+def tr(source):
+    from django.utils.translation import get_language
+    return lookup(source, (get_language() or "en").split("-")[0])

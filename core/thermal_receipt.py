@@ -16,6 +16,7 @@ from PIL import Image as PILImage
 from .brand_art import official_logo_bytes, print_fonts
 from .document_verification import new_file_url, qr_png, register_file
 from .services import balance
+from .language_catalog import tr
 
 def text(value):
     return escape(str(value if value is not None else "")).replace("\n", "<br/>")
@@ -53,7 +54,7 @@ def render_thermal_receipt(document, company, format_name):
         story.append(HRFlowable(width="100%",thickness=weight,color=black,spaceBefore=3,spaceAfter=3))
     def row(label,value,heavy=False):
         # Values retain a generous column; extremely long references can wrap.
-        t=Table([[p(label,item if heavy else small),p(value,right if heavy else style("thermal-value",base,align=TA_RIGHT))]],colWidths=[width*.45,width*.55])
+        t=Table([[p(tr(label),item if heavy else small),p(value,right if heavy else style("thermal-value",base,align=TA_RIGHT))]],colWidths=[width*.45,width*.55])
         t.setStyle(TableStyle([("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),0),("RIGHTPADDING",(0,0),(-1,-1),0),("TOPPADDING",(0,0),(-1,-1),2),("BOTTOMPADDING",(0,0),(-1,-1),2)]))
         return t
     def money(value):
@@ -80,49 +81,49 @@ def render_thermal_receipt(document, company, format_name):
     contacts=" / ".join(x.strip() for x in (company.phone,company.secondary_phone) if x and x.strip())
     if contacts: story.append(p(contacts,tinycenter))
     rule(1)
-    story.extend([p(document.get_kind_display().upper()+" RECEIPT",heading),p(document.reference,center),p(timezone.localtime(document.created_at).strftime("%d %b %Y · %H:%M"),tinycenter)])
+    story.extend([p(tr(document.get_kind_display().upper()+" RECEIPT"),heading),p(document.reference,center),p(timezone.localtime(document.created_at).strftime("%d %b %Y · %H:%M"),tinycenter)])
     rule()
     if document.party:
         label="Supplier / creditor" if document.kind in ("purchase","creditor_charge","supplier_return","supplier_payment") else "Customer"
-        story.append(Paragraph("<b>"+text(label)+":</b> "+text(document.party.name),body))
+        story.append(Paragraph("<b>"+text(tr(label))+":</b> "+text(document.party.name),body))
         if company.receipt_show_contact_phone and document.party.phone: story.append(p(document.party.phone,small))
     if company.receipt_show_staff:
         staff=document.created_by.get_full_name() or document.created_by.username
-        story.append(Paragraph("<b>Staff:</b> "+text(staff),small))
+        story.append(Paragraph(" <b>"+text(tr("Staff:"))+"</b> "+text(staff),small))
     if document.document_date: story.append(row("Invoice date",document.document_date.strftime("%d %b %Y")))
-    if document.external_reference: story.append(Paragraph("<b>Supplier ref:</b> "+text(document.external_reference),small))
+    if document.external_reference: story.append(Paragraph(" <b>"+text(tr("Supplier ref:"))+"</b> "+text(document.external_reference),small))
     if document.due_date: story.append(row("Due date",document.due_date.strftime("%d %b %Y")))
-    if document.original_id: story.append(Paragraph("<b>Original:</b> "+text(document.original.reference),small))
+    if document.original_id: story.append(Paragraph(" <b>"+text(tr("Original:"))+"</b> "+text(document.original.reference),small))
     modes={"retail_pack":"Retail pack","retail_unit":"Retail","wholesale_pack":"Wholesale pack","wholesale_unit":"Wholesale","writeoff":"Write-off"}
     lines=list(document.lines.all())
     if lines:
-        rule();story.append(p("ITEMS",cap));gap(3)
+        rule();story.append(p(tr("ITEMS"),cap));gap(3)
         for line in lines:
             quantity=str(line.quantity)+(" x "+str(line.factor) if line.factor>1 else "")
-            detail=quantity+" @ "+f"{line.unit_price:,.2f}"+" · "+modes.get(line.mode,line.mode.replace("_"," ").title())
+            detail=quantity+" @ "+f"{line.unit_price:,.2f}"+" · "+tr(modes.get(line.mode,line.mode.replace("_"," ").title()))
             entries=[p(line.description,item)]
             if narrow:
                 entries.extend([p(detail,small),p(money(line.total),right)])
             else:
                 entries.append(row(detail,money(line.total),True))
             if line.discount_percent:
-                entries.append(p("Discount: "+f"{line.discount_percent:g}%" + (" · List "+f"{line.list_price:,.2f}" if line.list_price is not None else ""),small))
+                entries.append(p(tr("Discount:")+" "+f"{line.discount_percent:g}%" + (" · List "+f"{line.list_price:,.2f}" if line.list_price is not None else ""),small))
             elif line.list_price is not None and line.list_price!=line.unit_price:
-                entries.append(p("List price: "+f"{line.list_price:,.2f}",small))
+                entries.append(p(tr("List price:")+" "+f"{line.list_price:,.2f}",small))
             entries.extend([Spacer(1,2),HRFlowable(width="100%",thickness=.3,color=black,spaceBefore=1,spaceAfter=3)])
             story.append(KeepTogether(entries))
     elif not document.note:
-        gap(4);story.append(p(document.get_kind_display(),body))
+        gap(4);story.append(p(tr(document.get_kind_display()),body))
     if document.kind=="supplier_payment":
         allocations=list(document.allocations.select_related("invoice"))
         if allocations:
-            rule();story.append(p("APPLIED TO BILLS",cap))
+            rule();story.append(p(tr("APPLIED TO BILLS"),cap))
             for allocation in allocations:
                 invoice=allocation.invoice
                 story.append(KeepTogether([p(invoice.reference,item),row(invoice.external_reference or "Applied",money(allocation.amount))]))
     rule(1)
     total_label={"inventory_writeoff":"INVENTORY LOSS","creditor_charge":"BILL TOTAL","supplier_payment":"PAYMENT TOTAL"}.get(document.kind,"TOTAL")
-    totalbox=Table([[p(total_label,style("thermal-total-label",9,bold,TA_CENTER))],[p(money(document.total),grand)]],colWidths=[width])
+    totalbox=Table([[p(tr(total_label),style("thermal-total-label",9,bold,TA_CENTER))],[p(money(document.total),grand)]],colWidths=[width])
     totalbox.setStyle(TableStyle([("BOX",(0,0),(-1,-1),1,black),("TOPPADDING",(0,0),(-1,-1),4),("BOTTOMPADDING",(0,0),(-1,-1),4),("LEFTPADDING",(0,0),(-1,-1),2),("RIGHTPADDING",(0,0),(-1,-1),2)]))
     story.append(totalbox);gap(4)
     if document.kind not in ("inventory_writeoff","creditor_charge","supplier_payment"):
@@ -131,19 +132,19 @@ def render_thermal_receipt(document, company, format_name):
         story.append(row("Current outstanding",money(balance(document)),True))
     payments=list(document.payments.all())
     if payments:
-        gap(4);story.append(p("PAYMENT DETAILS",cap))
+        gap(4);story.append(p(tr("PAYMENT DETAILS"),cap))
         for payment in payments:
             parts=[row(payment.get_method_display(),money(payment.amount))]
             if company.receipt_show_payment_reference and payment.reference:
-                parts.append(Paragraph("<b>Ref:</b> "+text(payment.reference),small))
+                parts.append(Paragraph(" <b>"+text(tr("Ref:"))+"</b> "+text(payment.reference),small))
             story.append(KeepTogether(parts))
     if document.note:
-        rule();story.append(Paragraph("<b>Note:</b> "+text(document.note),small))
+        rule();story.append(Paragraph(" <b>"+text(tr("Note:"))+"</b> "+text(document.note),small))
     rule()
     qr_size=(33 if narrow else 38)*mm
     qr=Image(io.BytesIO(qr_png(verify_url)),width=qr_size,height=qr_size)
     qr.hAlign="CENTER"
-    footer=[qr,p("Scan to verify this receipt",style("thermal-verify",8.5,bold,TA_CENTER)),Spacer(1,4)]
+    footer=[qr,p(tr("Scan to verify this receipt"),style("thermal-verify",8.5,bold,TA_CENTER)),Spacer(1,4)]
     if company.receipt_footer: footer.append(p(company.receipt_footer,tinycenter))
     story.append(KeepTogether(footer))
     # Measure the real content. KeepTogether's wrap returns an artificial height;

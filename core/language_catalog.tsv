@@ -1,4 +1,3 @@
-# English | Asante Twi | French
 Display language	Kasa a wopɛ	Langue d’affichage
 Apply language	Fa kasa yi di dwuma	Appliquer la langue
 Choose the language used on this device.	Paw kasa a wopɛ sɛ wode di dwuma wɔ afiri yi so.	Choisissez la langue utilisée sur cet appareil.
@@ -118,7 +117,7 @@ Next	Nea edi hɔ	Suivant
 Previous	Nea edi kan	Précédent
 ← Previous	← Nea edi kan	← Précédent
 Next →	Nea edi hɔ →	Suivant →
-Print	Twi krataa	Imprimer
+Print	Tintim	Imprimer
 Download	Twe fa	Télécharger
 Export	Fa fi mu	Exporter
 Import	Fa ba mu	Importer
@@ -375,7 +374,7 @@ PDF report	PDF amanneɛbɔ	Rapport PDF
 Excel workbook	Excel fael	Classeur Excel
 Word document	Word krataa	Document Word
 CSV data	CSV nsɛm	Données CSV
-Print or share	Twi krataa anaa kyɛ	Imprimer ou partager
+Print or share	Tintim anaa kyɛ	Imprimer ou partager
 Filter and analyse	Paw nsɛm na hwehwɛ mu	Filtrer et analyser
 Edit and format	Siesie na hyehyɛ	Modifier et mettre en forme
 Import or process	Fa ba mu anaa di ho dwuma	Importer ou traiter
@@ -424,3 +423,112 @@ We couldn't find that record.	Yɛanhu saa kyerɛwtohɔ no.	Nous n’avons pas tr
 This action needs different access.	Saa adwuma yi hia hokwan foforo.	Cette action nécessite une autre autorisation.
 Dark mode	Sum kwan	Mode sombre
 Light mode	Hann kwan	Mode clair
+Too many attempts. Please wait 15 minutes.	Woasɔ ahwɛ bebree. Twɛn simma 15.	Trop de tentatives. Patientez 15 minutes.
+The username, phone number or password is incorrect.	Wo din, telefon nɔma anaa ahintasɛm no nyɛ nokware.	L’identifiant, le numéro de téléphone ou le mot de passe est incorrect.
+That authenticator code is not valid.	Koodu a woakyerɛw no nyɛ nokware.	Ce code d’authentification est invalide.
+Security verification	Ahobammɔ mu nhwehwɛmu	Vérification de sécurité
+Set up two-step verification	Hyehyɛ ahobammɔ anammɔn abien	Configurer la vérification en deux étapes
+Enter your authenticator code	Kyerɛw wo ahobammɔ koodu	Saisissez votre code d’authentification
+Six-digit authenticator code	Ahobammɔ koodu a nɔma asia wom	Code d’authentification à six chiffres
+Setup key	Kii a wɔde hyehyɛ	Clé de configuration
+Finish security setup	Wie ahobammɔ nhyehyɛe	Terminer la configuration de sécurité
+Verify and continue	Hwɛ mu na toa so	Vérifier et continuer
+Forgot your password?	Wo werɛ afi wo ahintasɛm?	Mot de passe oublié ?
+Staff username	Adwumayɛfo din a ɔde kɔ mu	Identifiant du personnel
+Recovery method	Kwan a wobɛfa so anya wo akawnt bio	Méthode de récupération
+Request recovery code	Bisa koodu a wode bɛsan akɔ mu	Demander un code de récupération
+Enter your mobile number to continue.	Kyerɛw wo telefon nɔma na toa so.	Saisissez votre numéro de mobile pour continuer.
+Mobile number	Telefon nɔma	Numéro de mobile
+Use your Ghana mobile number to sign in or register.	Fa wo Ghana telefon nɔma kɔ mu anaa bue akawnt.	Utilisez votre numéro de mobile ghanéen pour vous connecter ou vous inscrire.
+Already have a password?	Wowɔ ahintasɛm dedaw?	Vous avez déjà un mot de passe ?
+← Back to MO9 Market	← San kɔ MO9 gua so	← Retour à la boutique MO9
+Continue with Google	Fa Google toa so	Continuer avec Google
+SECURE CUSTOMER ACCESS	ADETƆFO AKAWNT AHOBAMMƆ	ACCÈS CLIENT SÉCURISÉ
+or continue with your number	anaa fa wo nɔma toa so	ou continuez avec votre numéro
+← Settings centre	← Nhyehyɛe beae	← Centre de paramètres
+Cookie choices	Cookie nhyehyɛe	Choix des cookies
+YOUR CHOICE	NEA WOAPAW	VOTRE CHOIX
+A few words about cookies.	Cookie ho nsɛm kakra.	Quelques mots sur les cookies.
+Read our privacy notice	Kenkan yɛn ahintasɛm ho amanneɛbɔ	Lire notre avis de confidentialité
+Essential	Nea ɛho hia	Essentiels
+Preferences	Nea wopɛ	Préférences
+Website analytics	Wɛbsaet dwumadi nhwehwɛmu	Statistiques du site
+Save my choices	Sie nea mapaw	Enregistrer mes choix
+Essential only	Nea ɛho hia nko ara	Essentiels uniquement
+Choose cookies	Paw cookies	Choisir les cookies
+Accept available cookies	Gye cookies a ɛwɔ hɔ tom	Accepter les cookies disponibles
+Send a message in three simple steps.	Fa anammɔn abiɛsa mane nkra.	Envoyez un message en trois étapes.
+Configured SMS sender:	Din a SMS fi ne hɔ:	Expéditeur SMS configuré :
+Select an audience from this business location.	Paw wɔn a wɔbɛgye nkra wɔ adwumayɛ beae yi.	Choisissez les destinataires de ce site.
+No customers with saved phone numbers yet.	Adetɔfo a wɔasie wɔn telefon nɔma nni hɔ ɛ.	Aucun client avec un numéro de téléphone enregistré.
+No staff phone numbers configured.	Wɔnhyehyɛɛ adwumayɛfo telefon nɔma biara.	Aucun numéro du personnel configuré.
+These staff are intended recipients.	Adwumayɛfo yi na mepɛ sɛ wɔgye nkra no.	Ces employés sont bien les destinataires.
+Choose a template or type your own.	Paw nkra nhwɛso anaa kyerɛw wo de.	Choisissez un modèle ou rédigez votre message.
+Do not include passwords, PINs or verification codes.	Mfa ahintasɛm, PIN anaa ahobammɔ koodu nka ho.	N’incluez pas de mots de passe, de codes PIN ni de codes de vérification.
+Review recipient names and numbers	Hwɛ wɔn a wɔbɛgye nkra no din ne wɔn nɔma mu	Vérifier les noms et numéros des destinataires
+I confirm the recipients are eligible and the message is correct.	Mesi so dua sɛ ɛfata sɛ nnipa yi gye nkra no, na nkra no teɛ.	Je confirme que les destinataires sont autorisés et que le message est correct.
+Write your message first.	Di kan kyerɛw wo nkra.	Rédigez d’abord votre message.
+Choose 1–200 recipients and confirm staff eligibility.	Paw nnipa 1–200 na si adwumayɛfo no hokwan so dua.	Sélectionnez 1 à 200 destinataires et confirmez leur admissibilité.
+Processing…	Ɛreyɛ adwuma…	Traitement en cours…
+Searching…	Ɛrehwehwɛ…	Recherche en cours…
+No matching product	Yɛanhu ade a ɛne no hyia	Aucun produit correspondant
+Find a product	Hwehwɛ ade	Trouver un produit
+Finding the closest product matches.	Yɛrehwehwɛ nneɛma a ɛne nea wopɛ hyia.	Recherche des produits correspondants.
+Try another product name, SKU, barcode or category.	Sɔ ade din foforo, SKU, barcode anaa nkyekyɛmu hwɛ.	Essayez un autre nom, SKU, code-barres ou catégorie.
+Check amount	Hwɛ sika dodow	Vérifier le montant
+Sending SMS…	SMS no rekɔ…	Envoi du SMS…
+Delivered ✓	Adu hɔ ✓	Livré ✓
+SMS sent ✓	Wɔamane SMS ✓	SMS envoyé ✓
+Payment recorded	Wɔakyerɛw sikatua no	Paiement enregistré
+Receipt ready	Risit no ayɛ krado	Reçu prêt
+Print receipt	Tintim risit	Imprimer le reçu
+Send SMS receipt	Mane risit wɔ SMS mu	Envoyer le reçu par SMS
+A4 PDF	A4 PDF	PDF A4
+A4 PDF / print	A4 PDF / tintim	PDF A4 / impression
+Thermal 80mm PDF	Thermal 80mm PDF	PDF thermique 80 mm
+Thermal 58mm PDF	Thermal 58mm PDF	PDF thermique 58 mm
+Open full receipt	Bue risit no nyinaa	Ouvrir le reçu complet
+Start next sale	Fi adetɔn foforo ase	Commencer la vente suivante
+Hold sale	Gyae adetɔn no kakra	Mettre la vente en attente
+Receipt delivery	Risit a wɔde kɔma	Envoi du reçu
+No payment recorded at posting	Wɔankyerɛw sikatua biara saa bere no	Aucun paiement enregistré à la validation
+Original sale value	Adetɔn no bo ankasa	Valeur initiale de la vente
+Paid when posted	Sika a wɔtuae bere a wɔkyerɛwee	Payé à la validation
+Payment due:	Ka a ɛsɛ sɛ wotua:	Paiement dû :
+Note:	Nsɛm:	Note :
+Staff:	Adwumayɛfo:	Personnel :
+Supplier ref:	Adetɔnfo nɔma:	Réf. fournisseur :
+Original:	Nea edi kan:	Original :
+Ref:	Nɔma:	Réf. :
+Discount:	Bo a wɔatew so:	Remise :
+List price:	Bo a wɔakyerɛ:	Prix catalogue :
+Invoice date	Ka krataa da	Date de facture
+Supplier / creditor	Adetɔnfo / nea yɛde no ka	Fournisseur / créancier
+Write-off	Yi fi akontaabu mu	Sortie pour perte
+APPLIED TO BILLS	AKA NKRATAA A WƆATUA	AFFECTATION AUX FACTURES
+Applied	Wɔde atua ka	Affecté
+INVENTORY LOSS	NNEƐMA A ASƐE BO	PERTE DE STOCK
+BILL TOTAL	KA NO NYINAA	TOTAL FACTURE
+PAYMENT TOTAL	SIKATUA NO NYINAA	TOTAL PAIEMENT
+CREDITOR BILL RECEIPT	KA KRATAA RISIT	REÇU DE FACTURE FOURNISSEUR
+RETURN RECEIPT	ADE A WƆASAN DE ABA RISIT	REÇU DE RETOUR
+SUPPLIER RETURN RECEIPT	ADETƆNFO ADE A WƆASAN DE AMA RISIT	REÇU DE RETOUR FOURNISSEUR
+INVENTORY WRITE-OFF RECEIPT	NNEƐMA A WƆAYI AFI MU RISIT	REÇU DE SORTIE DE STOCK
+EXPENSE RECEIPT	KA A YƐABƆ RISIT	REÇU DE DÉPENSE
+DEBT PAYMENT RECEIPT	KA TUA RISIT	REÇU DE RÈGLEMENT DE DETTE
+SUPPLIER PAYMENT RECEIPT	ADETƆNFO KA TUA RISIT	REÇU DE PAIEMENT FOURNISSEUR
+REVERSAL RECEIPT	AKONTAABU A WƆASAN AKYI RISIT	REÇU DE CONTREPASSATION
+Select the original downloaded file. It stays on your device.	Paw fael ankasa a wotwee no. Ɛbɛka wo afiri no so.	Sélectionnez le fichier téléchargé d’origine. Il reste sur votre appareil.
+A valid QR identifies an issued record, not proof that a printed or edited copy is unchanged or that payment has cleared.	QR a ɛyɛ nokware kyerɛ krataa a wɔde ama. Ɛnkyerɛ sɛ wɔansesa krataa a wɔatintim anaa wɔasiesie, anaa sɛ sikatua no awie.	Un QR valide identifie un document émis, mais ne prouve ni qu’une copie imprimée ou modifiée est intacte ni que le paiement a été réglé.
+Contact the business →	Frɛ adwumakuw no →	Contacter l’entreprise →
+Exact match — original issued file.	Ɛhyia pɛpɛɛpɛ — fael ankasa a wɔde mae.	Correspondance exacte — fichier original émis.
+Does not match the issued file.	Ɛne fael a wɔde mae no nhyia.	Ne correspond pas au fichier émis.
+Checking file…	Yɛrehwɛ fael no mu…	Vérification du fichier…
+Find the products you need, whether you're shopping for yourself or sourcing stock for your business.	Hwehwɛ nneɛma a wuhia, sɛ woretɔ ama wo ho anaa w’adwuma.	Trouvez les produits dont vous avez besoin, pour vous-même ou pour votre entreprise.
+Order requests are confirmed by our team. No online payment required.	Yɛn adwumayɛfo na wɔsi adetɔ a woahyɛ so dua. Ɛnhia sɛ wutua sika wɔ intanɛt so.	Notre équipe confirme les demandes de commande. Aucun paiement en ligne requis.
+Browse individually priced items	Hwɛ nneɛma a ɛwɔ wɔn bo ankorankoro	Parcourez les articles vendus à l’unité
+Explore wholesale-priced listings	Hwɛ nneɛma a wɔtɔn bebree bo	Découvrez les articles au prix de gros
+Get help with your next order	Nya mmoa wɔ w’adetɔ a edi hɔ ho	Obtenez de l’aide pour votre prochaine commande
+Try a different search or clear the filters to discover more products.	Sɔ nhwehwɛmu foforo hwɛ anaa pepa nea woapaw.	Essayez une autre recherche ou effacez les filtres.
+Your account may not have permission or an assigned active location. Ask your administrator.	Ebia wo akawnt nni hokwan anaa adwumayɛ beae a ɛreyɛ adwuma. Bisa wo sohwɛfo.	Votre compte peut manquer d’autorisation ou de site actif attribué. Contactez votre administrateur.
+It may belong to another location or the link may be incorrect.	Ebia ɛwɔ beae foforo anaa link no nyɛ nokware.	Il peut appartenir à un autre site ou le lien peut être incorrect.
