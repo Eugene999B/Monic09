@@ -49,12 +49,13 @@ jobs:
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py migrate --noinput
       - run: python scripts/prepare_logo.py
+      - run: python scripts/build_language_js.py
       - run: python native/scripts/branding.py --channel customer
       - run: python native/scripts/branding.py --channel staff
       - run: python manage.py collectstatic --noinput
       - run: node --test native/mobile/tests/profiles.test.mjs native/desktop/tests/security.test.cjs
       - name: Test isolated brand, routing and transaction controls
-        run: python manage.py test core.test_branding core.test_document_verification core.test_grove_surfaces core.test_staff_login_routes core.test_sms_center_mo9 core.test_domain_routing core.test_financial_integrity core.test_security_hardening core.test_manual_momo marketplace.test_manual_order_mode marketplace.test_storefront_refresh core.test_pos_payment_flow marketplace.test_checkout_controls --noinput
+        run: python manage.py test core.test_branding core.test_document_verification core.test_language core.test_grove_surfaces core.test_staff_login_routes core.test_sms_center_mo9 core.test_domain_routing core.test_financial_integrity core.test_security_hardening core.test_manual_momo marketplace.test_manual_order_mode marketplace.test_storefront_refresh core.test_pos_payment_flow marketplace.test_checkout_controls --noinput
 
       - name: Install browser for theme verification
         run: python -m playwright install --with-deps chromium

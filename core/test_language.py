@@ -1,0 +1,35 @@
+from django.core.management import call_command
+from django.test import Client, TestCase
+from django.template import Template, Context
+from .language_catalog import CATALOG, lookup
+from .language_loader import instrument
+
+class LanguageTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("bootstrap")
+    def test_switch_persists_across_public_surfaces(self):
+        for code, password, market in (("tw","Ahintasɛm","Nneɛma nyinaa"),("fr","Mot de passe","Tous les produits"),("en","Password","All products")):
+            with self.subTest(code=code):
+                self.assertRedirects(self.client.post("/language/",{"language":code,"next":"/login/"}),"/login/")
+                page=self.client.get("/login/")
+                self.assertEqual(page["Content-Language"],code)
+                self.assertContains(page,password)
+                self.assertContains(page,'name="password"')
+                self.assertContains(self.client.get("/market/"),market)
+                self.assertContains(self.client.get("/"),'lang="'+code+'"')
+    def test_security_and_redirect(self):
+        self.assertEqual(self.client.get("/language/").status_code,405)
+        self.assertEqual(self.client.post("/language/",{"language":"invalid"}).status_code,400)
+        self.assertEqual(self.client.post("/language/",{"language":"fr","next":"//evil.example/"})["Location"],"/")
+        self.assertEqual(Client(enforce_csrf_checks=True).post("/language/",{"language":"tw"}).status_code,403)
+    def test_static_labels_not_data_or_implicit_option_values(self):
+        source='<p>Cash</p><p>{{ name }}</p><select><option>Cash</option><option value="cash">Cash</option></select><script>const a="<p>Cash</p>";</script>'
+        result=Template(instrument(source)).render(Context({"mo9_language":"fr","name":"Cash"}))
+        self.assertIn("<p>Espèces</p><p>Cash</p>",result)
+        self.assertIn('<option>Cash</option><option value="cash">Espèces</option>',result)
+        self.assertIn('const a="<p>Cash</p>"',result)
+    def test_catalogue(self):
+        self.assertGreater(len(CATALOG),500)
+        self.assertEqual(lookup("Unknown product", "tw"),"Unknown product")
+        self.assertTrue(all(x["tw"] and x["fr"] for x in CATALOG.values()))

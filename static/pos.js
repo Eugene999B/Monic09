@@ -519,13 +519,13 @@
     const heading = catalogStatus.querySelector("h3");
     const copy = catalogStatus.querySelector("p");
     if (mode === "loading") {
-      if (heading) heading.textContent = "Searching…";
-      if (copy) copy.textContent = "Finding the closest product matches.";
+      if (heading) heading.textContent = (window.mo9Text?.("Searching…") || "Searching…");
+      if (copy) copy.textContent = (window.mo9Text?.("Finding the closest product matches.") || "Finding the closest product matches.");
     } else if (mode === "empty") {
-      if (heading) heading.textContent = "No matching product";
-      if (copy) copy.textContent = text || "Try another product name, SKU, barcode or category.";
+      if (heading) heading.textContent = (window.mo9Text?.("No matching product") || "No matching product");
+      if (copy) copy.textContent = text || (window.mo9Text?.("Try another product name, SKU, barcode or category.") || "Try another product name, SKU, barcode or category.");
     } else if (mode === "idle") {
-      if (heading) heading.textContent = "Find a product";
+      if (heading) heading.textContent = (window.mo9Text?.("Find a product") || "Find a product");
       if (copy) copy.textContent = "Search, choose the item, and it goes straight into the current sale.";
     }
   }
@@ -1017,7 +1017,7 @@
         deposit.textContent = root.dataset.currency + " " + formatted(depositCents);
         balance.textContent = root.dataset.currency + " " + formatted(Math.max(0, total() - depositCents));
       } catch (_) {
-        deposit.textContent = "Check amount";
+        deposit.textContent = (window.mo9Text?.("Check amount") || "Check amount");
         balance.textContent = "—";
       }
     }
@@ -1596,9 +1596,9 @@
       const smsFailed = ["failed", "undelivered", "expired", "unknown"].includes(result.sms_status);
       receiptSmsButton.disabled = smsDone || !result.can_send_sms;
       receiptSmsButton.textContent = result.sms_status === "delivered"
-        ? "Delivered ✓"
+        ? (window.mo9Text?.("Delivered ✓") || "Delivered ✓")
         : smsDone
-        ? "SMS sent ✓"
+        ? (window.mo9Text?.("SMS sent ✓") || "SMS sent ✓")
         : smsFailed
         ? "Retry SMS"
         : result.can_send_sms
@@ -1672,10 +1672,10 @@
     if (!lastCompletedSale?.document_id || !receiptSmsButton) return;
     setSuccessStatus("");
     receiptSmsButton.disabled = true;
-    receiptSmsButton.textContent = "Sending SMS…";
+    receiptSmsButton.textContent = (window.mo9Text?.("Sending SMS…") || "Sending SMS…");
     try {
       const result = await api("/api/documents/" + lastCompletedSale.document_id + "/send-sms/", {});
-      receiptSmsButton.textContent = result.status === "delivered" ? "Delivered ✓" : "SMS sent ✓";
+      receiptSmsButton.textContent = result.status === "delivered" ? (window.mo9Text?.("Delivered ✓") || "Delivered ✓") : (window.mo9Text?.("SMS sent ✓") || "SMS sent ✓");
       setSuccessStatus(result.message || (result.status === "delivered" ? "Receipt SMS delivered." : "Receipt SMS sent."));
     } catch (error) {
       receiptSmsButton.disabled = false;
