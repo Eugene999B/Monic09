@@ -77,7 +77,7 @@ class AccessMiddleware:
             if request.session.get("access_version") != access.session_version:
                 logout(request)
                 return redirect("login")
-            if access.force_password_change and request.path not in ("/account/password/", "/logout/"):
+            if access.force_password_change and request.path not in ("/account/password/", "/logout/", "/language/"):
                 return redirect("password_change")
             if settings.PRIVILEGED_MFA_ENFORCED and requires_mfa(request.user):
                 raw_verified = request.session.get("mfa_verified_at")
@@ -85,7 +85,7 @@ class AccessMiddleware:
                     mfa_valid = float(raw_verified) + settings.MFA_SESSION_SECONDS > now
                 except (TypeError, ValueError):
                     mfa_valid = False
-                if not mfa_valid and request.path not in ("/mfa/", "/logout/", "/account/password/", "/session/state/", "/staff/mobile/v1/authorize/"):
+                if not mfa_valid and request.path not in ("/mfa/", "/logout/", "/account/password/", "/session/state/", "/staff/mobile/v1/authorize/", "/language/"):
                     return redirect("mfa")
         response = self.get_response(request)
         geolocation_paths = ("/market/checkout/", "/market-settings/", "/online-orders/")

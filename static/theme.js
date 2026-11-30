@@ -17,13 +17,14 @@
     root.dataset.theme = dark ? "dark" : "light";
     root.dataset.themePreference = preference;
     document.querySelectorAll("[data-theme-toggle]").forEach(button => {
-      const text = dark ? "Light mode" : "Dark mode";
+      const words = {en:["Light mode","Dark mode","Switch to light mode","Switch to dark mode"],fr:["Mode clair","Mode sombre","Passer au mode clair","Passer au mode sombre"],tw:["Hann kwan","Sum kwan","Sesa kɔ hann kwan so","Sesa kɔ sum kwan so"]}[root.lang] || ["Light mode","Dark mode","Switch to light mode","Switch to dark mode"];
+      const text = words[dark?0:1];
       const label = button.querySelector("[data-theme-label]");
       const icon = button.querySelector("[data-theme-icon]");
       if (label) label.textContent = text;
       if (icon) icon.textContent = dark ? "☀" : "☾";
-      button.setAttribute("aria-label", "Switch to " + text.toLowerCase());
-      button.title = "Switch to " + text.toLowerCase();
+      button.setAttribute("aria-label", words[dark?2:3]);
+      button.title = words[dark?2:3];
       button.setAttribute("aria-pressed", String(dark));
     });
     document.querySelectorAll("[data-theme-choice]").forEach(button => {

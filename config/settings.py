@@ -20,7 +20,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware", "core.domain_middleware.OfficialDomainMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware", "core.middleware.RequestSizeLimitMiddleware",
-    "django.contrib.sessions.middleware.SessionMiddleware", "django.middleware.common.CommonMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware", "core.language.LanguageMiddleware", "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware", "django.contrib.auth.middleware.AuthenticationMiddleware",
     "core.middleware.AccessMiddleware", "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
@@ -28,10 +28,10 @@ MIDDLEWARE = [
 ROOT_URLCONF = "config.urls"
 TEMPLATES = [{
     "BACKEND": "django.template.backends.django.DjangoTemplates",
-    "DIRS": [BASE_DIR / "templates"], "APP_DIRS": True,
-    "OPTIONS": {"context_processors": [
+    "DIRS": [BASE_DIR / "templates"], "APP_DIRS": False,
+    "OPTIONS": {"loaders": [("django.template.loaders.cached.Loader", ["core.language_loader.FilesystemLoader", "core.language_loader.AppDirectoriesLoader"])], "builtins": ["core.language_tags"], "context_processors": [
         "django.template.context_processors.request", "django.contrib.auth.context_processors.auth",
-        "django.contrib.messages.context_processors.messages", "core.context.shell", "core.cookie_preferences.context",
+        "django.contrib.messages.context_processors.messages", "core.context.shell", "core.cookie_preferences.context", "core.language.context",
     ]},
 }]
 WSGI_APPLICATION = "config.wsgi.application"
@@ -47,6 +47,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 LANGUAGE_CODE = "en-gb"
+LANGUAGES = [("en", "English"), ("tw", "Asante Twi"), ("fr", "Français")]
 TIME_ZONE = "Africa/Accra"
 USE_I18N = True
 USE_TZ = True

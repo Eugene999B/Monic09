@@ -1,5 +1,5 @@
 {% load static %}<!doctype html>
-<html lang="en">
+<html lang="{{ mo9_language|default:'en' }}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f3b58"><meta name="color-scheme" content="light dark">
@@ -55,7 +55,7 @@
 <a class="market-auth-brand" href="/market/" aria-label="MO9 Market home">
 <span class="market-auth-brand-mark official-logo"><img src="{% static 'brand/monic09-official-logo.svg' %}" alt="MONIC 09 Enterprise"></span>
 </a>
-{% include "theme_control.html" %}
+{% include "language_control.html" %}{% include "theme_control.html" %}
 </header>
 {% else %}
 <header class="shop-shell-header">
@@ -89,7 +89,7 @@
 <a href="/market/access/" class="shop-shell-account shop-shell-signin"><span><small>Hello, sign in</small><strong>Account</strong></span></a>
 {% endif %}
 <a href="/market/cart/" class="shop-shell-cart" aria-label="Cart with {{ market_cart_count }} items"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></span><strong>Cart</strong>{% if market_cart_count %}<b class="shop-cart-count">{{ market_cart_count }}</b>{% endif %}</a>
-{% include "theme_control.html" %}
+{% include "language_control.html" %}{% include "theme_control.html" %}
 </nav>
 </div>
 <div class="shop-shell-subnav">
@@ -107,9 +107,9 @@
 <a href="/wholesale/">Wholesale</a><a href="/about/"{% if market_customer %} target="_blank" rel="noopener"{% endif %}>About</a><a href="/faq/"{% if market_customer %} target="_blank" rel="noopener"{% endif %}>Help</a><a href="/contact/"{% if market_customer %} target="_blank" rel="noopener"{% endif %} class="market-contact-link">Contact</a>
 <a href="/market/messages/" class="market-message-link">Message</a>
 {% if market_customer %}<a href="/market/account/" class="public-account-link"><span class="market-nav-avatar">{{ market_customer.full_name|first|upper }}</span><b>Account</b></a>{% else %}<a href="/market/access/" class="public-account-link"><b>Sign in</b></a>{% endif %}
-<a class="public-staff-login" href="{% url 'login' %}">Staff login</a>{% include "theme_control.html" %}
+<a class="public-staff-login" href="{% url 'login' %}">Staff login</a>{% include "language_control.html" %}{% include "theme_control.html" %}
 </nav>
-<div class="public-mobile-actions">{% include "theme_control.html" %}
+<div class="public-mobile-actions">{% include "language_control.html" %}{% include "theme_control.html" %}
 <a href="/market/" class="public-mobile-market">Market <span>→</span></a>
 {% if market_customer %}<a href="/market/account/" class="public-mobile-account">{{ market_customer.full_name|first|upper }}</a>{% else %}<a href="/market/access/" class="public-mobile-account">Sign in</a>{% endif %}
 <a class="public-staff-mobile" href="{% url 'login' %}">Staff login</a><details class="public-mobile-menu"><summary aria-label="Open menu">Menu</summary><div><a href="/wholesale/">Wholesale &amp; bulk orders</a><a href="/about/"{% if market_customer %} target="_blank" rel="noopener"{% endif %}>About MO9</a><a href="/faq/"{% if market_customer %} target="_blank" rel="noopener"{% endif %}>FAQs</a><a href="/contact/"{% if market_customer %} target="_blank" rel="noopener"{% endif %}>Contact &amp; feedback</a><a href="/market/messages/">Message</a></div></details>

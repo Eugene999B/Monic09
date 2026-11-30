@@ -2,6 +2,7 @@
 {% block content %}
 
 
+<section class="panel mo9-language-panel"><h2>Display language</h2><p>Choose the language used on this device.</p>{% include "language_control.html" %}</section>
 <div class="settings-grid">
 <div class="atelier-settings-group" id="atelier-settings-business"><span>01 / BUSINESS OPERATIONS</span><h2>Business &amp; payment rules</h2><p>Set up the policies that govern your trading day.</p></div>
 {% if company.online_payments_enabled %}<a class="settings-card" href="/settings/online-payments/"><span class="settings-icon">{% include "icon.html" with name="wallet" %}</span><div><h3>Online payments & transactions</h3><p>Choose Hubtel or Paystack, check availability and review online payments.</p><strong>Manage online payments →</strong></div></a>{% endif %}
