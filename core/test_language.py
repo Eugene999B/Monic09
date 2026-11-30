@@ -36,3 +36,11 @@ class LanguageTests(TestCase):
         self.assertGreater(len(CATALOG),500)
         self.assertEqual(lookup("Unknown product", "tw"),"Unknown product")
         self.assertTrue(all(x["tw"] and x["fr"] for x in CATALOG.values()))
+
+    def test_dashboard_date_and_labels(self):
+        from datetime import date
+        from django.utils.translation import override
+        from .language_tags import mo9_date
+        with override("tw"):
+            self.assertEqual(mo9_date(date(2026,11,30)), "Dwoada, 30 Obubuo 2026")
+        self.assertEqual(lookup("Command centre","tw"),"Adwuma sohwɛ beae")

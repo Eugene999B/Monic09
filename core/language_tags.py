@@ -12,3 +12,20 @@ def mo9_text(context, source):
 @register.filter
 def mo9_translate(source):
     return lookup(source, (get_language() or "en").split("-")[0])
+
+
+@register.filter
+def mo9_day(value):
+    return lookup(str(value), (get_language() or "en").split("-")[0])
+
+@register.filter
+def mo9_date(value):
+    from django.utils.formats import date_format
+    code = (get_language() or "en").split("-")[0]
+    if not value:
+        return ""
+    if code != "tw":
+        return date_format(value, "l, j F Y")
+    weekdays = ("Dwoada", "Benada", "Wukuada", "Yawda", "Fida", "Memeneda", "Kwasiada")
+    months = ("Ɔpɛpɔn", "Ɔgyefoɔ", "Ɔbɛnem", "Oforisuo", "Kɔtɔnimma", "Ayɛwohomumu", "Kitawonsa", "Ɔsanaa", "Ɛbɔ", "Ahinime", "Obubuo", "Ɔpɛnimma")
+    return f"{weekdays[value.weekday()]}, {value.day} {months[value.month-1]} {value.year}"

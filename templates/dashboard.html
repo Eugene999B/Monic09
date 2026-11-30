@@ -7,8 +7,8 @@
   <div class="executive-hero-copy">
     <div class="mo9-dashboard-mode">{% if company.online_payments_enabled %}ONLINE COMMERCE{% else %}BUSINESS WORKSPACE{% endif %}</div>
     <p class="eyebrow">TODAY</p>
-    <h2>Welcome, {{ request.user.first_name|default:request.user.username }}.</h2>
-    <p>{{ today|date:"l, j F Y" }} · {{ current_branch.name }}</p>
+    <h2>{% mo9_text "Welcome," %} {{ request.user.first_name|default:request.user.username }}.</h2>
+    <p>{{ today|mo9_date }} · {{ current_branch.name }}</p>
     
   </div>
   
@@ -16,11 +16,11 @@
 
 {% if perms.core.operate_sales or perms.core.manage_company %}<div class="mo9-dashboard-actions">{% if perms.core.operate_sales %}<a href="/sales/new/"><span>01 / SALES</span><strong>New sale</strong><small>Open counter →</small></a>{% endif %}<a href="/online-orders/"><span>02 / ORDERS</span><strong>Order desk <b>{{ online_order_attention }}</b></strong><small>Review orders →</small></a>{% if perms.core.operate_inventory %}<a href="/inventory/"><span>03 / STOCK</span><strong>Inventory</strong><small>Check stock →</small></a>{% endif %}</div>{% endif %}
 <div class="executive-kpis" aria-label="Today's operating performance">
-  <article class="primary"><small>Net sales today</small><strong><span>{{ company.currency }}</span> {{ revenue|floatformat:2 }}</strong><p>{{ sales_count }} sale{{ sales_count|pluralize }} · gross {{ gross_sales|floatformat:2 }} · returns {{ returns_value|floatformat:2 }}</p></article>
+  <article class="primary"><small>Net sales today</small><strong><span>{{ company.currency }}</span> {{ revenue|floatformat:2 }}</strong><p>{% mo9_text "Sales" %}: {{ sales_count }} · {% mo9_text "Gross sales" %}: {{ gross_sales|floatformat:2 }} · {% mo9_text "Returns" %}: {{ returns_value|floatformat:2 }}</p></article>
   <article class="success"><small>Customer money received</small><strong><span>{{ company.currency }}</span> {{ customer_inflow|floatformat:2 }}</strong><p>Sales and collections</p></article>
-  <article class="{% if debt_overview.overdue %}danger{% endif %}"><small>Customer receivables</small><strong><span>{{ company.currency }}</span> {{ debt|floatformat:2 }}</strong><p>{{ debt_overview.customers_owing }} account{{ debt_overview.customers_owing|pluralize }} · {{ company.currency }} {{ debt_overview.overdue|floatformat:2 }} overdue</p></article>
-  <article class="{% if creditor_overview.overdue %}warning{% endif %}"><small>Supplier payables</small><strong><span>{{ company.currency }}</span> {{ payables|floatformat:2 }}</strong><p>{{ creditor_overview.creditors_owing }} creditor{{ creditor_overview.creditors_owing|pluralize }} · {{ company.currency }} {{ creditor_overview.overdue|floatformat:2 }} overdue</p></article>
-  <article><small>Inventory at cost</small><strong><span>{{ company.currency }}</span> {{ inventory_value|floatformat:2 }}</strong><p>{{ low_count }} item{{ low_count|pluralize }} need stock attention · {{ stock_health }}% healthy</p></article>
+  <article class="{% if debt_overview.overdue %}danger{% endif %}"><small>Customer receivables</small><strong><span>{{ company.currency }}</span> {{ debt|floatformat:2 }}</strong><p>{% mo9_text "Accounts" %}: {{ debt_overview.customers_owing }} · {% mo9_text "Overdue" %}: {{ company.currency }} {{ debt_overview.overdue|floatformat:2 }}</p></article>
+  <article class="{% if creditor_overview.overdue %}warning{% endif %}"><small>Supplier payables</small><strong><span>{{ company.currency }}</span> {{ payables|floatformat:2 }}</strong><p>{% mo9_text "Creditors" %}: {{ creditor_overview.creditors_owing }} · {% mo9_text "Overdue" %}: {{ company.currency }} {{ creditor_overview.overdue|floatformat:2 }}</p></article>
+  <article><small>Inventory at cost</small><strong><span>{{ company.currency }}</span> {{ inventory_value|floatformat:2 }}</strong><p>{% mo9_text "Low stock" %}: {{ low_count }} · {% mo9_text "Healthy stock" %}: {{ stock_health }}%</p></article>
   <article><small>Expenses today</small><strong><span>{{ company.currency }}</span> {{ expenses|floatformat:2 }}</strong><p>After approved reversals</p></article>
 </div>
 
@@ -34,7 +34,7 @@
 </div>
 
 {% if needs_setup %}
-<section class="panel setup-panel"><div class="section-heading"><div><p class="eyebrow">GET YOUR BRANCH READY</p><h2>Get started</h2></div><span class="pill">{{ setup_complete }} of 3 ready</span></div>
+<section class="panel setup-panel"><div class="section-heading"><div><p class="eyebrow">GET YOUR BRANCH READY</p><h2>Get started</h2></div><span class="pill">{% mo9_text "Ready" %}: {{ setup_complete }}/3</span></div>
 <div class="setup-steps">
   <div class="setup-step"><span class="step-number">{% if has_products %}✓{% else %}1{% endif %}</span><div><strong>Build your product catalog</strong><p>Set SKUs, pack sizes and selling prices.</p>{% if perms.core.add_product %}<a class="text-link" href="/products/new/">Add a product →</a>{% endif %}</div></div>
   <div class="setup-step"><span class="step-number">{% if has_stock %}✓{% else %}2{% endif %}</span><div><strong>Record stock on hand</strong><p>Purchase or receive opening balances.</p>{% if perms.core.operate_inventory %}<a class="text-link" href="/purchasing/">Receive stock →</a>{% endif %}</div></div>
@@ -47,30 +47,30 @@
     <div class="section-heading"><div><p class="eyebrow">7-DAY TRADE</p><h2>Net sales trend</h2></div><strong>{{ company.currency }} {{ month_net_sales|floatformat:2 }} <small>this month</small></strong></div>
     <svg viewBox="0 0 560 170" role="img" aria-label="Net sales over the last seven days">
       <line x1="0" y1="130" x2="560" y2="130" class="chart-axis"/>
-      {% for day in week %}<g transform="translate({% widthratio forloop.counter0 7 560 %},0)"><rect x="20" y="{{ day.y }}" width="38" height="{{ day.height }}" rx="7"><title>{{ day.day }}: {{ company.currency }} {{ day.amount }}</title></rect><text x="39" y="154" text-anchor="middle">{{ day.day }}</text></g>{% endfor %}
+      {% for day in week %}<g transform="translate({% widthratio forloop.counter0 7 560 %},0)"><rect x="20" y="{{ day.y }}" width="38" height="{{ day.height }}" rx="7"><title>{{ day.day|mo9_day }}: {{ company.currency }} {{ day.amount }}</title></rect><text x="39" y="154" text-anchor="middle">{{ day.day|mo9_day }}</text></g>{% endfor %}
     </svg>
     <p class="hint">Sales less customer returns. Debt collection is shown separately from sales.</p>
   </section>
 
   <section class="panel executive-control">
-    <div class="section-heading"><div><p class="eyebrow">CONTROL HEALTH</p><h2>Operational pulse</h2></div><span class="pill">{{ control_label }}</span></div>
+    <div class="section-heading"><div><p class="eyebrow">CONTROL HEALTH</p><h2>Operational pulse</h2></div><span class="pill">{{ control_label|mo9_translate }}</span></div>
     <div class="control-score-row"><strong>{{ control_score }}%</strong><div><span style="width:{{ control_score }}%"></span></div></div>
-    <div class="control-factor-list">{% for factor in control_factors %}<div><span>{{ factor.label }}</span><b>{{ factor.value }}%</b><em><i style="width:{{ factor.value }}%"></i></em></div>{% endfor %}</div>
+    <div class="control-factor-list">{% for factor in control_factors %}<div><span>{{ factor.label|mo9_translate }}</span><b>{{ factor.value }}%</b><em><i style="width:{{ factor.value }}%"></i></em></div>{% endfor %}</div>
     <p class="hint">Equal weighting of stock above reorder level, receivables not overdue, payables not overdue, and approval backlog (15 points deducted per item). This prioritises review; it is not a financial forecast.</p>
   </section>
 </div>
 
 <div class="executive-secondary-grid">
   <section class="panel executive-alerts">
-    <div class="section-heading"><div><p class="eyebrow">DO NEXT</p><h2>Management attention</h2></div><span class="pill">{{ alerts|length }} signal{{ alerts|length|pluralize }}</span></div>
+    <div class="section-heading"><div><p class="eyebrow">DO NEXT</p><h2>Management attention</h2></div><span class="pill">{% mo9_text "Alerts" %}: {{ alerts|length }}</span></div>
     <div class="executive-alert-list">
-      {% for alert in alerts %}<a href="{{ alert.href }}" class="{{ alert.tone }}"><span></span><div><strong>{{ alert.title }}</strong><small>{{ alert.note }}</small></div><b>→</b></a>{% endfor %}
+      {% for alert in alerts %}<a href="{{ alert.href }}" class="{{ alert.tone }}"><span></span><div><strong>{{ alert.title|mo9_translate }}</strong><small>{{ alert.note|mo9_translate }}</small></div><b>→</b></a>{% endfor %}
     </div>
   </section>
 
   <section class="panel executive-channels">
     <div class="section-heading"><div><p class="eyebrow">TODAY'S SETTLEMENT</p><h2>Payment-channel movement</h2></div><a class="text-link" href="/closings/">Daily Closing →</a></div>
-    <div class="channel-grid">{% for row in channels %}<article><small>{{ row.label }}</small><strong>{{ company.currency }} {{ row.amount|floatformat:2 }}</strong><span>Net recorded movement</span></article>{% endfor %}</div>
+    <div class="channel-grid">{% for row in channels %}<article><small>{{ row.label|mo9_translate }}</small><strong>{{ company.currency }} {{ row.amount|floatformat:2 }}</strong><span>Net recorded movement</span></article>{% endfor %}</div>
     <p class="hint">Includes recorded inflows and closing-eligible outflows. Expenses funded elsewhere remain in Accounting without reducing today’s settlement.</p>
   </section>
 </div>
@@ -79,7 +79,7 @@
   <section class="panel executive-stock-watch">
     <div class="section-heading"><div><p class="eyebrow">STOCK WATCH</p><h2>Items to replenish</h2></div><a class="text-link" href="/inventory/?status=low">Inventory →</a></div>
     <div class="stock-watch-list">
-      {% for item in low %}<a href="/products/{{ item.product.pk }}/"><span class="stock-watch-mark {% if item.out %}out{% endif %}">{{ item.product.name|first|upper }}</span><div><strong>{{ item.product.name }}</strong><small>{{ item.product.sku }} · reorder at {{ item.product.reorder_level }}</small></div><b>{% if item.out %}Out{% else %}{{ item.quantity }} left{% endif %}</b></a>
+      {% for item in low %}<a href="/products/{{ item.product.pk }}/"><span class="stock-watch-mark {% if item.out %}out{% endif %}">{{ item.product.name|first|upper }}</span><div><strong>{{ item.product.name }}</strong><small>{{ item.product.sku }} · {% mo9_text "Reorder level" %}: {{ item.product.reorder_level }}</small></div><b>{% if item.out %}Out{% else %}{% mo9_text "Remaining" %}: {{ item.quantity }}{% endif %}</b></a>
       {% empty %}<div class="empty"><h3>Stock looks healthy.</h3><p>No active product is at or below its reorder level.</p></div>{% endfor %}
     </div>
   </section>
@@ -87,7 +87,7 @@
   <section class="panel executive-recent">
     <div class="section-heading"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent ledger events</h2></div><a class="text-link" href="/reports/">Full register →</a></div>
     <div class="recent-activity-list">
-      {% for row in recent %}<a href="/documents/{{ row.pk }}/"><span class="activity-icon">{{ row.get_kind_display|first }}</span><div><strong>{{ row.get_kind_display }}{% if row.party %} · {{ row.party.name }}{% endif %}</strong><small>{{ row.reference }} · {{ row.created_at|date:"d M, H:i" }}</small></div><b>{{ company.currency }} {{ row.total|floatformat:2 }}</b></a>
+      {% for row in recent %}<a href="/documents/{{ row.pk }}/"><span class="activity-icon">{{ row.get_kind_display|first }}</span><div><strong>{{ row.get_kind_display|mo9_translate }}{% if row.party %} · {{ row.party.name }}{% endif %}</strong><small>{{ row.reference }} · {{ row.created_at|date:"d M, H:i" }}</small></div><b>{{ company.currency }} {{ row.total|floatformat:2 }}</b></a>
       {% empty %}<div class="empty"><h3>Your ledger starts here.</h3><p>Complete a transaction to activate live business intelligence.</p></div>{% endfor %}
     </div>
   </section>
