@@ -66,4 +66,5 @@ jobs:
         run: |
           python manage.py bootstrap --demo
           python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/mo9-theme-server.log 2>&1 &
+          python tests/language_smoke.py
           python tests/theme_smoke.py

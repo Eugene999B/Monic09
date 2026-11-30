@@ -1,3 +1,4 @@
+from .language_catalog import tr
 import hashlib
 import json
 import secrets
@@ -425,7 +426,7 @@ def dashboard(request):
     alerts = []
     if pending_approvals:
         alerts.append({
-            "title": f"{pending_approvals} approval{'s' if pending_approvals != 1 else ''} waiting",
+            "title": tr("Approvals waiting") + ": " + str(pending_approvals),
             "note": "Review controlled stock, finance or journal actions.",
             "href": "/approvals/",
             "tone": "warning",
@@ -433,20 +434,20 @@ def dashboard(request):
     if debt_overview["overdue"] > 0:
         alerts.append({
             "title": "Overdue customer receivables",
-            "note": f"{debt_overview['overdue_customers']} customer account{'s' if debt_overview['overdue_customers'] != 1 else ''} need follow-up.",
+            "note": tr("Customer accounts requiring follow-up") + ": " + str(debt_overview["overdue_customers"]),
             "href": "/debts/?status=overdue",
             "tone": "danger",
         })
     if creditor_overview["overdue"] > 0:
         alerts.append({
             "title": "Overdue supplier payables",
-            "note": f"{creditor_overview['overdue_creditors']} supplier account{'s' if creditor_overview['overdue_creditors'] != 1 else ''} are overdue.",
+            "note": tr("Overdue supplier accounts") + ": " + str(creditor_overview["overdue_creditors"]),
             "href": "/creditors/",
             "tone": "danger",
         })
     if low_count:
         alerts.append({
-            "title": f"{low_count} stock item{'s' if low_count != 1 else ''} need attention",
+            "title": tr("Stock items requiring attention") + ": " + str(low_count),
             "note": "Includes out-of-stock and reorder-level products.",
             "href": "/inventory/?status=low",
             "tone": "warning",

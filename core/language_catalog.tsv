@@ -619,3 +619,195 @@ Debt settings	Aka nhyehyɛe	Paramètres des créances
 Search workspace	Hwehwɛ wɔ adwuma no mu	Rechercher dans l’espace de travail
 Message templates	Nkra nhwɛso	Modèles de messages
 Check your request	Hwɛ nea wobisae no mu	Vérifiez votre demande
+01 / BUSINESS OPERATIONS	01 / ADWUMAYƐ	01 / ACTIVITÉ COMMERCIALE
+02 / TEAM & GOVERNANCE	02 / ADWUMAYƐFO NE SOHWƐ	02 / ÉQUIPE ET GOUVERNANCE
+03 / CUSTOMER CONNECTIONS	03 / ADETƆFO NKITAHODI	03 / RELATIONS CLIENTS
+04 / WORKSPACE TOOLS	04 / ADWUMA NNWINNADE	04 / OUTILS DE TRAVAIL
+05 / PERSONAL PREFERENCE	05 / NEA WOPƐ	05 / PRÉFÉRENCES PERSONNELLES
+Appearance	Sɛnea ɛda adi	Apparence
+Online payments & transactions	Intanɛt so sikatua ne adetɔ	Paiements et transactions en ligne
+Manage online payments →	Hwɛ intanɛt so sikatua so →	Gérer les paiements en ligne →
+Configure business identity →	Hyehyɛ adwumakuw no ho nsɛm →	Configurer l’identité de l’entreprise →
+Configure current location →	Hyehyɛ adwumayɛ beae yi →	Configurer le site actuel →
+Configure sales rules →	Hyehyɛ adetɔn mmara →	Configurer les règles de vente →
+Configure debt follow-up →	Hyehyɛ aka ho nhwehwɛmu →	Configurer le suivi des créances →
+Configure payment methods →	Hyehyɛ sikatua akwan →	Configurer les modes de paiement →
+Configure finance →	Hyehyɛ sika ho nsɛm →	Configurer les finances →
+Configure receipts →	Hyehyɛ risit →	Configurer les reçus →
+Manage staff →	Hwɛ adwumayɛfo so →	Gérer le personnel →
+Manage permissions →	Hwɛ hokwan ahorow so →	Gérer les autorisations →
+Return privileges	Hokwan a wɔde gye nneɛma a wɔasan de aba	Autorisations de retour
+Customer-care numbers	Adetɔfo mmoa telefon nɔma	Numéros du service client
+Configure automation →	Hyehyɛ dwuma a afiri no yɛ ankasa →	Configurer l’automatisation →
+Export data →	Fa nsɛm fi mu →	Exporter les données →
+Backup, restore & reset	Sie nsɛm, san fa ba anaa fi ase foforo	Sauvegarde, restauration et réinitialisation
+Open recovery center →	Bue nsɛm a wɔasan anya beae →	Ouvrir le centre de récupération →
+My account & security	Me akawnt ne ahobammɔ	Mon compte et sécurité
+Open my account →	Bue me akawnt →	Ouvrir mon compte →
+STOCK CONTROL	NNEƐMA SOHWƐ	GESTION DU STOCK
+Inventory that explains itself.	Nneɛma a ɛwɔ hɔ ho nsɛm a emu da hɔ.	Un inventaire clair.
+Search, filter, restock and review recent movement without leaving the stock workspace.	Hwehwɛ, paw, tɔ nneɛma ka ho na hwɛ nea aba ne nea afi hɔ wɔ ha ara.	Recherchez, filtrez, réapprovisionnez et consultez les mouvements récents ici.
+Sellable stock value	Nneɛma a wobetumi atɔn no bo	Valeur du stock vendable
+Current standard cost × sellable units	Ade baako tɔ bo seesei × dodow a wobetumi atɔn	Coût standard actuel × unités vendables
+Needs restock	Ɛhia sɛ yɛtɔ bi ka ho	À réapprovisionner
+Quarantined units	Nneɛma a wɔayi ato nkyɛn	Unités mises à l’écart
+Held outside sellable stock	Wɔayi afi nneɛma a wobetumi atɔn mu	Exclues du stock vendable
+Find & filter	Hwehwɛ na paw	Rechercher et filtrer
+Recent movement	Nea aba ne nea afi hɔ nnansa yi	Mouvements récents
+Healthy	Ɛdɔɔso	Suffisant
+Quarantine	Yi to nkyɛn	Mise à l’écart
+Stock counts →	Nneɛma kan →	Comptages de stock →
+Stock operations →	Nneɛma ho dwumadi →	Opérations de stock →
+Sellable	Nea wobetumi atɔn	Vendable
+Pack position	Paket dodow	État des paquets
+Single-unit product	Ade a wɔtɔn baako baako	Produit à l’unité
+Try another filter or create a new product.	Sɔ nhwehwɛmu foforo hwɛ anaa fa ade foforo ka ho.	Essayez un autre filtre ou créez un produit.
+Export movements →	Fa nneɛma a aba ne nea afi hɔ ho nsɛm fi mu →	Exporter les mouvements →
+QUICK RESTOCK	TƆ NNEƐMA KA HO NTƐM	RÉAPPROVISIONNEMENT RAPIDE
+Choose a product	Paw ade	Choisir un produit
+Adds stock to the current sellable balance. It does not replace the balance.	Ɛde nneɛma ka nea ɛwɔ hɔ ho; ɛnsesa dodow dedaw no.	Ajoute des unités au stock vendable actuel, sans le remplacer.
+Full packs / boxes	Paket anaa nnaka a edi mu	Paquets / cartons complets
+Loose	Nea ɛnyɛ paket	À l’unité
+units	nneɛma	unités
+Delivery / supplier reference	Nneɛma a wɔde bae / adetɔnfo nɔma	Référence de livraison / fournisseur
+Restock note	Nneɛma a wɔde aka ho ho nsɛm	Note de réapprovisionnement
+Required. Explain what stock was received.	Ɛho hia. Kyerɛ nneɛma a woagye.	Obligatoire. Précisez le stock reçu.
+Accounting note:	Akontaabu ho nsɛm:	Note comptable :
+PRODUCT SOURCE	BEAE A ADE NO FI	ORIGINE DU PRODUIT
+Existing product or new product?	Ade dedaw anaa ade foforo?	Produit existant ou nouveau ?
+Existing product	Ade dedaw	Produit existant
+THIS PURCHASE	ADETƆ YI	CET ACHAT
+Quantity and supplier price	Dodow ne adetɔnfo bo	Quantité et prix fournisseur
+Set selling prices now	Hyehyɛ adetɔn bo seesei	Définir les prix de vente maintenant
+Retail / base unit	Nneɛma nkakrankakra / ade baako	Détail / unité de base
+Retail / pack	Nneɛma nkakrankakra / paket	Détail / paquet
+Wholesale / base unit	Nneɛma bebree / ade baako	Gros / unité de base
+Wholesale / pack	Nneɛma bebree / paket	Gros / paquet
+＋ Add new product to this purchase	＋ Fa ade foforo ka adetɔ yi ho	＋ Ajouter un produit à cet achat
+0 lines	0 nneɛma	0 ligne
+＋ New supplier	＋ Adetɔnfo foforo	＋ Nouveau fournisseur
+＋ New customer	＋ Adetɔfo foforo	＋ Nouveau client
+No customer record	Adetɔfo ho kyerɛwtohɔ nni hɔ	Aucune fiche client
+History and debts	Kyerɛwtohɔ ne aka	Historique et créances
+Keep future records	Sie kyerɛwtohɔ a ɛbɛba	Conserver les futurs enregistrements
+Walk-in is for eligible fully paid sales only. Choose a saved or new customer for any unpaid balance.	Adetɔfo a onni akawnt betumi atɔ bere a watua ne nyinaa nko ara. Sɛ ka bi aka a, paw adetɔfo dedaw anaa foforo.	La vente sans compte est réservée aux ventes admissibles intégralement payées. Choisissez un client enregistré ou nouveau si un solde reste dû.
+Find a saved customer	Hwehwɛ adetɔfo a wɔasie ne din	Trouver un client enregistré
+Send receipt by SMS	Mane risit wɔ SMS mu	Envoyer le reçu par SMS
+Send receipt by WhatsApp	Mane risit wɔ WhatsApp mu	Envoyer le reçu par WhatsApp
+Settlement	Sikatua	Règlement
+Mixed	Sikatua akwan ahorow	Mixte
+Exact	Sika no pɛpɛɛpɛ	Montant exact
+Record only the amount actually received in the business wallet. No payment prompt is sent. Mixed payments and partial payments use normal sale calculations.	Kyerɛw sika a adu adwuma no MoMo akawnt mu ankasa nko ara. Yɛremmane sikatua abisade. Sikatua ahorow ne sika a wɔatua bi no di adetɔn akontaabu kwan dedaw so.	Enregistrez uniquement le montant effectivement reçu sur le portefeuille professionnel. Aucune demande de paiement n’est envoyée. Les paiements mixtes et partiels suivent les calculs habituels.
+Transaction reference (optional)	Sikatua nɔma (ɛnyɛ nhyɛ)	Référence de transaction (facultative)
+I have checked the business wallet and received this amount.	Mahwɛ adwuma no MoMo akawnt mu, na sika yi adu mu.	J’ai vérifié le portefeuille professionnel et reçu ce montant.
+Network	Telefon dwumakuw	Réseau
+MoMo number	MoMo nɔma	Numéro MoMo
+One-time payment code	Sikatua koodu a wɔde di dwuma pɛn baako	Code de paiement à usage unique
+Only enter the code sent for this payment. Never ask for or enter the customer's MoMo PIN.	Kyerɛw koodu a wɔamane ama sikatua yi nko ara. Mmisa adetɔfo MoMo PIN na mfa nhyɛ mu.	Saisissez uniquement le code envoyé pour ce paiement. Ne demandez ni ne saisissez jamais le PIN MoMo du client.
+Verify payment code	Hwɛ sikatua koodu no mu	Vérifier le code de paiement
+MoMo to collect now	MoMo sika a ɛsɛ sɛ yɛgye seesei	MoMo à encaisser maintenant
+CUSTOMER RECEIVABLES	SIKA A ADETƆFO DE YƐN	CRÉANCES CLIENTS
+Customer directory	Adetɔfo din	Répertoire clients
+Outstanding now	Aka a ɛda so wɔ hɔ	Créances actuelles
+Overdue value	Aka a bere atwam dodow	Montant échu
+Due today	Ɛsɛ sɛ wotua ɛnnɛ	Dû aujourd’hui
+Needs attention today	Nea ɛhia sɛ yɛhwɛ ɛnnɛ	À traiter aujourd’hui
+Collected · last 30 days	Aka a yɛagye · nna 30 a atwam	Recouvré · 30 derniers jours
+Posted customer debt payments	Adetɔfo aka a wɔatua a yɛakyerɛw	Règlements clients enregistrés
+Open customer accounts	Adetɔfo akawnt a ka wɔ ho	Comptes clients ouverts
+Payment saved.	Wɔasie sikatua no.	Paiement enregistré.
+Open receipt	Bue risit	Ouvrir le reçu
+Current	Seesei	Actuel
+No debt accounts match this view.	Akawnt a ka wɔ ho biara ne nea woapaw no nhyia.	Aucun compte débiteur ne correspond.
+CUSTOMER ACCOUNT	ADETƆFO AKAWNT	COMPTE CLIENT
+Full profile	Ne ho nsɛm nyinaa	Profil complet
+View customer record	Hwɛ adetɔfo ho kyerɛwtohɔ	Voir la fiche client
+Usage	Nea wɔde adi dwuma	Utilisation
+Aging position	Sɛnea aka no akyɛ	Ancienneté des créances
+RECEIVE PAYMENT	GYE SIKA	ENCAISSER UN PAIEMENT
+Provider / bank reference	Sikatua dwumakuw / sikakorabea nɔma	Référence prestataire / banque
+Allocation preview	Hwɛ sɛnea wɔbɛkyɛ sika no	Aperçu de l’affectation
+Oldest due receipt is settled first.	Risit a ne bere atwam akyɛ sen biara na wɔtua kan.	Le reçu échu le plus ancien est réglé en premier.
+Due	Ɛsɛ sɛ wotua	Dû
+Left to pay	Nea ɛda so aka sɛ wotua	Reste à payer
+Recent debt payments	Aka a wɔatua nnansa yi	Règlements récents
+No account payments have been recorded yet.	Wɔnkyerɛw akawnt sikatua biara ɛ.	Aucun règlement de compte enregistré.
+DAY-TO-DAY FINANCE	DA BIARA SIKA HO NSƐM	FINANCES QUOTIDIENNES
+FINANCE DESK	SIKA HO ADWUMA	BUREAU FINANCIER
+EXPENSE	KA A YƐBƆ	DÉPENSE
+Where did this money come from?	Ɛhe na sika yi fi?	D’où provient cet argent ?
+Today’s sales receipts	Ɛnnɛ adetɔn sika	Encaissements des ventes du jour
+Prior business funds	Adwuma no sika dedaw	Fonds professionnels antérieurs
+Owner / manager funds	Adwuma wura / sohwɛfo sika	Fonds du propriétaire / gestionnaire
+Unpaid / on credit	Wɔntuaa / aka	Impayé / à crédit
+Daily Closing treatment	Sɛnea wɔde bɛhyɛ da no akontaabu mu	Traitement à la clôture journalière
+Deduct from today’s expected settlement	Yi fi sika a yɛhwɛ kwan ɛnnɛ mu	Déduire du règlement attendu aujourd’hui
+Accounting only · do not reduce today’s settlement	Akontaabu nko ara · mfa ntew ɛnnɛ sikatua so	Comptabilité uniquement · ne pas réduire le règlement du jour
+Funding / closing note	Sika fibea / da no akontaabu ho nsɛm	Note de financement / clôture
+SETTLEMENT	SIKATUA	RÈGLEMENT
+Settle an invoice	Tua ka krataa	Régler une facture
+Receive customer debt or pay a supplier balance.	Gye aka a adetɔfo de yɛn anaa tua aka a yɛde adetɔnfo.	Encaissez une créance client ou réglez un fournisseur.
+Customer debt payment received	Adetɔfo aka a yɛagye	Règlement client reçu
+Supplier payment made	Sika a yɛatua adetɔnfo	Paiement fournisseur effectué
+Bank / provider reference	Sikakorabea / sikatua dwumakuw nɔma	Référence banque / prestataire
+No expenses or payments yet.	Ka a yɛabɔ anaa sikatua biara nni hɔ ɛ.	Aucune dépense ni aucun paiement pour le moment.
+HISTORY	KYERƐWTOHƆ	HISTORIQUE
+AUTOMATIC MESSAGES	NKRA A AFIRI NO MANE ANKASA	MESSAGES AUTOMATIQUES
+Channel / status	Kwan / tebea	Canal / statut
+Sale completed	Adetɔn awie	Vente terminée
+Debt payment received	Wɔagye ka tua	Règlement de dette reçu
+Open WhatsApp	Bue WhatsApp	Ouvrir WhatsApp
+Accepted means the provider received the request. Delivered requires confirmation.	Wɔagye kyerɛ sɛ SMS dwumakuw no nsa aka abisade. Adu hɔ hia adanse.	Accepté signifie que le prestataire a reçu la demande. Livré nécessite une confirmation.
+Trial balance	Akontaabu a wɔde sɔ hwɛ	Balance générale
+General ledger	Akontaabu kyerɛwtohɔ titiriw	Grand livre
+Profit & loss	Mfaso ne adehwere	Compte de résultat
+Balance sheet	Adwuma agyapade ne aka ho krataa	Bilan
+Cash flow	Sika a aba ne nea afi mu	Flux de trésorerie
+Financial integrity	Sika ho akontaabu nokwaredi	Intégrité financière
+Journals	Akontaabu da biara kyerɛwtohɔ	Journaux
+All accounts	Akawnt nyinaa	Tous les comptes
+Source	Fibea	Source
+All sources	Fibea nyinaa	Toutes les sources
+Ledger search	Hwehwɛ akontaabu kyerɛwtohɔ	Rechercher dans le grand livre
+Difference	Nsonsonoe	Écart
+Gross profit	Mfaso ansa na wɔayi adwumayɛ ka	Marge brute
+Net profit / (loss)	Mfaso a aka / (adehwere)	Bénéfice net / (perte)
+Cost of goods sold	Nneɛma a yɛatɔn no tɔ bo	Coût des marchandises vendues
+Revenue after returns	Adetɔn sika a aka wɔ nneɛma a wɔasan de aba akyi	Chiffre d’affaires après retours
+Selected period	Bere a woapaw	Période sélectionnée
+Trade receivables	Aka a adetɔfo de yɛn	Créances commerciales
+Trade payables	Aka a yɛde adetɔnfo	Dettes commerciales
+Cash & equivalents	Sika ne nea ɛte sɛ sika	Trésorerie et équivalents
+ACCOUNTS PAYABLE	AKA A YƐDE ADETƆNFO	DETTES FOURNISSEURS
+Total payables	Aka a yɛde adetɔnfo nyinaa	Total des dettes fournisseurs
+Paid this month	Nea wɔatua ɔsram yi	Payé ce mois-ci
+Due next 7 days	Nea ɛsɛ sɛ wotua nna 7 a ɛreba	Dû dans les 7 prochains jours
+Settled	Wɔatua awie	Réglé
+Open balances	Aka a ɛda so wɔ hɔ	Soldes ouverts
+Reset	San hyehyɛ	Réinitialiser
+Explore products	Hwɛ nneɛma	Découvrir les produits
+Good service.	Som pa.	Un bon service.
+Every order.	Adetɔ biara.	À chaque commande.
+Bulk orders	Adetɔ bebree	Commandes en gros
+Ask about larger quantities	Bisa nneɛma bebree ho asɛm	Renseignez-vous sur les grandes quantités
+Customer care	Adetɔfo mmoa	Service client
+Speak with our team	Kasa kyerɛ yɛn adwumayɛfo	Parler à notre équipe
+Our products	Yɛn nneɛma	Nos produits
+Products coming soon	Nneɛma reba nnansa yi ara	Produits bientôt disponibles
+Contact us for information about availability.	Frɛ yɛn na hu nneɛma a ɛwɔ hɔ.	Contactez-nous pour connaître les disponibilités.
+Get in touch	Frɛ yɛn	Prenez contact
+Questions or bulk orders? Speak to our team.	Wowɔ nsɛmmisa anaa wopɛ sɛ wotɔ nneɛma bebree? Kasa kyerɛ yɛn adwumayɛfo.	Des questions ou une commande en gros ? Parlez à notre équipe.
+Contact details →	Nkitahodi ho nsɛm →	Coordonnées →
+Stock health	Nneɛma a ɛwɔ hɔ tebea	État des stocks
+Receivables health	Aka a wɔde yɛn tebea	État des créances
+Payables health	Aka a yɛde adetɔnfo tebea	État des dettes fournisseurs
+Approval control	Mpene sohwɛ	Contrôle des approbations
+Review controlled stock, finance or journal actions.	Hwɛ nneɛma, sika anaa akontaabu dwumadi a ehia mpene mu.	Examinez les opérations de stock, de finance ou de journal soumises à contrôle.
+Includes out-of-stock and reorder-level products.	Nneɛma a asa ne nea aka kakraa bi ka ho.	Comprend les ruptures et les produits au seuil de réapprovisionnement.
+Approvals, overdue accounts and stock warnings are currently clear.	Mpene, aka a bere atwam ne nneɛma ho kɔkɔbɔ biara nni hɔ seesei.	Aucune alerte actuelle concernant les approbations, échéances ou stocks.
+Approvals waiting	Mpene a ɛretwɛn	Approbations en attente
+Customer accounts requiring follow-up	Adetɔfo akawnt a ehia nhwehwɛmu	Comptes clients à suivre
+Overdue supplier accounts	Adetɔnfo akawnt a bere atwam	Comptes fournisseurs échus
+Stock items requiring attention	Nneɛma a ɛhia sɛ yɛhwɛ	Articles nécessitant une intervention
+Includes recorded inflows and closing-eligible outflows. Expenses funded elsewhere remain in Accounting without reducing today’s settlement.	Sika a aba ne nea afi mu a ɛfata da no akontaabu ka ho. Ka a wɔde sika fi baabi foforo tua no da so wɔ akontaabu mu; ɛntew ɛnnɛ sikatua so.	Inclut les entrées enregistrées et les sorties admissibles à la clôture. Les dépenses financées ailleurs restent en comptabilité sans réduire le règlement du jour.
+Equal weighting of stock above reorder level, receivables not overdue, payables not overdue, and approval backlog (15 points deducted per item). This prioritises review; it is not a financial forecast.	Wɔma nneɛma dodow a ɛboro dodow a ɛsɛ sɛ yɛtɔ bi ka ho, aka a bere ntwam ne mpene a ɛretwɛn mu biara mu duru pɛ (wɔtew pɔente 15 fi mpene biara ho). Ɛkyerɛ nea ɛsɛ sɛ yɛhwɛ kan; ɛnyɛ sika ho nkɔmhyɛ.	Pondération égale du stock au-dessus du seuil, des créances et dettes non échues et des approbations en attente (15 points déduits par élément). Cela aide à prioriser les contrôles ; ce n’est pas une prévision financière.
