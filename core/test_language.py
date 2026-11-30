@@ -29,6 +29,9 @@ class LanguageTests(TestCase):
         self.assertIn("<p>Espèces</p><p>Cash</p>",result)
         self.assertIn('<option>Cash</option><option value="cash">Espèces</option>',result)
         self.assertIn('const a="<p>Cash</p>"',result)
+    def test_static_translation_preserves_html_escaping(self):
+        result=Template(instrument("<h2>Staff &amp; Customer SMS Center</h2>")).render(Context({"mo9_language":"en"}))
+        self.assertEqual(result,"<h2>Staff &amp; Customer SMS Center</h2>")
     def test_catalogue(self):
         self.assertGreater(len(CATALOG),500)
         self.assertEqual(lookup("Unknown product", "tw"),"Unknown product")
