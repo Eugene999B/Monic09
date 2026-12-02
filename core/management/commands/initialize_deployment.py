@@ -51,6 +51,8 @@ class Command(BaseCommand):
                             self.stdout.write("Unclaimed ADMIN temporary credential rotated; password change required.")
                 else:
                     self.stdout.write("No ADMIN account exists; use initial bootstrap.")
+            if os.environ.get("MONIC09_LOAD_RETAIL_TRIAL", "").strip() == "1":
+                call_command("load_retail_trial")
             if os.environ.get("MONIC09_LOAD_SHOWCASE_DATA", "").strip() == "1":
                 call_command("load_showcase_data", confirm_live_showcase=True)
             # Existing showcase environments must keep pace with newly added MO9 modules.

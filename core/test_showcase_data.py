@@ -87,3 +87,16 @@ class ShowcaseDataTests(TransactionTestCase):
             "journals": ManualJournal.objects.count(),
         }
         self.assertEqual(before, after)
+
+    def test_retail_trial_guard_and_catalogue(self):
+        from marketplace.models import MarketListing
+        call_command("load_retail_trial")
+        self.assertGreaterEqual(Product.objects.filter(sku__startswith="SHOW-").count(), 120)
+        self.assertTrue(Product.objects.filter(name__icontains="Voltic").exists())
+        self.assertTrue(Product.objects.filter(name__icontains="Kalyppo").exists())
+        self.assertFalse(MarketListing.objects.filter(enabled=True).exists())
+        self.assertFalse(Party.objects.filter(consent=True).exists())
+        self.assertFalse(Message.objects.exclude(status="draft").exists())
+        count=Document.objects.count()
+        call_command("load_retail_trial")
+        self.assertEqual(Document.objects.count(),count)

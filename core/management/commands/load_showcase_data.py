@@ -21,6 +21,81 @@ MARKER = "SHOWCASE-DATA-V1"
 
 
 PRODUCT_NAMES = [
+    ("Water", "Voltic bottled water 500ml", "bottle", "pack", 24),
+    ("Water", "Voltic bottled water 1.5L", "bottle", "pack", 12),
+    ("Water", "Bel-Aqua bottled water 500ml", "bottle", "pack", 24),
+    ("Water", "Bel-Aqua bottled water 1.5L", "bottle", "pack", 12),
+    ("Water", "Verna bottled water 500ml", "bottle", "pack", 24),
+    ("Water", "Verna bottled water 1.5L", "bottle", "pack", 12),
+    ("Water", "Awake bottled water 500ml", "bottle", "pack", 24),
+    ("Water", "Awake bottled water 1.5L", "bottle", "pack", 12),
+    ("Water", "Special Ice bottled water 500ml", "bottle", "pack", 24),
+    ("Water", "Special Ice bottled water 1.5L", "bottle", "pack", 12),
+    ("Water", "Purified sachet water 500ml", "sachet", "bag", 30),
+    ("Water", "Purified dispenser water 19L", "bottle", "pack", 1),
+    ("Soft drinks", "Coca-Cola 300ml", "bottle", "crate", 24),
+    ("Soft drinks", "Coca-Cola 500ml", "bottle", "pack", 12),
+    ("Soft drinks", "Coca-Cola 1.5L", "bottle", "pack", 6),
+    ("Soft drinks", "Fanta Orange 300ml", "bottle", "crate", 24),
+    ("Soft drinks", "Fanta Orange 500ml", "bottle", "pack", 12),
+    ("Soft drinks", "Sprite 300ml", "bottle", "crate", 24),
+    ("Soft drinks", "Sprite 500ml", "bottle", "pack", 12),
+    ("Soft drinks", "Pepsi 500ml", "bottle", "pack", 12),
+    ("Soft drinks", "7UP 500ml", "bottle", "pack", 12),
+    ("Soft drinks", "Mirinda Orange 500ml", "bottle", "pack", 12),
+    ("Soft drinks", "Bigoo Cola 350ml", "bottle", "pack", 12),
+    ("Soft drinks", "Bigoo Orange 350ml", "bottle", "pack", 12),
+    ("Soft drinks", "Special Ice Cola 350ml", "bottle", "pack", 12),
+    ("Soft drinks", "Rush Energy 350ml", "bottle", "pack", 12),
+    ("Energy & malt", "Storm Energy 350ml", "bottle", "pack", 12),
+    ("Energy & malt", "Lucozade Energy 380ml", "bottle", "pack", 12),
+    ("Energy & malt", "Maltina 330ml", "can", "carton", 24),
+    ("Energy & malt", "Malta Guinness 330ml", "can", "carton", 24),
+    ("Energy & malt", "Beta Malt 330ml", "bottle", "pack", 12),
+    ("Energy & malt", "Amstel Malta 330ml", "can", "carton", 24),
+    ("Juice & dairy", "Don Simon Orange 1L", "carton", "case", 12),
+    ("Juice & dairy", "Don Simon Pineapple 1L", "carton", "case", 12),
+    ("Juice & dairy", "Kalyppo Orange 250ml", "carton", "case", 24),
+    ("Juice & dairy", "Kalyppo Pineapple 250ml", "carton", "case", 24),
+    ("Juice & dairy", "Kalyppo Multi Fruit 250ml", "carton", "case", 24),
+    ("Juice & dairy", "Chivita Orange 1L", "carton", "case", 12),
+    ("Juice & dairy", "Frutelli fruit drink 250ml", "carton", "case", 24),
+    ("Juice & dairy", "FanYogo strawberry 150ml", "sachet", "box", 30),
+    ("Juice & dairy", "FanIce vanilla 150ml", "sachet", "box", 30),
+    ("Juice & dairy", "Ideal evaporated milk 170g", "tin", "carton", 48),
+    ("Juice & dairy", "Peak milk powder 400g", "tin", "carton", 12),
+    ("Juice & dairy", "Milo chocolate drink 400g", "tin", "carton", 12),
+    ("Juice & dairy", "Cowbell milk powder 20g", "sachet", "box", 50),
+    ("Rice & provisions", "Gino rice 5kg", "bag", "bundle", 4),
+    ("Rice & provisions", "Jasmine rice 25kg", "bag", "bundle", 1),
+    ("Rice & provisions", "Local Ghana rice 5kg", "bag", "bundle", 4),
+    ("Rice & provisions", "Parboiled rice 50kg", "bag", "bundle", 1),
+    ("Rice & provisions", "Fortune cooking oil 1L", "bottle", "carton", 12),
+    ("Rice & provisions", "Frytol cooking oil 1L", "bottle", "carton", 12),
+    ("Rice & provisions", "Frytol cooking oil 5L", "bottle", "carton", 4),
+    ("Rice & provisions", "Gino tomato paste 70g", "tin", "carton", 50),
+    ("Rice & provisions", "Gino tomato paste 400g", "tin", "carton", 24),
+    ("Rice & provisions", "Geisha mackerel 425g", "tin", "carton", 24),
+    ("Rice & provisions", "Sardines 125g", "tin", "carton", 50),
+    ("Rice & provisions", "Indomie chicken noodles 70g", "pack", "carton", 40),
+    ("Rice & provisions", "Spaghetti 500g", "pack", "carton", 20),
+    ("Rice & provisions", "Granulated sugar 1kg", "bag", "sack", 20),
+    ("Rice & provisions", "Iodised salt 500g", "pack", "carton", 24),
+    ("Rice & provisions", "Oats 500g", "pack", "carton", 12),
+    ("Snacks", "Parle-G biscuits 65g", "pack", "carton", 48),
+    ("Snacks", "Digestive biscuits 250g", "pack", "carton", 24),
+    ("Snacks", "Cream crackers 200g", "pack", "carton", 24),
+    ("Snacks", "Plantain chips 50g", "pack", "carton", 30),
+    ("Snacks", "Roasted groundnuts 100g", "pack", "carton", 24),
+    ("Snacks", "Chocolate wafer 30g", "pack", "carton", 48),
+    ("Household essentials", "Key soap bar 200g", "bar", "carton", 48),
+    ("Household essentials", "Kleesoft washing powder 1kg", "pack", "carton", 12),
+    ("Household essentials", "Sunlight dishwashing liquid 750ml", "bottle", "carton", 12),
+    ("Household essentials", "Toilet tissue 4-roll pack", "pack", "bale", 12),
+    ("Household essentials", "Bleach 1L", "bottle", "carton", 12),
+    ("Household essentials", "Sanitary pads 8-pack", "pack", "carton", 24),
+    ("Household essentials", "Toothpaste 100g", "tube", "carton", 24),
+    ("Household essentials", "Baby diapers medium 30-pack", "pack", "carton", 6),
     ("Homeware", "Ceramic dinner plate set", "set", "carton", 6),
     ("Homeware", "Stainless steel flask 1L", "piece", "carton", 6),
     ("Homeware", "Non-stick frying pan 28cm", "piece", "carton", 8),
@@ -75,6 +150,8 @@ PRODUCT_NAMES = [
     ("Electronics", "Wireless computer mouse", "piece", "carton", 12),
 ]
 
+
+DEMO_COSTS = {"Voltic bottled water 500ml":"1.8","Voltic bottled water 1.5L":"4.2","Bel-Aqua bottled water 500ml":"1.5","Bel-Aqua bottled water 1.5L":"3.5","Verna bottled water 500ml":"1.6","Verna bottled water 1.5L":"3.8","Awake bottled water 500ml":"1.4","Awake bottled water 1.5L":"3.6","Special Ice bottled water 500ml":"1.4","Special Ice bottled water 1.5L":"3.5","Purified sachet water 500ml":"0.35","Purified dispenser water 19L":"24","Coca-Cola 300ml":"4.4","Coca-Cola 500ml":"6.4","Coca-Cola 1.5L":"13","Fanta Orange 300ml":"4.4","Fanta Orange 500ml":"6.4","Sprite 300ml":"4.4","Sprite 500ml":"6.4","Pepsi 500ml":"5.8","7UP 500ml":"5.8","Mirinda Orange 500ml":"5.8","Bigoo Cola 350ml":"3.3","Bigoo Orange 350ml":"3.3","Special Ice Cola 350ml":"3.2","Rush Energy 350ml":"4.5","Storm Energy 350ml":"4.8","Lucozade Energy 380ml":"8.5","Maltina 330ml":"7","Malta Guinness 330ml":"8","Beta Malt 330ml":"5","Amstel Malta 330ml":"7","Don Simon Orange 1L":"19","Don Simon Pineapple 1L":"19","Kalyppo Orange 250ml":"3.6","Kalyppo Pineapple 250ml":"3.6","Kalyppo Multi Fruit 250ml":"3.6","Chivita Orange 1L":"18","Frutelli fruit drink 250ml":"3.8","FanYogo strawberry 150ml":"3.2","FanIce vanilla 150ml":"3.4","Ideal evaporated milk 170g":"7","Peak milk powder 400g":"54","Milo chocolate drink 400g":"52","Cowbell milk powder 20g":"2.1","Gino rice 5kg":"81","Jasmine rice 25kg":"365","Local Ghana rice 5kg":"65","Parboiled rice 50kg":"590","Fortune cooking oil 1L":"24","Frytol cooking oil 1L":"26","Frytol cooking oil 5L":"123","Gino tomato paste 70g":"3.3","Gino tomato paste 400g":"14","Geisha mackerel 425g":"21","Sardines 125g":"8","Indomie chicken noodles 70g":"4","Spaghetti 500g":"9","Granulated sugar 1kg":"14","Iodised salt 500g":"3","Oats 500g":"18","Parle-G biscuits 65g":"2.3","Digestive biscuits 250g":"9","Cream crackers 200g":"7","Plantain chips 50g":"3.5","Roasted groundnuts 100g":"5","Chocolate wafer 30g":"2.5","Key soap bar 200g":"5.5","Kleesoft washing powder 1kg":"19","Sunlight dishwashing liquid 750ml":"17","Toilet tissue 4-roll pack":"10","Bleach 1L":"9","Sanitary pads 8-pack":"11","Toothpaste 100g":"10","Baby diapers medium 30-pack":"48"}
 
 CUSTOMER_NAMES = [
     "Ama Mensah", "Kwame Asare", "Akosua Boateng", "Kofi Owusu", "Adwoa Frimpong",
@@ -159,16 +236,16 @@ class Command(BaseCommand):
         balances = {}
         products = []
 
-        # 52 products with substantial mixed pack/loose opening balances.
+        # Retail, wholesale and provisions products with substantial mixed pack/loose opening balances.
         for index, (category, name, unit, pack, pack_size) in enumerate(PRODUCT_NAMES, start=1):
             sku = f"SHOW-{index:03d}"
-            base_cost = money(8 + index * Decimal("2.35"))
+            base_cost = money(DEMO_COSTS.get(name, 8 + index * Decimal("2.35")))
             retail_unit = money(base_cost * Decimal("1.58"))
             wholesale_unit = money(base_cost * Decimal("1.34"))
             retail_pack = money(retail_unit * pack_size * Decimal("0.94"))
             wholesale_pack = money(wholesale_unit * pack_size * Decimal("0.91"))
             product = Product.objects.create(
-                name=f"{name}",
+                name=f"TRIAL · {name}",
                 sku=sku,
                 barcode=f"880000{index:06d}",
                 category=category,
@@ -204,7 +281,7 @@ class Command(BaseCommand):
                 branch=branch,
                 kind="customer",
                 name=f"Showcase · {name}" if not name.startswith("Showcase") else name,
-                phone=f"+23320{1000000 + index:07d}",
+                phone=f"TRIAL-C{index:03d}",
                 email=f"showcase.customer{index:02d}@example.test",
                 address=["Kumasi", "Accra", "Ejisu", "Obuasi", "Mampong"][index % 5] + " · synthetic showcase address",
                 credit_limit=money(2500 + (index % 8) * 1500),
@@ -218,7 +295,7 @@ class Command(BaseCommand):
                 branch=branch,
                 kind="supplier",
                 name=name,
-                phone=f"+23330{2000000 + index:07d}",
+                phone=f"TRIAL-S{index:03d}",
                 email=f"showcase.supplier{index:02d}@example.test",
                 address=["Accra", "Tema", "Kumasi", "Takoradi"][index % 4] + " · synthetic showcase address",
                 credit_limit=0,
@@ -843,7 +920,7 @@ class Command(BaseCommand):
                 StockCount,
                 id=uuid.uuid4(),
                 branch=branch,
-                scope=["Fast-moving products", "Homeware & cleaning", "Electronics & hardware"][count_index],
+                scope=["Fast-moving drinks", "Water and soft drinks", "Provisions and essentials"][count_index],
                 status="draft",
                 note="Synthetic showcase blind-count session",
                 review_note="",
@@ -899,7 +976,7 @@ class Command(BaseCommand):
                 ),
                 status="draft",
                 created_by=actor,
-                recipient=customer.phone,
+                recipient="",
                 provider="arkesel" if index % 3 else "",
                 sender="",
                 sandbox=True,
