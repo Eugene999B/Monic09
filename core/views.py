@@ -1155,7 +1155,7 @@ def product_edit(request, branch, pk=None):
             else:
                 try:
                     with transaction.atomic():
-                        before = {k: str(v) for k, v in (Product.objects.filter(pk=pk).values().first() or {}).items()}
+                        before = {k: str(v) for k, v in (Product.objects.select_for_update().filter(pk=pk).values().first() or {}).items()}
                         before_market = {
                             "enabled": getattr(listing, "enabled", False),
                             "featured": getattr(listing, "featured", False),

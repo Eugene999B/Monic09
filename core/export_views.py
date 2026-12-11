@@ -26,6 +26,8 @@ DATASETS = {
     "payments": ("Payments & collections", ("operate_finance", "view_reports")),
     "transactions": ("All transactions", ("view_reports",)),
     "movements": ("Stock movement ledger", ("operate_inventory", "view_reports")),
+    "quantity_added": ("Quantity added · stock receipts", ("operate_inventory", "view_reports")),
+    "price_changes": ("Product price changes", ("operate_inventory", "view_reports", "change_product")),
     "customer_returns": ("Customer returns", ("operate_sales", "operate_finance", "view_reports")),
     "supplier_returns": ("Supplier returns", ("operate_inventory", "operate_finance", "view_reports")),
     "quarantine": ("Damaged-stock quarantine", ("operate_inventory", "approve_operations", "view_reports")),
@@ -624,6 +626,75 @@ def _rows(request, dataset, branch, first, last):
             ("funding_note", "Funding note"), ("note", "Note"),
         ]
 
+    if dataset == "quantity_added":
+        movements = Movement.objects.filter(
+            branch=branch, delta__gt=0, created_at__date__range=(first, last)
+        ).select_related("product", "actor").order_by("created_at", "pk")
+        rows = [{
+            "date": timezone.localtime(row.created_at),
+            "sku": row.product.sku, "product": row.product.name,
+            "added": row.delta, "before": row.balance - row.delta,
+            "after": row.balance, "reference": row.reference,
+            "reason": row.reason, "staff": row.actor.username,
+        } for row in movements]
+        return rows, [
+            ("date", "Date and time"), ("sku", "SKU"), ("product", "Product"),
+            ("added", "Base units added"), ("before", "Stock before"),
+            ("after", "Stock after"), ("reference", "Reference"),
+            ("reason", "Source / reason"), ("staff", "Recorded by"),
+        ]
+
+    if dataset == "price_changes":
+        fields = {
+            "cost": "Unit cost", "retail_unit": "Retail unit",
+            "retail_pack": "Retail pack", "wholesale_unit": "Wholesale unit",
+            "wholesale_pack": "Wholesale pack",
+        }
+        rows = []
+        events = Audit.objects.filter(
+            branch=branch, action__in=["product.saved", "inventory.restocked", "inventory.cost_changed"],
+            created_at__date__range=(first, last)
+        ).select_related("actor").order_by("created_at", "pk")
+
+        def price(value):
+            if value is None or str(value).strip() in {"", "None"}:
+                return None
+            return Decimal(str(value))
+
+        for event in events:
+            detail = event.detail or {}
+            if event.action == "product.saved":
+                before, after = detail.get("before") or {}, detail.get("after") or {}
+                if not before:
+                    continue
+            else:
+                before = {"cost": detail.get("unit_cost_before")}
+                after = {"cost": detail.get("unit_cost_after")}
+            for key, label in fields.items():
+                if key not in before or key not in after:
+                    continue
+                try:
+                    old, new = price(before[key]), price(after[key])
+                    if any(v is not None and not v.is_finite() for v in (old, new)):
+                        continue
+                except (ValueError, ArithmeticError):
+                    continue
+                if old == new:
+                    continue
+                rows.append({
+                    "date": timezone.localtime(event.created_at),
+                    "sku": event.reference, "product": after.get("name") or before.get("name") or detail.get("product_name", ""),
+                    "field": label, "old": old if old is not None else "Disabled",
+                    "new": new if new is not None else "Disabled",
+                    "difference": new - old if new is not None and old is not None else "",
+                    "source": event.action, "staff": event.actor.username if event.actor else "System",
+                })
+        return rows, [
+            ("date", "Date and time"), ("sku", "SKU"), ("product", "Product"),
+            ("field", "Price type"), ("old", "Previous price"), ("new", "New price"),
+            ("difference", "Change"), ("source", "Source"), ("staff", "Changed by"),
+        ]
+
     if dataset == "movements":
         rows = [{
             "date": timezone.localtime(row.created_at).strftime("%Y-%m-%d %H:%M"),
@@ -932,7 +1003,12 @@ def download(request, format):
         columns = select_columns(dataset, columns)
         financial_summary = {}
         financial_notes = []
-        if dataset == "financial_integrity":
+        if dataset == "quantity_added":
+            financial_summary = {"Total base units added": sum(row["added"] for row in rows)}
+            financial_notes = ["Positive stock movements include purchases, restocks, opening stock, returns and transfers in; not net stock or supplier purchases alone. Units of different products are not interchangeable."]
+        elif dataset == "price_changes":
+            financial_notes = ["Historical prices are based on recorded audit events in this location. Older purchase-driven cost changes without recorded before/after prices cannot be reconstructed reliably."]
+        elif dataset == "financial_integrity":
             # These are checks, not accounting journal adjustments. No
             # exception is automatically fixed or silently omitted.
             exceptions = [r for r in rows if r["status"] != "OK"]

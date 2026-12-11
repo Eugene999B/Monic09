@@ -5,7 +5,7 @@ it never edits a transaction, retries a gateway charge, or assumes provider
 settlement confirms cash received in a bank account.
 """
 from collections import Counter, defaultdict
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 from django.core.exceptions import ValidationError
 from django.db.models import Prefetch
@@ -211,7 +211,9 @@ def financial_controls(branch, first, last):
             try:
                 expected = Decimal(str((closing.expected or {}).get(method, "0")))
                 counted = Decimal(str((closing.counted or {}).get(method, "0")))
-            except (ValueError, TypeError):
+                if not expected.is_finite() or not counted.is_finite():
+                    raise InvalidOperation
+            except (ValueError, TypeError, InvalidOperation):
                 record(closing.date, "Daily closing", closing.date,
                        f"{method.upper()} counted reconciliation", 1, 0,
                        "Invalid saved channel amount: manager investigation required")
