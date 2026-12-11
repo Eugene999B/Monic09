@@ -1073,6 +1073,12 @@ class StaffInvitation(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+",
     )
     token_digest = models.CharField(max_length=64)
+    otp_digest = models.CharField(max_length=64, blank=True, default="")
+    otp_expires_at = models.DateTimeField(null=True, blank=True)
+    otp_sent_at = models.DateTimeField(null=True, blank=True)
+    otp_attempts = models.PositiveIntegerField(default=0)
+    otp_sends = models.PositiveIntegerField(default=0)
+    otp_verified_nonce = models.CharField(max_length=64, blank=True, default="")
     channel = models.CharField(max_length=12, choices=[
         ("sms", "SMS"), ("email", "Email"), ("whatsapp", "WhatsApp"),
     ])

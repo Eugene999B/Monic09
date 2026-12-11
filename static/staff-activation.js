@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded",function(){
   function validate(){
     if(!password||!repeat)return;
     var matches=repeat.value!==""&&repeat.value===password.value;
-    if(min)min.classList.toggle("met",password.value.length>=12);
+    if(min)min.classList.toggle("met",password.value.length>=6);
     if(same)same.classList.toggle("met",matches);
     repeat.setCustomValidity(repeat.value&&!matches?"Passwords must match.":"");
   }
