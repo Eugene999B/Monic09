@@ -162,9 +162,17 @@ def open_invitation(request, pk, token):
     return response
 
 
+def privileged_staff(user):
+    # Django has_perm returns False for inactive users; inspect assigned
+    # permissions explicitly while an invitation is pending.
+    privileged = ("manage_company", "approve_operations", "operate_finance")
+    return bool(user.is_superuser or user.is_staff
+                or user.user_permissions.filter(content_type__app_label="core", codename__in=privileged).exists()
+                or user.groups.filter(permissions__content_type__app_label="core", permissions__codename__in=privileged).exists())
+
+
 def staff_password(password, user):
-    # Keep the stronger existing policy for administrators and privileged users.
-    if user.is_superuser or user.is_staff or user.has_perm("core.manage_company"):
+    if privileged_staff(user):
         validate_password(password, user=user)
         return
     if len(password) < 6:
@@ -303,9 +311,9 @@ def complete_invitation(request):
             return redirect("login")
         except ValidationError as exc:
             messages.error(request, "; ".join(exc.messages))
-        response = render(request, "staff_invitation_complete.html", {"invitation": invitation, "otp_required": not otp_verified(request, invitation)})
+        response = render(request, "staff_invitation_complete.html", {"invitation": invitation, "otp_required": not otp_verified(request, invitation), "minimum_password_length": 12 if privileged_staff(invitation.user) else 6})
     elif request.method == "GET":
-        response = render(request, "staff_invitation_complete.html", {"invitation": invitation, "otp_required": not otp_verified(request, invitation)})
+        response = render(request, "staff_invitation_complete.html", {"invitation": invitation, "otp_required": not otp_verified(request, invitation), "minimum_password_length": 12 if privileged_staff(invitation.user) else 6})
     else:
         return HttpResponseNotAllowed(["GET", "POST"])
     response["Referrer-Policy"] = "no-referrer"

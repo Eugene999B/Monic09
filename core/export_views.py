@@ -975,10 +975,12 @@ def _rows(request, dataset, branch, first, last):
 @login_required
 def export_center(request):
     _branch(request)
+    online_enabled = s.company_policy().online_payments_enabled
     available = [
         {"key": key, "label": label}
         for key, (label, codes) in DATASETS.items()
         if _allowed(request.user, codes)
+        and (online_enabled or key not in {"online_orders", "delivery_tracking", "online_returns"})
     ]
     return render(request, "export_center.html", {
         "title": "Downloads & exports",
