@@ -41,3 +41,7 @@ html[data-theme] body[data-session-zone=staff] .table-wrap :is(table,thead,tbody
 html[data-theme] body[data-session-zone=staff] .inventory-ledger .inventory-stock-table tbody tr{background:var(--theme-surface)!important;color:var(--theme-text)!important;border-color:var(--theme-line)!important}
 html[data-theme] body[data-session-zone=staff] .inventory-ledger .inventory-stock-table tbody td{background:var(--theme-surface)!important;color:var(--theme-text)!important;border-color:var(--theme-line)!important}
 html[data-theme] body[data-session-zone=staff] .inventory-ledger .inventory-stock-table tbody td::before,html[data-theme] body[data-session-zone=staff] .inventory-ledger .inventory-stock-table tbody td small{color:var(--theme-muted)!important}
+
+/* The login language selector is outside the credential form. Keep its paired theme colors atomic. */
+html[data-theme] body.simple-staff-login .mo9-language-control select{transition:none!important;animation:none!important;background:var(--theme-input)!important;color:var(--theme-text)!important;-webkit-text-fill-color:var(--theme-text)!important;border-color:var(--theme-line)!important}
+html[data-theme] body.simple-staff-login .mo9-language-control select :is(option,optgroup){background:var(--theme-input)!important;color:var(--theme-text)!important}
