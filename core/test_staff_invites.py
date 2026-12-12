@@ -32,6 +32,25 @@ class StaffInvitationSecurityTests(TestCase):
         self.assertNotIn(invite.token_digest, url)
         return invite, urlparse(url).path
 
+    def verify_phone(self, client=None):
+        client = client or self.client
+        with override_settings(SMS_ENABLED=True), patch("core.staff_invites.get_provider") as provider, patch("core.staff_invites.secrets.randbelow", return_value=123456):
+            provider.return_value.submit.return_value.status = "accepted"
+            self.assertEqual(client.post("/staff-invite/complete/", {"action": "send_code"}).status_code, 302)
+        self.assertEqual(client.post("/staff-invite/complete/", {"action": "verify_code", "code": "123456"}).status_code, 302)
+
+    def test_otp_required_before_password_and_six_character_staff_password(self):
+        invite, url = self.invite()
+        self.client.get(url)
+        password = "Ab!123"
+        self.client.post("/staff-invite/complete/", {"password": password, "password_confirm": password})
+        self.newcomer.refresh_from_db()
+        self.assertFalse(self.newcomer.is_active)
+        self.verify_phone()
+        self.assertEqual(self.client.post("/staff-invite/complete/", {"password": password, "password_confirm": password}).status_code, 302)
+        self.newcomer.refresh_from_db()
+        self.assertTrue(self.newcomer.check_password(password))
+
     def test_one_time_activation_requires_valid_token_and_never_shares_password(self):
         invite, url = self.invite()
         self.assertFalse(self.newcomer.is_active)
@@ -41,6 +60,7 @@ class StaffInvitationSecurityTests(TestCase):
         self.assertEqual(response["Location"], "/staff-invite/complete/")
         self.assertEqual(response["Referrer-Policy"], "no-referrer")
         self.assertEqual(self.client.get(response["Location"]).status_code, 200)
+        self.verify_phone()
         password = "PrivateNewStaffPassword2026!3905"
         complete = self.client.post(response["Location"], {
             "password": password, "password_confirm": password,
@@ -85,6 +105,7 @@ class StaffInvitationSecurityTests(TestCase):
         self.assertEqual(first_browser.get(url).status_code, 302)
         self.assertEqual(second_browser.get(url).status_code, 302)
         password = "NewStaffPrivatePasswordPass27!"
+        self.verify_phone(first_browser)
         successful = first_browser.post("/staff-invite/complete/", {
             "password": password, "password_confirm": password,
         })
@@ -162,6 +183,8 @@ class StaffInvitationSecurityTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "staff-activation")
         self.assertContains(response, "staff-activation")
+        self.verify_phone()
+        response = self.client.get("/staff-invite/complete/")
         self.assertContains(response, 'name="password"')
         self.assertContains(response, 'name="password_confirm"')
         self.assertContains(response, 'name="csrfmiddlewaretoken"')

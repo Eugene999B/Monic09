@@ -113,6 +113,11 @@ class StaffOnboardingReleaseRecoveryTests(TestCase):
         invitation = StaffInvitation.objects.select_related("user").get(user__username="new-cashier")
         link = deliver.call_args.args[1]
         self.assertEqual(self.client.get(urlparse(link).path).status_code, 302)
+        from django.test import override_settings
+        with override_settings(SMS_ENABLED=True), patch("core.staff_invites.get_provider") as provider, patch("core.staff_invites.secrets.randbelow", return_value=123456):
+            provider.return_value.submit.return_value.status = "accepted"
+            self.client.post("/staff-invite/complete/", {"action": "send_code"})
+        self.client.post("/staff-invite/complete/", {"action": "verify_code", "code": "123456"})
         password = "ChosenByEmployee2026!Secure"
         response = self.client.post("/staff-invite/complete/", {
             "password": password, "password_confirm": password,

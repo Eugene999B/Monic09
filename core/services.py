@@ -249,7 +249,9 @@ def restock_inventory(user, branch, product_id, packs=0, loose=0, note="", exter
             product.cost = new_cost
             product.save(update_fields=["cost"])
 
-    supplied_reference = str(external_reference or "").strip()[:100]
+    supplied_reference = str(external_reference or "").strip()
+    if len(supplied_reference) > 50:
+        raise ValidationError("Restock reference cannot exceed 50 characters.")
     ref = supplied_reference or reference("restock", branch)
     stock_move(user, branch, product, quantity, ref, f"restock · {cleaned_note}")
 
@@ -517,11 +519,18 @@ def post_trade(user, branch, payload, key, kind="sale", *, online_markup_percent
         stock_move(user, branch, product, base_units * (-1 if kind == "sale" else 1), doc.reference, kind)
         if kind == "purchase":
             denominator = stock_before + base_units
-            weighted = (
-                (product.cost * stock_before) + (purchase_base_cost * base_units)
-            ) / Decimal(denominator)
+            old_cost = product.cost
+            # Use the actual invoice line value instead of multiplying a
+            # rounded per-unit purchase cost back by the quantity.
+            weighted = ((old_cost * stock_before) + line_total) / Decimal(denominator)
             product.cost = weighted.quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
             product.save(update_fields=["cost"])
+            if product.cost != old_cost:
+                audit(user, branch, "inventory.cost_changed", product.sku, {
+                    "product": product.pk, "product_name": product.name,
+                    "reference": doc.reference, "unit_cost_before": str(old_cost),
+                    "unit_cost_after": str(product.cost),
+                })
         total += line_total
 
     total = money(total)

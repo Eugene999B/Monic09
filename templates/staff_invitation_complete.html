@@ -22,21 +22,39 @@
 <li><b aria-hidden="true">✓</b>Secure, single-use invitation link</li>
 </ul></aside>
 <section class="invite-content" aria-labelledby="activation-title">
+{% if otp_required %}
+<span class="step-chip">Account setup · Step 1 of 2</span>
+<h1 id="activation-title">Verify your phone</h1>
+<p class="intro">Welcome, <strong>{{ invitation.user.get_full_name|default:invitation.user.username }}</strong>. Request a private 6-digit SMS code to verify your phone.</p>
+{% for message in messages %}<p role="alert" class="notice">{{ message }}</p>{% endfor %}
+<form method="post">{% csrf_token %}
+<button name="action" value="send_code" type="submit" class="submit-btn">Send SMS code</button>
+</form>
+{% if invitation.otp_sent_at %}
+<form method="post">{% csrf_token %}
+<label class="field-label" for="code">Verification code</label>
+<div class="password-wrap"><input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></div>
+<button name="action" value="verify_code" type="submit" class="submit-btn">Verify and continue</button>
+</form>
+<p class="hint">Code valid for 5 minutes. Wait 60 seconds before requesting another.</p>
+{% endif %}
+{% else %}
 <span class="step-chip">Account setup · Final step</span>
 <h1 id="activation-title">Create your password</h1>
 <p class="intro">Welcome, <strong>{{ invitation.user.get_full_name|default:invitation.user.username }}</strong>. Set a secure password to activate your MO9 staff account.</p>
 {% for message in messages %}<p role="alert" class="notice">{{ message }}</p>{% endfor %}
 <form method="post">{% csrf_token %}
 <label class="field-label" for="password">New password</label>
-<div class="password-wrap"><input type="password" id="password" name="password" autocomplete="new-password" minlength="12" placeholder="Enter a strong password" required autofocus>
+<div class="password-wrap"><input type="password" id="password" name="password" autocomplete="new-password" minlength="{{ minimum_password_length }}" placeholder="Enter a strong password" required autofocus>
 <button type="button" class="reveal" data-toggle-password="password" aria-label="Show password" aria-pressed="false">Show</button></div>
-<p class="hint">Use 12 or more characters. Avoid names and reused passwords.</p>
+<p class="hint">{% if minimum_password_length == 12 %}Use 12 or more characters. Avoid names and reused passwords.{% else %}Use at least 6 characters, including a letter, number and symbol.{% endif %}</p>
 <label class="field-label" for="password_confirm">Confirm new password</label>
-<div class="password-wrap"><input type="password" id="password_confirm" name="password_confirm" autocomplete="new-password" minlength="12" placeholder="Re-enter your password" required>
+<div class="password-wrap"><input type="password" id="password_confirm" name="password_confirm" autocomplete="new-password" minlength="{{ minimum_password_length }}" placeholder="Re-enter your password" required>
 <button type="button" class="reveal" data-toggle-password="password_confirm" aria-label="Show password" aria-pressed="false">Show</button></div>
-<ul class="rules" aria-label="Password checks"><li id="password-rule-length">12+ characters</li><li id="password-rule-match">Passwords match</li></ul>
+<ul class="rules" aria-label="Password checks"><li id="password-rule-length">{{ minimum_password_length }}+ characters</li><li id="password-rule-match">Passwords match</li></ul>
 <button class="submit-btn" type="submit">Activate my staff account →</button>
 </form>
+{% endif %}
 <p class="fine-print">This invitation expires 1 hour after it was issued and works only once. Never share your activation link or password.</p>
 </section></main>
 <footer class="site-foot">© {% now "Y" %} MONIC 09 Enterprise · Secure business access</footer>

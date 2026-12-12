@@ -26,3 +26,22 @@ html[data-theme] .document-receipt .receipt-totals .grand-total{background:#edf1
 .mo9-receipt-verification{display:flex;align-items:center;gap:16px;justify-content:center;border-top:1px solid #d7dfea;padding:16px 0;margin-top:20px;color:#182b46;background:#fff}.mo9-receipt-verification img{width:112px;height:112px;object-fit:contain}.mo9-receipt-verification div{display:grid;gap:5px;max-width:240px}.mo9-receipt-verification a{color:#264ab8!important}
 @media(max-width:800px){.mo9-export-formats{grid-template-columns:repeat(2,minmax(0,1fr))}.mo9-export-formats button{padding:13px}.mo9-export-builder{padding:15px!important}.mo9-export-intro{padding:17px}.mo9-receipt-verification{gap:8px}.mo9-receipt-verification img{width:96px;height:96px}}
 @media print{.document-receipt{border:0!important;box-shadow:none!important;margin:0!important}.mo9-receipt-verification{break-inside:avoid}.mo9-receipt-verification img{width:28mm;height:28mm}}
+
+/* Staff sign-in fields switch foreground and surface together, without transitional contrast loss. */
+html[data-theme] body.simple-staff-login .simple-login-card form input:not([type=hidden]){transition:none!important;animation:none!important;background:var(--theme-input)!important;color:var(--theme-text)!important;-webkit-text-fill-color:var(--theme-text)!important;caret-color:var(--theme-text)!important;border-color:var(--theme-line)!important}
+html[data-theme] body.simple-staff-login .simple-login-card form input:not([type=hidden])::placeholder{color:var(--theme-muted)!important;-webkit-text-fill-color:var(--theme-muted)!important;opacity:1!important}
+
+/* Keep form foreground and background synchronized across staff workspaces, including POS. */
+html[data-theme] body[data-session-zone=staff] :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=submit]):not([type=button]):not([type=reset]):not([type=image]),select,textarea){transition:none!important;animation:none!important;background-color:var(--theme-input)!important;background-image:none!important;color:var(--theme-text)!important;-webkit-text-fill-color:var(--theme-text)!important;caret-color:var(--theme-text)!important;border-color:var(--theme-line)!important}
+html[data-theme] body[data-session-zone=staff] :is(input,textarea)::placeholder{color:var(--theme-muted)!important;-webkit-text-fill-color:var(--theme-muted)!important;opacity:1!important}
+html[data-theme] body[data-session-zone=staff] :is(select,option,optgroup){color:var(--theme-text)!important;background-color:var(--theme-input)!important}
+
+/* Pair table foreground and background on both themes, including mobile card tables. */
+html[data-theme] body[data-session-zone=staff] .table-wrap :is(table,thead,tbody,tr,td,th){transition:none!important;animation:none!important}
+html[data-theme] body[data-session-zone=staff] .inventory-ledger .inventory-stock-table tbody tr{background:var(--theme-surface)!important;color:var(--theme-text)!important;border-color:var(--theme-line)!important}
+html[data-theme] body[data-session-zone=staff] .inventory-ledger .inventory-stock-table tbody td{background:var(--theme-surface)!important;color:var(--theme-text)!important;border-color:var(--theme-line)!important}
+html[data-theme] body[data-session-zone=staff] .inventory-ledger .inventory-stock-table tbody td::before,html[data-theme] body[data-session-zone=staff] .inventory-ledger .inventory-stock-table tbody td small{color:var(--theme-muted)!important}
+
+/* The login language selector is outside the credential form. Keep its paired theme colors atomic. */
+html[data-theme] body.simple-staff-login .mo9-language-control select{transition:none!important;animation:none!important;background:var(--theme-input)!important;color:var(--theme-text)!important;-webkit-text-fill-color:var(--theme-text)!important;border-color:var(--theme-line)!important}
+html[data-theme] body.simple-staff-login .mo9-language-control select :is(option,optgroup){background:var(--theme-input)!important;color:var(--theme-text)!important}

@@ -7,14 +7,14 @@ from datetime import timedelta
 import requests
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth.password_validation import validate_password
+from django.contrib.auth.password_validation import CommonPasswordValidator, UserAttributeSimilarityValidator, validate_password
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.http import HttpResponseNotAllowed
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.crypto import constant_time_compare
+from django.utils.crypto import constant_time_compare, salted_hmac
 from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters
 
@@ -64,6 +64,8 @@ def issue(user, owner, channel, destination):
             "expires_at": timezone.now() + timedelta(hours=1),
             "consumed_at": None, "delivered_at": None,
             "delivery_state": "pending",
+            "otp_digest": "", "otp_expires_at": None, "otp_sent_at": None,
+            "otp_attempts": 0, "otp_sends": 0, "otp_verified_nonce": "",
         },
     )
     url = settings.MONIC09_STAFF_SITE_ORIGIN.rstrip("/") + reverse(
@@ -76,7 +78,7 @@ def deliver(invitation, url):
     """Send an invitation; no raw token in database, audit events or logs."""
     body = (
         "MONIC 09 Enterprise invited you to activate your staff account. "
-        "Set your own password with this private link (expires in 1 hour): " + url
+        "Open this private link (expires in 1 hour), verify your phone if invited by SMS, then set your own password: " + url
         + " If unexpected, ignore this message."
     )
     try:
@@ -152,6 +154,7 @@ def open_invitation(request, pk, token):
         response = render(request, "staff_invitation_expired.html", status=410)
     else:
         request.session["staff_invitation_pending"] = {"pk": pk, "digest": digest}
+        request.session.pop("staff_invitation_verified", None)
         response = redirect("staff_invitation_complete")
     response["Referrer-Policy"] = "no-referrer"
     response["Cache-Control"] = "private, no-store"
@@ -159,24 +162,132 @@ def open_invitation(request, pk, token):
     return response
 
 
+def privileged_staff(user):
+    # Django has_perm returns False for inactive users; inspect assigned
+    # permissions explicitly while an invitation is pending.
+    privileged = ("manage_company", "approve_operations", "operate_finance")
+    return bool(user.is_superuser or user.is_staff
+                or user.user_permissions.filter(content_type__app_label="core", codename__in=privileged).exists()
+                or user.groups.filter(permissions__content_type__app_label="core", permissions__codename__in=privileged).exists())
+
+
+def staff_password(password, user):
+    if privileged_staff(user):
+        validate_password(password, user=user)
+        return
+    if len(password) < 6:
+        raise ValidationError("Use at least 6 characters.")
+    if not (any(c.isalpha() for c in password) and any(c.isdigit() for c in password)
+            and any(not c.isalnum() and not c.isspace() for c in password)):
+        raise ValidationError("Use a letter, a number and a symbol such as ! or @.")
+    validate_password(password, user=user, password_validators=[
+        CommonPasswordValidator(), UserAttributeSimilarityValidator(),
+    ])
+
+
+def otp_hash(invitation, code):
+    return salted_hmac("mo9.staff-invite.otp", invitation.token_digest + ":" + code,
+                       algorithm="sha256").hexdigest()
+
+
+def otp_verified(request, invitation):
+    nonce = request.session.get("staff_invitation_verified", "")
+    return invitation.channel != "sms" or bool(
+        nonce and invitation.otp_verified_nonce
+        and constant_time_compare(nonce, invitation.otp_verified_nonce)
+    )
+
+
+def send_invite_otp(request, invitation, digest):
+    with transaction.atomic():
+        locked = StaffInvitation.objects.select_for_update().select_related("user").get(pk=invitation.pk)
+        if not valid(locked, digest):
+            raise ValidationError("This invitation is no longer valid.")
+        now = timezone.now()
+        if locked.otp_sends >= 3:
+            raise ValidationError("Code requests exhausted. Ask your administrator for a new invitation.")
+        if locked.otp_sent_at and (now - locked.otp_sent_at).total_seconds() < 60:
+            raise ValidationError("Wait 60 seconds before requesting another code.")
+        if not settings.SMS_ENABLED:
+            raise ValidationError("SMS is not available. Ask your administrator for assistance.")
+        code = f"{secrets.randbelow(1000000):06d}"
+        locked.otp_digest = otp_hash(locked, code)
+        locked.otp_expires_at = min(now + timedelta(minutes=5), locked.expires_at)
+        locked.otp_sent_at = now
+        locked.otp_attempts = 0
+        locked.otp_sends += 1
+        locked.otp_verified_nonce = ""
+        locked.save(update_fields=["otp_digest", "otp_expires_at", "otp_sent_at",
+                                   "otp_attempts", "otp_sends", "otp_verified_nonce"])
+        destination = locked.destination
+        request.session.pop("staff_invitation_verified", None)
+    try:
+        result = get_provider(settings.SMS_PROVIDER).submit(
+            destination, f"MONIC 09 staff verification code: {code}. Expires in 5 minutes. Do not share.",
+            settings.SMS_SENDER_ID, "", False,
+        )
+        if result.status not in {"accepted", "delivered", "unknown"}:
+            raise ValidationError("SMS provider did not accept the verification code.")
+    except (ValidationError, requests.RequestException, ValueError, TypeError):
+        raise ValidationError("SMS could not be confirmed. Wait before requesting another code.") from None
+    messages.success(request, "Verification code requested. Check your phone.")
+
+
+def verify_invite_otp(request, invitation, digest, code):
+    error = None
+    nonce = ""
+    with transaction.atomic():
+        locked = StaffInvitation.objects.select_for_update().select_related("user").get(pk=invitation.pk)
+        if not valid(locked, digest):
+            raise ValidationError("This invitation is no longer valid.")
+        if not locked.otp_digest or not locked.otp_expires_at or locked.otp_expires_at <= timezone.now():
+            raise ValidationError("Request a new verification code.")
+        if locked.otp_attempts >= 5:
+            raise ValidationError("Too many attempts. Request a new code.")
+        locked.otp_attempts += 1
+        if len(code) != 6 or not code.isascii() or not code.isdigit() or not constant_time_compare(locked.otp_digest, otp_hash(locked, code)):
+            locked.save(update_fields=["otp_attempts"])
+            error = "Incorrect verification code."
+        else:
+            nonce = secrets.token_hex(32)
+            locked.otp_verified_nonce = nonce
+            locked.otp_digest = ""
+            locked.save(update_fields=["otp_attempts", "otp_verified_nonce", "otp_digest"])
+    if error:
+        raise ValidationError(error)
+    request.session["staff_invitation_verified"] = nonce
+
+
 @never_cache
-@sensitive_post_parameters("password", "password_confirm")
+@sensitive_post_parameters("password", "password_confirm", "code")
 def complete_invitation(request):
     pending = request.session.get("staff_invitation_pending") or {}
     invitation = StaffInvitation.objects.select_related("user").filter(pk=pending.get("pk")).first()
     if not valid(invitation, pending.get("digest", "")):
         request.session.pop("staff_invitation_pending", None)
         response = render(request, "staff_invitation_expired.html", status=410)
+    elif request.method == "POST" and not otp_verified(request, invitation):
+        try:
+            action = request.POST.get("action")
+            if action == "send_code":
+                send_invite_otp(request, invitation, pending["digest"])
+            elif action == "verify_code":
+                verify_invite_otp(request, invitation, pending["digest"], request.POST.get("code", "").strip())
+            else:
+                raise ValidationError("Verify your phone before creating a password.")
+        except ValidationError as exc:
+            messages.error(request, "; ".join(exc.messages))
+        return redirect("staff_invitation_complete")
     elif request.method == "POST":
         password = request.POST.get("password", "")
         confirm = request.POST.get("password_confirm", "")
         try:
             if password != confirm:
                 raise ValidationError("The two passwords must match.")
-            validate_password(password, user=invitation.user)
+            staff_password(password, invitation.user)
             with transaction.atomic():
                 locked = StaffInvitation.objects.select_for_update().select_related("user").get(pk=invitation.pk)
-                if not valid(locked, pending["digest"]):
+                if not valid(locked, pending["digest"]) or not otp_verified(request, locked):
                     raise ValidationError("This invitation is no longer valid.")
                 user = locked.user
                 user.set_password(password)
@@ -184,7 +295,9 @@ def complete_invitation(request):
                 user.save(update_fields=["password", "is_active"])
                 Access.objects.filter(user=user).update(force_password_change=False)
                 locked.consumed_at = timezone.now()
-                locked.save(update_fields=["consumed_at"])
+                locked.otp_digest = ""
+                locked.otp_verified_nonce = ""
+                locked.save(update_fields=["consumed_at", "otp_digest", "otp_verified_nonce"])
                 if locked.channel == "email":
                     from marketplace.models import EmailIdentity
                     EmailIdentity.objects.update_or_create(
@@ -193,13 +306,14 @@ def complete_invitation(request):
                     )
                 audit_services.audit(None, None, "staff.invitation_activated", user.pk)
             request.session.pop("staff_invitation_pending", None)
+            request.session.pop("staff_invitation_verified", None)
             messages.success(request, "Your MO9 staff password is ready. Sign in to your private workspace.")
             return redirect("login")
         except ValidationError as exc:
             messages.error(request, "; ".join(exc.messages))
-        response = render(request, "staff_invitation_complete.html", {"invitation": invitation})
+        response = render(request, "staff_invitation_complete.html", {"invitation": invitation, "otp_required": not otp_verified(request, invitation), "minimum_password_length": 12 if privileged_staff(invitation.user) else 6})
     elif request.method == "GET":
-        response = render(request, "staff_invitation_complete.html", {"invitation": invitation})
+        response = render(request, "staff_invitation_complete.html", {"invitation": invitation, "otp_required": not otp_verified(request, invitation), "minimum_password_length": 12 if privileged_staff(invitation.user) else 6})
     else:
         return HttpResponseNotAllowed(["GET", "POST"])
     response["Referrer-Policy"] = "no-referrer"
