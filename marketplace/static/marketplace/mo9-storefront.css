@@ -97,3 +97,6 @@ html[data-theme] body.mo9-storefront :is(.monic09-entry-form,.premium-access-car
 /* Keep auth field foreground and surface paired above legacy theme rules. */
 html[data-theme="dark"] body.mo9-storefront.market-body .monic09-entry .monic09-entry-form .monic09-access-form input:not([type=hidden]){background:var(--store-surface)!important;background-color:var(--store-surface)!important;color:var(--store-ink)!important;-webkit-text-fill-color:var(--store-ink)!important;border-color:var(--store-line)!important}
 html[data-theme="dark"] body.mo9-storefront.market-body .monic09-entry .monic09-entry-form .monic09-access-form input:not([type=hidden])::placeholder{color:var(--store-muted)!important;-webkit-text-fill-color:var(--store-muted)!important;opacity:1!important}
+
+/* Auth fields must switch both colors atomically: the contrast repair runs on the next frame. */
+html[data-theme] body.mo9-storefront.market-body .monic09-entry .monic09-entry-form .monic09-access-form input:not([type=hidden]){transition:none!important;animation:none!important;background:var(--store-surface)!important;color:var(--store-ink)!important;-webkit-text-fill-color:var(--store-ink)!important;caret-color:var(--store-ink)!important}
