@@ -35,3 +35,9 @@ html[data-theme] body.simple-staff-login .simple-login-card form input:not([type
 html[data-theme] body[data-session-zone=staff] :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=submit]):not([type=button]):not([type=reset]):not([type=image]),select,textarea){transition:none!important;animation:none!important;background-color:var(--theme-input)!important;background-image:none!important;color:var(--theme-text)!important;-webkit-text-fill-color:var(--theme-text)!important;caret-color:var(--theme-text)!important;border-color:var(--theme-line)!important}
 html[data-theme] body[data-session-zone=staff] :is(input,textarea)::placeholder{color:var(--theme-muted)!important;-webkit-text-fill-color:var(--theme-muted)!important;opacity:1!important}
 html[data-theme] body[data-session-zone=staff] :is(select,option,optgroup){color:var(--theme-text)!important;background-color:var(--theme-input)!important}
+
+/* Pair table foreground and background on both themes, including mobile card tables. */
+html[data-theme] body[data-session-zone=staff] .table-wrap :is(table,thead,tbody,tr,td,th){transition:none!important;animation:none!important}
+html[data-theme] body[data-session-zone=staff] .inventory-ledger .inventory-stock-table tbody tr{background:var(--theme-surface)!important;color:var(--theme-text)!important;border-color:var(--theme-line)!important}
+html[data-theme] body[data-session-zone=staff] .inventory-ledger .inventory-stock-table tbody td{background:var(--theme-surface)!important;color:var(--theme-text)!important;border-color:var(--theme-line)!important}
+html[data-theme] body[data-session-zone=staff] .inventory-ledger .inventory-stock-table tbody td::before,html[data-theme] body[data-session-zone=staff] .inventory-ledger .inventory-stock-table tbody td small{color:var(--theme-muted)!important}
