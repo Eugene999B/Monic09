@@ -49,6 +49,15 @@ with sync_playwright() as p:
                 time.sleep(1)
         for path in PUBLIC:
             check(page,path,width)
+        visit(page, "/")
+        assert page.locator("#home-product-search").is_visible(), "Homepage search missing"
+        visit(page, "/market/")
+        disclosure = page.locator("[data-mo9-filter]")
+        assert disclosure.count() == 1, "Catalogue filter disclosure missing"
+        assert (disclosure.get_attribute("open") is not None) == (width > 760), "Incorrect responsive filter state"
+        if width <= 760:
+            disclosure.locator("summary").click()
+        assert disclosure.locator("input[name=min_price]").is_visible(), "Catalogue filters inaccessible"
         visit(page,"/login/")
         page.locator("[data-theme-toggle]:visible").first.click()
         page.locator("#username").fill("demo")

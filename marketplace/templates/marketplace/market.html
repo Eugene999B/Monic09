@@ -25,9 +25,9 @@
   <a class="mo-store-secondary mo-store-cart-link" href="/market/cart/">Your cart{% if market_cart_count %} · {{ market_cart_count }}{% endif %} <span aria-hidden="true">→</span></a>
 </header>
 {% if categories %}<nav class="mo-store-categories" aria-label="Product categories"><a href="/market/?{{ category_query }}" {% if not selected_category %}aria-current="page"{% endif %}>All categories</a>{% for item in categories %}<a href="/market/?{{ category_query }}&amp;category={{ item|urlencode }}" {% if selected_category == item %}aria-current="page"{% endif %}>{{ item }}</a>{% endfor %}</nav>{% endif %}
+{% if q or selected_category or selected_kind or in_stock or featured_only or price_min or price_max %}<div class="mo9-applied-filters" aria-label="Applied filters"><strong>Applied filters</strong>{% if q %}<span>Search: {{ q }}</span>{% endif %}{% if selected_category %}<span>{{ selected_category }}</span>{% endif %}{% if selected_kind %}<span>{{ selected_kind|title }}</span>{% endif %}{% if in_stock %}<span>In stock only</span>{% endif %}{% if featured_only %}<span>Featured</span>{% endif %}{% if price_min %}<span>Min GHS {{ price_min }}</span>{% endif %}{% if price_max %}<span>Max GHS {{ price_max }}</span>{% endif %}<a href="/market/#market-products">Clear all</a></div>{% endif %}
 <div class="mo-store-layout">
-  <aside class="mo-store-filter">
-    <div class="mo-store-filter-heading"><h3>Refine products</h3><a href="/market/#market-products">Clear</a></div>
+  <aside class="mo-store-filter"><details class="mo9-filter-disclosure" data-mo9-filter open><summary><strong>Refine products</strong><span aria-hidden="true">⌄</span></summary><div class="mo-store-filter-heading"><a href="/market/#market-products">Clear filters</a></div>
     <form method="get" action="/market/#market-products">
       <label for="mo-filter-search">Search</label><input id="mo-filter-search" name="q" type="search" value="{{ q }}" placeholder="Name or SKU">
       <label for="mo-filter-kind">Buying type</label><select id="mo-filter-kind" name="kind"><option value="">All products</option><option value="retail"{% if selected_kind == 'retail' %} selected{% endif %}>Retail</option><option value="wholesale"{% if selected_kind == 'wholesale' %} selected{% endif %}>Wholesale</option></select>
@@ -37,7 +37,7 @@
       <label class="mo-store-check"><input type="checkbox" name="featured" value="1"{% if featured_only %} checked{% endif %}> Featured products</label>
       <label for="mo-filter-sort">Sort by</label><select id="mo-filter-sort" name="sort"><option value="featured"{% if selected_sort == 'featured' %} selected{% endif %}>Recommended</option><option value="price_low"{% if selected_sort == 'price_low' %} selected{% endif %}>Price: low to high</option><option value="price_high"{% if selected_sort == 'price_high' %} selected{% endif %}>Price: high to low</option><option value="name"{% if selected_sort == 'name' %} selected{% endif %}>Product name</option></select>
       <button class="mo-store-primary" type="submit">Apply filters <span aria-hidden="true">→</span></button>
-    </form>
+    </form></details>
   </aside>
   <div class="mo-store-results">
     {% if listings %}<div class="market-grid commerce-product-grid mo-store-grid">{% for listing in listings %}{% include "marketplace/product_card.html" %}{% endfor %}</div>

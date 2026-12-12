@@ -3,7 +3,7 @@
 
 
 <section class="panel mo9-language-panel"><h2>Display language</h2><p>Choose the language used on this device.</p>{% include "language_control.html" %}</section>
-<div class="settings-grid">
+<nav class="mo9-settings-jump" aria-label="Settings sections"><a href="#atelier-settings-business">Business</a><a href="#atelier-settings-people">People &amp; access</a><a href="#atelier-settings-messages">Communications</a><a href="#atelier-settings-tools">Data &amp; workspace</a><a href="#atelier-settings-appearance">Appearance</a></nav><div class="settings-grid">
 <div class="atelier-settings-group" id="atelier-settings-business"><span>01 / BUSINESS OPERATIONS</span><h2>Business &amp; payment rules</h2><p>Set up the policies that govern your trading day.</p></div>
 {% if company.online_payments_enabled %}<a class="settings-card" href="/settings/online-payments/"><span class="settings-icon">{% include "icon.html" with name="wallet" %}</span><div><h3>Online payments & transactions</h3><p>Choose Hubtel or Paystack, check availability and review online payments.</p><strong>Manage online payments →</strong></div></a>{% endif %}
 <a class="settings-card" href="/settings/company/"><span class="settings-icon">{% include "icon.html" with name="records" %}</span><div><h3>Company profile & public numbers</h3><p>Business name, primary/secondary business phone and public address used on receipts and messages.</p><strong>Configure business identity →</strong></div></a>
