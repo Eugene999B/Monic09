@@ -26,7 +26,7 @@
  data-paystack-pos-momo-ready="{{ paystack_pos_momo_ready|yesno:"true,false" }}"
  data-paystack-pos-momo-configured="{{ paystack_pos_momo_configured|yesno:"true,false" }}">
 
-<nav class="atelier-counter-context" aria-label="Sales workspace shortcuts"><strong>{% if purchase %}STOCK RECEIVING{% else %}COUNTER SALES{% endif %}</strong><span>{% if purchase %}Check items and supplier details before posting the delivery.{% else %}Search a product, review the cart, and verify the payment before completing a sale.{% endif %}</span><a href="/inventory/">Inventory ↗</a>{% if not purchase %}<a href="/online-orders/">Online orders ↗</a>{% endif %}</nav>
+<nav class="atelier-counter-context mo9-counter-guide" aria-label="Sales workspace shortcuts"><strong>{% if purchase %}STOCK RECEIVING{% else %}COUNTER SALES{% endif %}</strong><span>{% if purchase %}Check items and supplier details before posting the delivery.{% else %}Search a product, review the cart, and verify the payment before completing a sale.{% endif %}</span><a href="/inventory/">Inventory ↗</a>{% if not purchase %}<a href="/online-orders/">Online orders ↗</a>{% endif %}</nav>
 <div id="pos-error" class="notice error hidden" role="alert"></div>
 
 <div class="counter-layout chalin-sale-layout">
@@ -52,10 +52,10 @@
     </div>
     <div class="purchase-new-builder hidden" id="purchase-new-builder">
       <div class="purchase-new-grid">
-        <label>Product name<input id="purchase-new-name" maxlength="150" autocomplete="off" placeholder="e.g. Heavy duty oil filter"></label>
+        <label>Product name<input id="purchase-new-name" maxlength="150" autocomplete="off" placeholder="e.g. Bottled water"></label>
         <label>SKU<input id="purchase-new-sku" maxlength="40" autocomplete="off" placeholder="Unique stock code"></label>
         <label>Barcode <small>Optional</small><input id="purchase-new-barcode" maxlength="80" autocomplete="off"></label>
-        <label>Category<input id="purchase-new-category" maxlength="80" autocomplete="off" placeholder="e.g. Filters"></label>
+        <label>Category<input id="purchase-new-category" maxlength="80" autocomplete="off" placeholder="e.g. Drinks"></label>
         <label>Base unit<input id="purchase-new-base-unit" maxlength="24" value="piece"></label>
         <label>Pack name<input id="purchase-new-pack-name" maxlength="24" value="carton"></label>
         <label>Units per pack<input id="purchase-new-pack-size" type="number" min="1" max="1000000" step="1" value="1" inputmode="numeric"></label>

@@ -2,12 +2,12 @@
 {% block head %}<script defer src="{% static 'inventory.js' %}"></script>{% endblock %}
 {% block actions %}
 <div class="actions">
-  <a class="button secondary" href="/exports/?dataset=inventory">⇩ Export inventory</a>
+  <a class="button secondary" href="/exports/?dataset=inventory">⇩ Export inventory</a><a class="button secondary" href="/exports/?dataset=quantity_added">Quantity added</a>
   {% if perms.core.add_product %}<a class="button" href="/products/new/">＋ New product</a>{% endif %}
 </div>
 {% endblock %}
 {% block content %}
-<section class="inventory-hero">
+<section class="inventory-hero mo9-stock-intro">
   <div><p class="eyebrow">STOCK CONTROL</p><h2>Inventory that explains itself.</h2><p>Search, filter, restock and review recent movement without leaving the stock workspace.</p></div>
   {% if perms.core.operate_inventory %}<button type="button" class="button" data-inventory-search-focus>⌕ Find product to restock</button>{% endif %}
 </section>
