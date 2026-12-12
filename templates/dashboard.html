@@ -3,7 +3,7 @@
 {% block after_styles %}<link rel="stylesheet" href="{% static 'staff-refinement.css' %}"><link rel="stylesheet" href="{% static 'experience-upgrade.css' %}">{% endblock %}
 {% block actions %}{% if perms.core.operate_sales %}<a class="button" href="/sales/new/">＋ New sale</a>{% endif %}{% endblock %}
 {% block content %}
-<section class="executive-hero">
+<section class="executive-hero mo9-dashboard-welcome">
   <div class="executive-hero-copy">
     <div class="mo9-dashboard-mode">{% if company.online_payments_enabled %}ONLINE COMMERCE{% else %}BUSINESS WORKSPACE{% endif %}</div>
     <p class="eyebrow">TODAY</p>
@@ -15,7 +15,7 @@
 </section>
 
 {% if perms.core.operate_sales or perms.core.manage_company %}<div class="mo9-dashboard-actions">{% if perms.core.operate_sales %}<a href="/sales/new/"><span>01 / SALES</span><strong>New sale</strong><small>Open counter →</small></a>{% endif %}<a href="/online-orders/"><span>02 / ORDERS</span><strong>Order desk <b>{{ online_order_attention }}</b></strong><small>Review orders →</small></a>{% if perms.core.operate_inventory %}<a href="/inventory/"><span>03 / STOCK</span><strong>Inventory</strong><small>Check stock →</small></a>{% endif %}</div>{% endif %}
-<div class="executive-kpis" aria-label="Today's operating performance">
+<div class="mo9-dashboard-section-heading"><h2>Business at a glance</h2><span>{{ current_branch.name }} · {{ today|mo9_date }}</span></div><div class="executive-kpis" aria-label="Today's operating performance">
   <article class="primary"><small>Net sales today</small><strong><span>{{ company.currency }}</span> {{ revenue|floatformat:2 }}</strong><p>{% mo9_text "Sales" %}: {{ sales_count }} · {% mo9_text "Gross sales" %}: {{ gross_sales|floatformat:2 }} · {% mo9_text "Returns" %}: {{ returns_value|floatformat:2 }}</p></article>
   <article class="success"><small>Customer money received</small><strong><span>{{ company.currency }}</span> {{ customer_inflow|floatformat:2 }}</strong><p>Sales and collections</p></article>
   <article class="{% if debt_overview.overdue %}danger{% endif %}"><small>Customer receivables</small><strong><span>{{ company.currency }}</span> {{ debt|floatformat:2 }}</strong><p>{% mo9_text "Accounts" %}: {{ debt_overview.customers_owing }} · {% mo9_text "Overdue" %}: {{ company.currency }} {{ debt_overview.overdue|floatformat:2 }}</p></article>

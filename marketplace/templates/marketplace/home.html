@@ -1,1 +1,30 @@
-{% extends "marketplace/base.html" %}{% load static %}{% block content %}<div class="simple-home signature-home"><section class="signature-hero"><div class="signature-hero-copy"><span class="simple-kicker">MONIC 09 ENTERPRISE</span><h1>Shop with us.<br><em>With confidence.</em></h1><p>Discover our products and order directly from our team. {% if online_payments_enabled %}Choose an available payment option at checkout.{% else %}Send your order request and we’ll confirm the details with you.{% endif %}</p><div class="simple-home-actions"><a class="simple-primary" href="/market/">Explore products <span aria-hidden="true">→</span></a><a class="simple-secondary" href="/contact/">Contact us</a></div></div><div class="signature-hero-art" aria-hidden="true"><span>MONIC 09 / GHANA</span><img src="{% static 'brand/monic09-symbol.png' %}" alt=""><div>Good service.<br>Every order.</div></div></section><div class="signature-home-links"><a href="/market/"><b>01</b><div><strong>Shop products</strong><small>See the current collection</small></div><span>→</span></a><a href="/wholesale/"><b>02</b><div><strong>Bulk orders</strong><small>Ask about larger quantities</small></div><span>→</span></a><a href="/contact/"><b>03</b><div><strong>Customer care</strong><small>Speak with our team</small></div><span>→</span></a></div><section class="simple-home-products"><header><h2>Our products</h2><a href="/market/">View all →</a></header>{% if listings %}<div class="market-grid commerce-product-grid">{% for listing in listings %}{% include "marketplace/product_card.html" %}{% endfor %}</div>{% else %}<div class="simple-empty"><h3>Products coming soon</h3><p>Contact us for information about availability.</p></div>{% endif %}</section><section class="simple-contact" id="contact"><div><h2>Get in touch</h2><p>Questions or bulk orders? Speak to our team.</p></div><div>{% if company.phone %}<a href="tel:{{ company.phone }}">{{ company.phone }}</a>{% endif %}{% if company.whatsapp_phone %}<a href="https://wa.me/{{ company.whatsapp_phone|cut:'+' }}">WhatsApp</a>{% endif %}{% if company.email %}<a href="mailto:{{ company.email }}">{{ company.email }}</a>{% endif %}{% if company.address %}<p>{{ company.address }}</p>{% endif %}<a href="/contact/">Contact details →</a></div></section></div>{% endblock %}
+{% extends "marketplace/base.html" %}{% load static %}{% block content %}
+<div class="simple-home signature-home mo9-home-v2">
+  <section class="mo9-landing" aria-labelledby="mo9-hero-title">
+    <div class="mo9-landing-copy">
+      <span class="simple-kicker">MONIC 09 ENTERPRISE · GHANA</span>
+      <h1 id="mo9-hero-title">Shop with us.<br><em>With confidence.</em></h1>
+      <p>Discover products for your home, shop or business. {% if online_payments_enabled %}Choose an available payment option at checkout.{% else %}Send your order request and our team will confirm the details with you.{% endif %}</p>
+      <form class="mo9-home-search" method="get" action="/market/">
+        <label class="mo9-visually-hidden" for="home-product-search">Search products</label>
+        <input id="home-product-search" type="search" name="q" placeholder="Search products or SKU" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      <div class="simple-home-actions"><a class="simple-primary" href="/market/">Explore products <span aria-hidden="true">→</span></a><a class="simple-secondary" href="/wholesale/">Wholesale enquiries</a></div>
+    </div>
+    <div class="mo9-landing-media">
+      <img src="{% static 'marketplace/monic09-home-hero-sharp.webp' %}" alt="" fetchpriority="high" decoding="async">
+      <div class="mo9-landing-caption"><strong>Retail &amp; wholesale</strong><span>Shop your way with MO9.</span></div>
+    </div>
+  </section>
+  <section class="mo9-home-paths" aria-label="Ways to shop">
+    <a href="/market/?kind=retail"><span class="mo9-path-icon" aria-hidden="true">01</span><div><strong>Retail shopping</strong><small>Browse individually priced items</small></div><span aria-hidden="true">→</span></a>
+    <a href="/market/?kind=wholesale"><span class="mo9-path-icon" aria-hidden="true">02</span><div><strong>Wholesale supply</strong><small>Find wholesale-priced products</small></div><span aria-hidden="true">→</span></a>
+    <a href="/contact/"><span class="mo9-path-icon" aria-hidden="true">03</span><div><strong>Customer care</strong><small>Speak with our team</small></div><span aria-hidden="true">→</span></a>
+  </section>
+  <section class="simple-home-products"><header><div><span class="simple-kicker">EXPLORE THE MARKET</span><h2>Our products</h2></div><a href="/market/">View all →</a></header>
+    {% if listings %}<div class="market-grid commerce-product-grid">{% for listing in listings %}{% include "marketplace/product_card.html" %}{% endfor %}</div>{% else %}<div class="simple-empty"><h3>Products coming soon</h3><p>Contact us for information about availability.</p></div>{% endif %}
+  </section>
+  <section class="mo9-home-business"><div><span class="simple-kicker">FOR YOUR BUSINESS</span><h2>Buying in larger quantities?</h2><p>Tell us what your shop or business needs. Our team can help with wholesale enquiries.</p></div><a href="/wholesale/" class="simple-primary">Request wholesale information →</a></section>
+  <section class="simple-contact" id="contact"><div><h2>Get in touch</h2><p>Questions or bulk orders? Speak to our team.</p></div><div>{% if company.phone %}<a href="tel:{{ company.phone }}">{{ company.phone }}</a>{% endif %}{% if company.whatsapp_phone %}<a href="https://wa.me/{{ company.whatsapp_phone|cut:'+' }}">WhatsApp</a>{% endif %}{% if company.email %}<a href="mailto:{{ company.email }}">{{ company.email }}</a>{% endif %}{% if company.address %}<p>{{ company.address }}</p>{% endif %}<a href="/contact/">Contact details →</a></div></section>
+</div>{% endblock %}
