@@ -30,3 +30,8 @@ html[data-theme] .document-receipt .receipt-totals .grand-total{background:#edf1
 /* Staff sign-in fields switch foreground and surface together, without transitional contrast loss. */
 html[data-theme] body.simple-staff-login .simple-login-card form input:not([type=hidden]){transition:none!important;animation:none!important;background:var(--theme-input)!important;color:var(--theme-text)!important;-webkit-text-fill-color:var(--theme-text)!important;caret-color:var(--theme-text)!important;border-color:var(--theme-line)!important}
 html[data-theme] body.simple-staff-login .simple-login-card form input:not([type=hidden])::placeholder{color:var(--theme-muted)!important;-webkit-text-fill-color:var(--theme-muted)!important;opacity:1!important}
+
+/* Keep form foreground and background synchronized across staff workspaces, including POS. */
+html[data-theme] body[data-session-zone=staff] :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=submit]):not([type=button]):not([type=reset]):not([type=image]),select,textarea){transition:none!important;animation:none!important;background-color:var(--theme-input)!important;background-image:none!important;color:var(--theme-text)!important;-webkit-text-fill-color:var(--theme-text)!important;caret-color:var(--theme-text)!important;border-color:var(--theme-line)!important}
+html[data-theme] body[data-session-zone=staff] :is(input,textarea)::placeholder{color:var(--theme-muted)!important;-webkit-text-fill-color:var(--theme-muted)!important;opacity:1!important}
+html[data-theme] body[data-session-zone=staff] :is(select,option,optgroup){color:var(--theme-text)!important;background-color:var(--theme-input)!important}
