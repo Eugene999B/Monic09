@@ -25,7 +25,7 @@ from django.views.decorators.http import require_POST
 from django.views.decorators.debug import sensitive_post_parameters
 
 from . import services as s
-from .context import shell
+from .context import branch_selection, shell
 from .forms import (
     CommunicationSettingsForm, CompanyForm, DebtSettingsForm, FinancePolicyForm,
     LocationSettingsForm, ManagementContactForm, PartyForm, PaymentPolicyForm, ProductForm,
@@ -41,7 +41,7 @@ from .models import (
 
 
 def branch_for(request):
-    branch = shell(request)["current_branch"]
+    _, branch = branch_selection(request)
     if not branch:
         raise PermissionDenied("No active location is assigned to your account. Contact the owner.")
     return branch

@@ -2,13 +2,19 @@ from django.conf import settings
 from .models import Branch, Company
 
 
-def shell(request):
+def branch_selection(request):
+    """Resolve authorized active branches without loading shell-wide counters."""
     branches = Branch.objects.filter(active=True)
     if request.user.is_authenticated and not request.user.is_superuser:
         branches = branches.filter(access__user=request.user)
     if not request.user.is_authenticated:
         branches = Branch.objects.none()
     current = branches.filter(pk=request.session.get("branch")).first() or branches.first()
+    return branches, current
+
+
+def shell(request):
+    branches, current = branch_selection(request)
     online_order_attention = 0
     market_unread = 0
     if request.user.is_authenticated:
